@@ -1,0 +1,271 @@
+<!--
+    Học phần  : Đồ họa máy tính (Computer Graphics)
+    Bài       : Lab 06 (Buổi 6) – Thiết kế giao diện người dùng và hoạt ảnh
+    Tệp       : MainWindow.xaml
+    Giảng viên: ThS. Nguyễn Văn Hải – hainv1@huce.edu.vn
+    Đơn vị    : NCM Tin học Xây dựng – Trường Đại học Xây dựng Hà Nội (HUCE)
+-->
+<Window x:Class="Lab06_MiniProject3D_UI.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:m="clr-namespace:Lab06_MiniProject3D_UI.Models"
+        Title="MiniProject3D – Khung giao diện (Lab 06)"
+        Width="1280" Height="800" MinWidth="960" MinHeight="600"
+        WindowStartupLocation="CenterScreen"
+        Style="{StaticResource AppWindow}">
+
+    <!-- Phím tắt gắn thẳng vào lệnh của ViewModel -->
+    <Window.InputBindings>
+        <KeyBinding Key="Delete" Command="{Binding DeleteElementCommand}" />
+        <KeyBinding Key="F4" Command="{Binding TogglePropertyPanelCommand}" />
+    </Window.InputBindings>
+
+    <!-- ===================== BỐ CỤC CHÍNH: 4 hàng ===================== -->
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />   <!-- 0. Menu -->
+            <RowDefinition Height="Auto" />   <!-- 1. Thanh công cụ -->
+            <RowDefinition Height="*" />      <!-- 2. Cây mô hình | Viewport | Thuộc tính -->
+            <RowDefinition Height="Auto" />   <!-- 3. Thanh trạng thái -->
+        </Grid.RowDefinitions>
+
+        <!-- 0. MENU -->
+        <Menu Grid.Row="0" Background="{StaticResource Brush.Surface}" Padding="4,2">
+            <MenuItem Header="_Tệp">
+                <MenuItem Header="_Mới (Buổi 12)" IsEnabled="False" />
+                <MenuItem Header="_Mở… (Buổi 12)" IsEnabled="False" />
+                <MenuItem Header="_Lưu (Buổi 12)" IsEnabled="False" />
+                <Separator />
+                <MenuItem Header="T_hoát" Click="Exit_Click" />
+            </MenuItem>
+            <MenuItem Header="_Hiển thị">
+                <MenuItem Header="Bảng _thuộc tính" InputGestureText="F4" IsCheckable="True"
+                          IsChecked="{Binding IsPropertyPanelOpen, Mode=TwoWay}" />
+            </MenuItem>
+            <MenuItem Header="_Công cụ">
+                <MenuItem Header="_Layout lab – các panel bố cục" Click="OpenLayoutLab_Click" />
+                <MenuItem Header="_Palette lab – bảng màu hài hòa" Click="OpenPalette_Click" />
+                <MenuItem Header="_Easing lab – so sánh hàm easing" Click="OpenEasingLab_Click" />
+                <MenuItem Header="Kiểm tra _tương phản màu (WCAG)" Click="OpenContrast_Click" />
+            </MenuItem>
+        </Menu>
+
+        <!-- 1. THANH CÔNG CỤ: nhóm theo chức năng, ngăn bằng vạch (Gestalt: lân cận) -->
+        <Border Grid.Row="1" Style="{StaticResource PanelBorder}" BorderThickness="0,1,0,1" Padding="8,4">
+            <StackPanel Orientation="Horizontal">
+                <!-- Nhóm 1: công cụ vẽ – RadioButton cùng GroupName → chỉ một nút được chọn -->
+                <RadioButton Style="{StaticResource ToolButton}" GroupName="Tool" IsChecked="True"
+                             Content="Chọn" Tag="{StaticResource Icon.Select}" ToolTip="Chọn đối tượng"
+                             Command="{Binding SelectToolCommand}" CommandParameter="Chọn" />
+                <RadioButton Style="{StaticResource ToolButton}" GroupName="Tool"
+                             Content="Lưới trục" Tag="{StaticResource Icon.Grid}" ToolTip="Vẽ lưới trục"
+                             Command="{Binding SelectToolCommand}" CommandParameter="Lưới trục" />
+                <RadioButton Style="{StaticResource ToolButton}" GroupName="Tool"
+                             Content="Cột" Tag="{StaticResource Icon.Column}" ToolTip="Vẽ cột tại giao điểm trục"
+                             Command="{Binding SelectToolCommand}" CommandParameter="Cột" />
+                <RadioButton Style="{StaticResource ToolButton}" GroupName="Tool"
+                             Content="Dầm" Tag="{StaticResource Icon.Beam}" ToolTip="Vẽ dầm bằng hai lần nhấp"
+                             Command="{Binding SelectToolCommand}" CommandParameter="Dầm" />
+                <RadioButton Style="{StaticResource ToolButton}" GroupName="Tool"
+                             Content="Sàn" Tag="{StaticResource Icon.Slab}" ToolTip="Vẽ sàn theo ô lưới"
+                             Command="{Binding SelectToolCommand}" CommandParameter="Sàn" />
+
+                <Border Style="{StaticResource ToolSeparator}" />
+
+                <!-- Nhóm 2: view (chế độ xem) -->
+                <RadioButton Style="{StaticResource ToolButton}" GroupName="View" IsChecked="True"
+                             Content="Mặt bằng" Tag="{StaticResource Icon.Plan}"
+                             Command="{Binding SelectViewCommand}" CommandParameter="Mặt bằng" />
+                <RadioButton Style="{StaticResource ToolButton}" GroupName="View"
+                             Content="Mặt đứng" Tag="{StaticResource Icon.Elevation}"
+                             Command="{Binding SelectViewCommand}" CommandParameter="Mặt đứng" />
+                <RadioButton Style="{StaticResource ToolButton}" GroupName="View"
+                             Content="3D" Tag="{StaticResource Icon.View3D}"
+                             Command="{Binding SelectViewCommand}" CommandParameter="3D" />
+
+                <Border Style="{StaticResource ToolSeparator}" />
+
+                <!-- Nhóm 3: lệnh – Xóa tự mờ khi chưa chọn (CanExecute) -->
+                <Button Style="{StaticResource CommandButton}" Content="Thêm cột" Tag="{StaticResource Icon.Add}"
+                        ToolTip="Thêm một cột mẫu" Command="{Binding AddColumnCommand}" />
+                <Button Style="{StaticResource CommandButton}" Content="Xóa" Tag="{StaticResource Icon.Delete}"
+                        ToolTip="Xóa cấu kiện đang chọn (Delete)" Command="{Binding DeleteElementCommand}" />
+                <Button Style="{StaticResource CommandButton}" Content="Thuộc tính" Tag="{StaticResource Icon.Panel}"
+                        ToolTip="Ẩn/hiện bảng thuộc tính (F4)" Command="{Binding TogglePropertyPanelCommand}" />
+            </StackPanel>
+        </Border>
+
+        <!-- 2. VÙNG LÀM VIỆC: 4 cột -->
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="240" MinWidth="160" />   <!-- cây mô hình (kéo được) -->
+                <ColumnDefinition Width="Auto" />                 <!-- GridSplitter -->
+                <ColumnDefinition Width="*" />                    <!-- viewport chiếm phần còn lại -->
+                <ColumnDefinition Width="Auto" />                 <!-- bảng thuộc tính (có hoạt ảnh) -->
+            </Grid.ColumnDefinitions>
+
+            <!-- 2a. CÂY MÔ HÌNH -->
+            <Border Grid.Column="0" Style="{StaticResource PanelBorder}" BorderThickness="0,0,1,0">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top" Text="CÂY MÔ HÌNH" Style="{StaticResource PanelHeader}" />
+                    <TreeView x:Name="ModelTree" ItemsSource="{Binding Stories}" BorderThickness="0" Padding="4,0"
+                              SelectedItemChanged="ModelTree_SelectedItemChanged">
+                        <TreeView.Resources>
+                            <!-- Style ngầm định (không x:Key): áp cho mọi TreeViewItem, kể cả nút con -->
+                            <Style TargetType="TreeViewItem">
+                                <Setter Property="IsExpanded" Value="True" />
+                                <Setter Property="Padding" Value="2,3" />
+                            </Style>
+
+                            <!-- Tầng: có danh sách con → HierarchicalDataTemplate -->
+                            <HierarchicalDataTemplate DataType="{x:Type m:StoryNode}" ItemsSource="{Binding Elements}">
+                                <StackPanel Orientation="Horizontal">
+                                    <Path Data="{StaticResource Icon.Story}" Stroke="{StaticResource Brush.TextMuted}"
+                                          StrokeThickness="1.5" Width="14" Height="14" Stretch="Uniform" Margin="0,0,8,0" />
+                                    <TextBlock Text="{Binding Header}" FontWeight="SemiBold" />
+                                </StackPanel>
+                            </HierarchicalDataTemplate>
+
+                            <!-- Cấu kiện: biểu tượng đổi theo loại (DataTrigger) -->
+                            <DataTemplate DataType="{x:Type m:StructuralItem}">
+                                <StackPanel Orientation="Horizontal">
+                                    <Path x:Name="Ic" Data="{StaticResource Icon.Column}" Stroke="{StaticResource Brush.Primary}"
+                                          StrokeThickness="1.5" Width="14" Height="14" Stretch="Uniform" Margin="0,0,8,0" />
+                                    <TextBlock Text="{Binding Name}" />
+                                    <TextBlock Text="{Binding Section, StringFormat='  {0}'}" Foreground="{StaticResource Brush.TextMuted}" />
+                                </StackPanel>
+                                <DataTemplate.Triggers>
+                                    <DataTrigger Binding="{Binding Kind}" Value="{x:Static m:ElementKind.Beam}">
+                                        <Setter TargetName="Ic" Property="Data" Value="{StaticResource Icon.Beam}" />
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding Kind}" Value="{x:Static m:ElementKind.Slab}">
+                                        <Setter TargetName="Ic" Property="Data" Value="{StaticResource Icon.Slab}" />
+                                    </DataTrigger>
+                                </DataTemplate.Triggers>
+                            </DataTemplate>
+                        </TreeView.Resources>
+                    </TreeView>
+                </DockPanel>
+            </Border>
+
+            <GridSplitter Grid.Column="1" Width="4" HorizontalAlignment="Stretch" Background="Transparent"
+                          ResizeBehavior="PreviousAndNext" ToolTip="Kéo để đổi độ rộng cây mô hình" />
+
+            <!-- 2b. VIEWPORT (tạm thời là Canvas 2D vẽ lưới trục; Buổi 8 thay bằng Viewport3D) -->
+            <Border Grid.Column="2" Margin="8" Style="{StaticResource PanelBorder}">
+                <Grid>
+                    <Canvas x:Name="ViewportCanvas" Background="White" ClipToBounds="True"
+                            SizeChanged="Viewport_SizeChanged" MouseMove="Viewport_MouseMove" MouseLeave="Viewport_MouseLeave" />
+                    <TextBlock Margin="12,8" HorizontalAlignment="Left" VerticalAlignment="Top" IsHitTestVisible="False"
+                               FontSize="{StaticResource Font.Caption}" Foreground="{StaticResource Brush.TextMuted}">
+                        <Run Text="{Binding ViewMode, Mode=OneWay}" FontWeight="SemiBold" />
+                        <Run Text=" · Canvas 2D tạm thời – Buổi 8 thay bằng Viewport3D" />
+                    </TextBlock>
+
+                    <!-- Thông báo nổi (toast): hoạt ảnh keyframe trong MainWindow.xaml.cs -->
+                    <Border x:Name="Toast" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="16"
+                            Padding="16,8" CornerRadius="4" Background="#E61F1F1F" Opacity="0" IsHitTestVisible="False">
+                        <Border.RenderTransform>
+                            <TranslateTransform x:Name="ToastShift" />
+                        </Border.RenderTransform>
+                        <TextBlock x:Name="ToastText" Foreground="White" />
+                    </Border>
+                </Grid>
+            </Border>
+
+            <!-- 2c. BẢNG THUỘC TÍNH: Width được hoạt ảnh 296 ↔ 0; nội dung giữ cố định 296 để không dồn chữ -->
+            <Border x:Name="RightPanel" Grid.Column="3" Width="296" ClipToBounds="True"
+                    Style="{StaticResource PanelBorder}" BorderThickness="1,0,0,0">
+                <Grid Width="296" HorizontalAlignment="Left">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <TextBlock Text="THUỘC TÍNH" Style="{StaticResource PanelHeader}" />
+
+                    <!-- Trạng thái rỗng: chỉ hiện khi SelectedElement = null -->
+                    <TextBlock Grid.Row="1" Margin="8" TextWrapping="Wrap" Foreground="{StaticResource Brush.TextMuted}"
+                               Text="Chưa chọn đối tượng. Nhấp một cấu kiện trong cây mô hình.">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding SelectedElement}" Value="{x:Null}">
+                                        <Setter Property="Visibility" Value="Visible" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+
+                    <!-- Lưới nhãn | giá trị: cột nhãn 96, cột giá trị co giãn -->
+                    <Grid Grid.Row="1" Margin="8,0,8,8">
+                        <Grid.Style>
+                            <Style TargetType="Grid">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding SelectedElement}" Value="{x:Null}">
+                                        <Setter Property="Visibility" Value="Collapsed" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Grid.Style>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="96" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" Text="Loại" Style="{StaticResource PropertyLabel}" />
+                        <TextBlock Grid.Row="0" Grid.Column="1" Style="{StaticResource PropertyValue}"
+                                   Text="{Binding SelectedElement.KindName, Mode=OneWay}" />
+
+                        <TextBlock Grid.Row="1" Text="Tên" Style="{StaticResource PropertyLabel}" />
+                        <!-- Hai chiều + cập nhật mỗi lần gõ phím → cây mô hình đổi tên ngay -->
+                        <TextBox Grid.Row="1" Grid.Column="1" Style="{StaticResource PropertyBox}"
+                                 Text="{Binding SelectedElement.Name, UpdateSourceTrigger=PropertyChanged}" />
+
+                        <TextBlock Grid.Row="2" Text="Tiết diện" Style="{StaticResource PropertyLabel}" />
+                        <TextBox Grid.Row="2" Grid.Column="1" Style="{StaticResource PropertyBox}"
+                                 Text="{Binding SelectedElement.Section, UpdateSourceTrigger=PropertyChanged}" />
+
+                        <TextBlock Grid.Row="3" Text="Vật liệu" Style="{StaticResource PropertyLabel}" />
+                        <ComboBox Grid.Row="3" Grid.Column="1" Style="{StaticResource PropertyCombo}"
+                                  ItemsSource="{Binding Materials}" SelectedItem="{Binding SelectedElement.Material}" />
+
+                        <TextBlock Grid.Row="4" Text="Chiều dài (mm)" Style="{StaticResource PropertyLabel}" />
+                        <!-- Ô số: gõ chữ → lỗi chuyển kiểu → viền đỏ (trigger Validation.HasError) -->
+                        <TextBox Grid.Row="4" Grid.Column="1" Style="{StaticResource PropertyBox}"
+                                 Text="{Binding SelectedElement.Length, StringFormat=0}" />
+
+                        <TextBlock Grid.Row="5" Text="Tầng" Style="{StaticResource PropertyLabel}" />
+                        <TextBlock Grid.Row="5" Grid.Column="1" Style="{StaticResource PropertyValue}"
+                                   Text="{Binding SelectedElement.Story.Name, Mode=OneWay}" />
+
+                        <TextBlock Grid.Row="6" Grid.ColumnSpan="2" Margin="0,16,0,0" TextWrapping="Wrap"
+                                   FontSize="{StaticResource Font.Caption}" Foreground="{StaticResource Brush.TextMuted}"
+                                   Text="Thử sửa Tên: cây mô hình đổi theo ngay (Binding TwoWay + INotifyPropertyChanged). Chiều dài nhập chữ → viền đỏ." />
+                    </Grid>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- 3. THANH TRẠNG THÁI: luôn cho biết hệ thống đang ở trạng thái nào (Nielsen #1) -->
+        <Border Grid.Row="3" Style="{StaticResource PanelBorder}" BorderThickness="0,1,0,0" Padding="8,4">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Width="150" VerticalAlignment="Center" Text="{Binding ActiveTool, StringFormat='Công cụ: {0}'}" />
+                <TextBlock Width="270" VerticalAlignment="Center" FontFamily="{StaticResource Font.Mono}" Text="{Binding CursorText}" />
+                <TextBlock Width="100" VerticalAlignment="Center" Text="Đơn vị: mm" />
+                <CheckBox Margin="0,0,24,0" VerticalAlignment="Center" Content="Bắt điểm 100 mm" IsChecked="{Binding SnapEnabled}" />
+                <TextBlock VerticalAlignment="Center" Text="{Binding ElementCount, StringFormat='{}{0} cấu kiện'}" />
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

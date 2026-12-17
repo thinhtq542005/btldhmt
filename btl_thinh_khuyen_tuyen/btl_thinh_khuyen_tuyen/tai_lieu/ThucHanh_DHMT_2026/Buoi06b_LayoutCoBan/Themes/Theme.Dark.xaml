@@ -1,0 +1,38 @@
+<!--
+    Học phần  : Đồ họa máy tính (Computer Graphics)
+    Bài       : Lab 06b (Buổi 6) – Ví dụ layout cơ bản của WPF
+    Tệp       : Themes/Theme.Dark.xaml
+    Giảng viên: ThS. Nguyễn Văn Hải – hainv1@huce.edu.vn
+    Đơn vị    : NCM Tin học Xây dựng – Trường Đại học Xây dựng Hà Nội (HUCE)
+-->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- =====================================================================
+         TẦNG 2 – SEMANTIC BRUSH (theme tối): CÙNG KHÓA với Theme.Light.xaml,
+         khác giá trị. Nền tối → màu chính dùng bậc NHẠT (200) và chữ trên nó là màu tối.
+         ===================================================================== -->
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="Palette.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+
+    <SolidColorBrush x:Key="Brush.Primary"     Color="{StaticResource Blue200}" />
+    <SolidColorBrush x:Key="Brush.OnPrimary"   Color="{StaticResource Gray900}" />
+    <SolidColorBrush x:Key="Brush.PrimarySoft" Color="{StaticResource Blue900}" />
+
+    <SolidColorBrush x:Key="Brush.Accent"      Color="{StaticResource Orange300}" />
+    <SolidColorBrush x:Key="Brush.OnAccent"    Color="{StaticResource Gray900}" />
+
+    <SolidColorBrush x:Key="Brush.Background"  Color="{StaticResource Gray900}" />
+    <SolidColorBrush x:Key="Brush.Surface"     Color="{StaticResource Gray800}" />
+    <SolidColorBrush x:Key="Brush.Text"        Color="{StaticResource Gray50}" />
+    <SolidColorBrush x:Key="Brush.TextMuted"   Color="{StaticResource Gray200}" />
+    <SolidColorBrush x:Key="Brush.Border"      Color="{StaticResource Gray700}" />
+    <SolidColorBrush x:Key="Brush.BorderInput" Color="{StaticResource Gray300}" />
+
+    <SolidColorBrush x:Key="Brush.Success"     Color="{StaticResource Green300}" />
+    <SolidColorBrush x:Key="Brush.Warning"     Color="{StaticResource Amber300}" />
+    <SolidColorBrush x:Key="Brush.Error"       Color="{StaticResource Red200}" />
+    <SolidColorBrush x:Key="Brush.OnSemantic"  Color="{StaticResource Gray900}" />
+
+</ResourceDictionary>

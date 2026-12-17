@@ -1,0 +1,43 @@
+<!--
+    Học phần  : Đồ họa máy tính (Computer Graphics)
+    Bài       : Lab 06b (Buổi 6) – Ví dụ layout cơ bản của WPF
+    Tệp       : Themes/Theme.Light.xaml
+    Giảng viên: ThS. Nguyễn Văn Hải – hainv1@huce.edu.vn
+    Đơn vị    : NCM Tin học Xây dựng – Trường Đại học Xây dựng Hà Nội (HUCE)
+-->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- =====================================================================
+         TẦNG 2 – SEMANTIC BRUSH (theme sáng): đặt tên theo VAI TRÒ, không theo màu.
+         Giao diện chỉ dùng các khóa Brush.* này → đổi theme = thay đúng tệp này.
+         Số trong ngoặc: tỷ lệ tương phản (CR) của cặp chữ – nền tương ứng.
+         ===================================================================== -->
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="Palette.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+
+    <!-- Màu chính (primary): nút chính, liên kết, đối tượng đang chọn -->
+    <SolidColorBrush x:Key="Brush.Primary"     Color="{StaticResource Blue600}" />   <!-- chữ trắng trên nền này: 5,8 -->
+    <SolidColorBrush x:Key="Brush.OnPrimary"   Color="{StaticResource White}" />     <!-- "On" = màu chữ ĐẶT TRÊN nền Primary -->
+    <SolidColorBrush x:Key="Brush.PrimarySoft" Color="{StaticResource Blue100}" />   <!-- nền nhạt: hover, dòng đang chọn -->
+
+    <!-- Màu nhấn (accent): ít, cho điểm cần chú ý (huy hiệu, số mục) -->
+    <SolidColorBrush x:Key="Brush.Accent"      Color="{StaticResource Orange700}" /> <!-- chữ trắng: 5,6 -->
+    <SolidColorBrush x:Key="Brush.OnAccent"    Color="{StaticResource White}" />
+
+    <!-- Màu trung tính (neutral): chiếm phần lớn diện tích -->
+    <SolidColorBrush x:Key="Brush.Background"  Color="{StaticResource Gray50}" />    <!-- nền cửa sổ -->
+    <SolidColorBrush x:Key="Brush.Surface"     Color="{StaticResource White}" />     <!-- nền panel, thẻ -->
+    <SolidColorBrush x:Key="Brush.Text"        Color="{StaticResource Gray900}" />   <!-- trên Surface: 12,8 -->
+    <SolidColorBrush x:Key="Brush.TextMuted"   Color="{StaticResource Gray600}" />   <!-- trên Surface: 5,7 -->
+    <SolidColorBrush x:Key="Brush.Border"      Color="{StaticResource Gray200}" />   <!-- ngăn vùng (trang trí) -->
+    <SolidColorBrush x:Key="Brush.BorderInput" Color="{StaticResource Gray400}" />   <!-- viền ô nhập: 3,4 (≥ 3) -->
+
+    <!-- Màu ngữ nghĩa -->
+    <SolidColorBrush x:Key="Brush.Success"     Color="{StaticResource Green700}" />
+    <SolidColorBrush x:Key="Brush.Warning"     Color="{StaticResource Amber800}" />
+    <SolidColorBrush x:Key="Brush.Error"       Color="{StaticResource Red700}" />
+    <SolidColorBrush x:Key="Brush.OnSemantic"  Color="{StaticResource White}" />
+
+</ResourceDictionary>

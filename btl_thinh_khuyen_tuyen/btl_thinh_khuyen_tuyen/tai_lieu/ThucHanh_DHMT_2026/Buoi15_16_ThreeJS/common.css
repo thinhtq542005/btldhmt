@@ -1,0 +1,15 @@
+/* Kiểu chung cho các trang lab */
+html, body { margin: 0; height: 100%; font-family: Arial, sans-serif; color: #1f1f1f; }
+body { display: flex; }
+#view { flex: 1; min-width: 0; position: relative; background: #eef1f5; }
+#view canvas { display: block; width: 100%; height: 100%; }
+#panel { width: 340px; padding: 12px 14px; box-sizing: border-box; overflow-y: auto; background: #f4f6f9; border-left: 1px solid #c9d1db; font-size: 14px; }
+#panel h1 { font-size: 17px; color: #003366; margin: 0 0 8px; }
+#panel h2 { font-size: 14px; color: #003366; margin: 14px 0 4px; }
+#panel label { display: flex; align-items: center; gap: 6px; margin: 3px 0; }
+#panel label span { width: 96px; }
+#panel input[type=range] { flex: 1; }
+#panel output { width: 44px; text-align: right; font-family: Consolas, monospace; }
+#panel pre { background: #fff; border: 1px solid #c9d1db; padding: 6px; font: 12.5px Consolas, monospace; white-space: pre-wrap; }
+#panel .note { color: #595959; font-size: 13px; }
+a { color: #1565c0; }

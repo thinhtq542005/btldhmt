@@ -1,0 +1,25 @@
+{
+  "$description": "Mẫu biến Figma (collection MiniProject3D, mode Dark) – Lab 07, Đồ họa máy tính, HUCE.",
+  "palette": {
+    "$type": "color",
+    "blue":    { "300": { "$value": "#82B1FF" }, "900": { "$value": "#1A2B45" } },
+    "neutral": { "50":  { "$value": "#E8EAED" }, "400": { "$value": "#9AA0A6" }, "600": { "$value": "#5F6368" },
+                 "700": { "$value": "#3C4043" }, "850": { "$value": "#2A2C2F" }, "900": { "$value": "#1E1F22" } },
+    "red":     { "300": { "$value": "#EF9A9A" } },
+    "orange":  { "300": { "$value": "#FFB74D" } }
+  },
+  "color": {
+    "$type": "color",
+    "primary":      { "$value": "{palette.blue.300}" },
+    "primary-soft": { "$value": "{palette.blue.900}" },
+    "hover":        { "$value": "#82B1FF33" },
+    "surface":      { "$value": "{palette.neutral.850}" },
+    "background":   { "$value": "{palette.neutral.900}" },
+    "border":       { "$value": "{palette.neutral.700}" },
+    "border-input": { "$value": "{palette.neutral.600}" },
+    "text":         { "$value": "{palette.neutral.50}" },
+    "text-muted":   { "$value": "{palette.neutral.400}" },
+    "axis":         { "$value": "{palette.red.300}" },
+    "accent":       { "$value": "{palette.orange.300}" }
+  }
+}

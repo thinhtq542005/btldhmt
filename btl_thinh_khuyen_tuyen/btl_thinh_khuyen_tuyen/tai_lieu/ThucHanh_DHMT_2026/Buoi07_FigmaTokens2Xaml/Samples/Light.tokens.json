@@ -1,0 +1,57 @@
+{
+  "$description": "Mẫu biến Figma (collection MiniProject3D, mode Light) – Lab 07, Đồ họa máy tính, HUCE. Một phần lấy theo DTCG 2025.10.",
+  "palette": {
+    "$type": "color",
+    "blue":    { "700": { "$value": { "colorSpace": "srgb", "components": [0.0824, 0.3961, 0.7529], "alpha": 1, "hex": "#1565c0" } },
+                 "100": { "$value": "#D6E4F7" } },
+    "neutral": { "0":   { "$value": "#FFFFFF" },
+                 "50":  { "$value": "#F3F4F6" },
+                 "300": { "$value": "#D0D5DD" },
+                 "500": { "$value": "#868E99" },
+                 "700": { "$value": "#5F6368" },
+                 "900": { "$value": "#1F1F1F" } },
+    "red":     { "800": { "$value": "#C62828" } },
+    "orange":  { "600": { "$value": "#E07A1F" } }
+  },
+  "color": {
+    "$type": "color",
+    "primary":      { "$value": "{palette.blue.700}", "$description": "Nút chính, công cụ đang chọn – 5,75 : 1 trên nền trắng" },
+    "primary-soft": { "$value": "{palette.blue.100}" },
+    "hover":        { "$value": "#1565C026", "$description": "Primary, alpha 15 % (CSS: alpha ở cuối)" },
+    "surface":      { "$value": "{palette.neutral.0}" },
+    "background":   { "$value": "{palette.neutral.50}" },
+    "border":       { "$value": "{palette.neutral.300}" },
+    "border-input": { "$value": "{palette.neutral.500}" },
+    "text":         { "$value": "{palette.neutral.900}" },
+    "text-muted":   { "$value": "{palette.neutral.700}" },
+    "axis":         { "$value": "{palette.red.800}" },
+    "accent":       { "$value": "{palette.orange.600}" }
+  },
+  "space": {
+    "$type": "dimension",
+    "1": { "$value": { "value": 4, "unit": "px" } },
+    "2": { "$value": { "value": 8, "unit": "px" } },
+    "3": { "$value": { "value": 16, "unit": "px" } },
+    "4": { "$value": { "value": 24, "unit": "px" } }
+  },
+  "size": {
+    "$type": "dimension",
+    "tool":        { "$value": "56px" },
+    "panel-left":  { "$value": "240px" },
+    "panel-right": { "$value": "296px" }
+  },
+  "pad": {
+    "panel":   { "$type": "dimension", "$value": "{space.2}" },
+    "control": { "$type": "string", "$value": "4px 8px" }
+  },
+  "radius": { "$type": "number", "control": { "$value": 4 } },
+  "font": {
+    "ui":      { "$type": "fontFamily", "$value": ["Segoe UI", "Arial"] },
+    "mono":    { "$type": "fontFamily", "$value": "Consolas" },
+    "caption": { "$type": "dimension", "$value": { "value": 12, "unit": "px" } },
+    "body":    { "$type": "dimension", "$value": { "value": 13, "unit": "px" } },
+    "title":   { "$type": "dimension", "$value": { "value": 15, "unit": "px" } },
+    "display": { "$type": "dimension", "$value": { "value": 1.25, "unit": "rem" } },
+    "weight-title": { "$type": "fontWeight", "$value": 600 }
+  }
+}

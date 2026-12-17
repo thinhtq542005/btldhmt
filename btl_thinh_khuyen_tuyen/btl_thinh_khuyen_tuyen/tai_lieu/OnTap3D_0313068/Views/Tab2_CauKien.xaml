@@ -1,0 +1,115 @@
+<!-- Họ tên: Tú Quang Thịnh  |  MSSV: 0313068  |  Lớp: 69TH23 -->
+<!-- Tab 2 chứa 3 sub-tab: Cột, Dầm, Sàn -->
+<UserControl x:Class="OnTap3D_0313068.Views.Tab2_CauKien"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:OnTap3D_0313068.Views">
+    <TabControl>
+        <!-- ════ Tab Cột ════ -->
+        <TabItem Header="Bài 2 – Cột">
+            <Grid>
+                <Grid.ColumnDefinitions><ColumnDefinition Width="240"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="8">
+                        <TextBlock Text="Cột BTCT tiết diện chữ nhật" FontWeight="Bold" Margin="0,0,0,6"/>
+                        <GroupBox Header="Tham số (mm)">
+                            <Grid>
+                                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions><RowDefinition/><RowDefinition/><RowDefinition/></Grid.RowDefinitions>
+                                <TextBlock Text="Bc (cạnh X):" Grid.Row="0" VerticalAlignment="Center"/>
+                                <TextBox x:Name="TbColBc"     Text="300"  Grid.Row="0" Grid.Column="1" Margin="4,2"/>
+                                <TextBlock Text="Hc (cạnh Y):" Grid.Row="1" VerticalAlignment="Center"/>
+                                <TextBox x:Name="TbColHc"     Text="300"  Grid.Row="1" Grid.Column="1" Margin="4,2"/>
+                                <TextBlock Text="Chiều cao:"   Grid.Row="2" VerticalAlignment="Center"/>
+                                <TextBox x:Name="TbColH"      Text="3600" Grid.Row="2" Grid.Column="1" Margin="4,2"/>
+                            </Grid>
+                        </GroupBox>
+                        <Button Content="Vẽ" Height="28" FontWeight="Bold" Click="DrawCol_Click" Margin="0,8,0,0"/>
+                        <TextBlock x:Name="ErrCol" Foreground="Firebrick" TextWrapping="Wrap" Margin="0,4"/>
+                        <GroupBox Header="Thống kê" Margin="0,8,0,0">
+                            <TextBlock x:Name="StatsCol" TextWrapping="Wrap" FontFamily="Consolas" FontSize="11"/>
+                        </GroupBox>
+                    </StackPanel>
+                </ScrollViewer>
+                <local:Viewport3DControl x:Name="VpCol" Grid.Column="1"/>
+            </Grid>
+        </TabItem>
+
+        <!-- ════ Tab Dầm ════ -->
+        <TabItem Header="Bài 2 – Dầm">
+            <Grid>
+                <Grid.ColumnDefinitions><ColumnDefinition Width="240"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="8">
+                        <TextBlock Text="Dầm BTCT tiết diện chữ nhật" FontWeight="Bold" Margin="0,0,0,6"/>
+                        <GroupBox Header="Tham số (mm)">
+                            <Grid>
+                                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions><RowDefinition/><RowDefinition/><RowDefinition/></Grid.RowDefinitions>
+                                <TextBlock Text="Bd (rộng):"   Grid.Row="0" VerticalAlignment="Center"/>
+                                <TextBox x:Name="TbBd"         Text="220"  Grid.Row="0" Grid.Column="1" Margin="4,2"/>
+                                <TextBlock Text="Hd (cao):"    Grid.Row="1" VerticalAlignment="Center"/>
+                                <TextBox x:Name="TbHd"         Text="400"  Grid.Row="1" Grid.Column="1" Margin="4,2"/>
+                                <TextBlock Text="L (dài):"     Grid.Row="2" VerticalAlignment="Center"/>
+                                <TextBox x:Name="TbSpan"       Text="5600" Grid.Row="2" Grid.Column="1" Margin="4,2"/>
+                            </Grid>
+                        </GroupBox>
+                        <Button Content="Vẽ" Height="28" FontWeight="Bold" Click="DrawBeam_Click" Margin="0,8,0,0"/>
+                        <TextBlock x:Name="ErrBeam" Foreground="Firebrick" TextWrapping="Wrap" Margin="0,4"/>
+                        <GroupBox Header="Thống kê" Margin="0,8,0,0">
+                            <TextBlock x:Name="StatsBeam" TextWrapping="Wrap" FontFamily="Consolas" FontSize="11"/>
+                        </GroupBox>
+                    </StackPanel>
+                </ScrollViewer>
+                <local:Viewport3DControl x:Name="VpBeam" Grid.Column="1"/>
+            </Grid>
+        </TabItem>
+
+        <!-- ════ Tab Sàn ════ -->
+        <TabItem Header="Bài 2 – Sàn">
+            <Grid>
+                <Grid.ColumnDefinitions><ColumnDefinition Width="260"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="8">
+                        <TextBlock Text="Sàn BTCT" FontWeight="Bold" Margin="0,0,0,6"/>
+                        <GroupBox Header="Tham số (mm)">
+                            <Grid>
+                                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions><RowDefinition/><RowDefinition/><RowDefinition/></Grid.RowDefinitions>
+                                <TextBlock Text="Lx:"  Grid.Row="0" VerticalAlignment="Center"/>
+                                <TextBox x:Name="TbLx" Text="5000" Grid.Row="0" Grid.Column="1" Margin="4,2"/>
+                                <TextBlock Text="Ly:"  Grid.Row="1" VerticalAlignment="Center"/>
+                                <TextBox x:Name="TbLy" Text="3900" Grid.Row="1" Grid.Column="1" Margin="4,2"/>
+                                <TextBlock Text="Ts (dày):" Grid.Row="2" VerticalAlignment="Center"/>
+                                <TextBox x:Name="TbTs" Text="100"  Grid.Row="2" Grid.Column="1" Margin="4,2"/>
+                            </Grid>
+                        </GroupBox>
+                        <GroupBox Header="Nâng cao: Lỗ mở">
+                            <StackPanel>
+                                <CheckBox x:Name="ChkHole" Content="Có lỗ mở" Margin="0,2"/>
+                                <Grid>
+                                    <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions><RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/></Grid.RowDefinitions>
+                                    <TextBlock Text="Ox:" Grid.Row="0" VerticalAlignment="Center"/>
+                                    <TextBox x:Name="TbOx" Text="3600" Grid.Row="0" Grid.Column="1" Margin="4,2"/>
+                                    <TextBlock Text="Oy:" Grid.Row="1" VerticalAlignment="Center"/>
+                                    <TextBox x:Name="TbOy" Text="1200" Grid.Row="1" Grid.Column="1" Margin="4,2"/>
+                                    <TextBlock Text="Ax:" Grid.Row="2" VerticalAlignment="Center"/>
+                                    <TextBox x:Name="TbAx" Text="1200" Grid.Row="2" Grid.Column="1" Margin="4,2"/>
+                                    <TextBlock Text="Ay:" Grid.Row="3" VerticalAlignment="Center"/>
+                                    <TextBox x:Name="TbAy" Text="1800" Grid.Row="3" Grid.Column="1" Margin="4,2"/>
+                                </Grid>
+                            </StackPanel>
+                        </GroupBox>
+                        <Button Content="Vẽ" Height="28" FontWeight="Bold" Click="DrawSlab_Click" Margin="0,8,0,0"/>
+                        <TextBlock x:Name="ErrSlab" Foreground="Firebrick" TextWrapping="Wrap" Margin="0,4"/>
+                        <GroupBox Header="Thống kê" Margin="0,8,0,0">
+                            <TextBlock x:Name="StatsSlab" TextWrapping="Wrap" FontFamily="Consolas" FontSize="11"/>
+                        </GroupBox>
+                    </StackPanel>
+                </ScrollViewer>
+                <local:Viewport3DControl x:Name="VpSlab" Grid.Column="1"/>
+            </Grid>
+        </TabItem>
+    </TabControl>
+</UserControl>

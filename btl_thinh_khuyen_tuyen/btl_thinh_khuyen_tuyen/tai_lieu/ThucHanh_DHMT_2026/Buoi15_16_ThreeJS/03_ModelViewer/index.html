@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>Lab 15.3 – ModelViewer</title>
+<link rel="stylesheet" href="../common.css">
+<script type="importmap">
+{ "imports": {
+    "three": "../lib/three/build/three.module.js",
+    "three/addons/": "../lib/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<div id="view"></div>
+<div id="panel">
+  <h1>Lab 15.3 – ModelViewer</h1>
+  <p class="note">Click vào một cấu kiện để chọn. Mô hình mẫu <code>models/khung.gltf</code> được xuất từ MiniProject3D (Lab 12).</p>
+  <h2>Mô hình</h2>
+  <label><span>Tệp .glb khác</span><input type="file" id="file" accept=".glb"></label>
+  <pre id="stats"></pre>
+  <h2>Đối tượng đang chọn</h2>
+  <pre id="info">(chưa chọn)</pre>
+  <h2>Cây đối tượng (scene graph)</h2>
+  <pre id="tree" style="max-height:260px;overflow:auto"></pre>
+  <p><a href="../">← Danh sách lab</a></p>
+</div>
+<script type="module" src="./main.js"></script>
+</body></html>

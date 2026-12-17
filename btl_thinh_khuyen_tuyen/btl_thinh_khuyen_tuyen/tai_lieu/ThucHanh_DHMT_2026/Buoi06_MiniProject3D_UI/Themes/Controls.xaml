@@ -1,0 +1,244 @@
+<!--
+    Học phần  : Đồ họa máy tính (Computer Graphics)
+    Bài       : Lab 06 (Buổi 6) – Thiết kế giao diện người dùng và hoạt ảnh
+    Tệp       : Themes/Controls.xaml
+    Giảng viên: ThS. Nguyễn Văn Hải – hainv1@huce.edu.vn
+    Đơn vị    : NCM Tin học Xây dựng – Trường Đại học Xây dựng Hà Nội (HUCE)
+-->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- =====================================================================
+         STYLE và CONTROLTEMPLATE dùng chung – tương ứng "Components / Variants" trong Figma.
+         Style    : gán sẵn nhiều thuộc tính (Setter) cho một loại control.
+         Template : thay toàn bộ visual tree (cây phần tử hiển thị) của control, giữ nguyên hành vi.
+         Trigger  : đổi giao diện theo trạng thái (hover, pressed, checked, disabled) = variant.
+         ===================================================================== -->
+
+    <!-- Cửa sổ: một họ chữ, một cỡ chữ thân bài -->
+    <Style x:Key="AppWindow" TargetType="Window">
+        <Setter Property="FontFamily" Value="{StaticResource Font.Ui}" />
+        <Setter Property="FontSize" Value="{StaticResource Font.Body}" />
+        <Setter Property="Foreground" Value="{StaticResource Brush.Text}" />
+        <Setter Property="Background" Value="{StaticResource Brush.Background}" />
+    </Style>
+
+    <!-- ===================== Nút công cụ (RadioButton: chỉ một công cụ được chọn) ===================== -->
+    <Style x:Key="ToolButton" TargetType="RadioButton">
+        <Setter Property="Width" Value="{StaticResource Size.Tool}" />
+        <Setter Property="Height" Value="{StaticResource Size.Tool}" />
+        <Setter Property="Margin" Value="0,0,4,0" />
+        <Setter Property="FontSize" Value="{StaticResource Font.Caption}" />
+        <Setter Property="Foreground" Value="{StaticResource Brush.Text}" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="RadioButton">
+                    <Grid x:Name="Root" Background="Transparent" RenderTransformOrigin="0.5,0.5">
+                        <!-- Lớp 1: nền trạng thái "đang chọn" (bật/tắt bằng Opacity) -->
+                        <Border x:Name="Selected" Opacity="0"
+                                CornerRadius="{StaticResource Radius.Control}"
+                                Background="{StaticResource Brush.PrimarySoft}"
+                                BorderBrush="{StaticResource Brush.Primary}" BorderThickness="1" />
+                        <!-- Lớp 2: nền hover – brush riêng của mỗi nút để hoạt ảnh đổi màu được -->
+                        <Border x:Name="Hover" CornerRadius="{StaticResource Radius.Control}">
+                            <Border.Background>
+                                <SolidColorBrush Color="{StaticResource Color.Transparent}" />
+                            </Border.Background>
+                        </Border>
+                        <!-- Lớp 3: biểu tượng (Geometry truyền qua Tag) + nhãn -->
+                        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <Path Data="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}"
+                                  Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5"
+                                  StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                  Width="20" Height="20" Stretch="Uniform" HorizontalAlignment="Center" />
+                            <ContentPresenter HorizontalAlignment="Center" Margin="0,4,0,0" />
+                        </StackPanel>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <!-- Hover: nội suy màu 150 ms khi vào, 250 ms khi ra -->
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Trigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <ColorAnimation Storyboard.TargetName="Hover"
+                                                        Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+                                                        To="{StaticResource Color.Hover}" Duration="0:0:0.15" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.EnterActions>
+                            <Trigger.ExitActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <ColorAnimation Storyboard.TargetName="Hover"
+                                                        Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+                                                        To="{StaticResource Color.Transparent}" Duration="0:0:0.25" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.ExitActions>
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="Selected" Property="Opacity" Value="1" />
+                            <Setter Property="Foreground" Value="{StaticResource Brush.Primary}" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="Root" Property="RenderTransform">
+                                <Setter.Value>
+                                    <ScaleTransform ScaleX="0.94" ScaleY="0.94" />
+                                </Setter.Value>
+                            </Setter>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="Root" Property="Opacity" Value="0.4" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ===================== Nút lệnh (Button) – cùng ngôn ngữ thiết kế, không có trạng thái "chọn" ===================== -->
+    <Style x:Key="CommandButton" TargetType="Button">
+        <Setter Property="Width" Value="{StaticResource Size.Tool}" />
+        <Setter Property="Height" Value="{StaticResource Size.Tool}" />
+        <Setter Property="Margin" Value="0,0,4,0" />
+        <Setter Property="FontSize" Value="{StaticResource Font.Caption}" />
+        <Setter Property="Foreground" Value="{StaticResource Brush.Text}" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Grid x:Name="Root" Background="Transparent" RenderTransformOrigin="0.5,0.5">
+                        <Border x:Name="Hover" CornerRadius="{StaticResource Radius.Control}">
+                            <Border.Background>
+                                <SolidColorBrush Color="{StaticResource Color.Transparent}" />
+                            </Border.Background>
+                        </Border>
+                        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <Path Data="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}"
+                                  Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5"
+                                  StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                  Width="20" Height="20" Stretch="Uniform" HorizontalAlignment="Center" />
+                            <ContentPresenter HorizontalAlignment="Center" Margin="0,4,0,0" />
+                        </StackPanel>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Trigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <ColorAnimation Storyboard.TargetName="Hover"
+                                                        Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+                                                        To="{StaticResource Color.Hover}" Duration="0:0:0.15" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.EnterActions>
+                            <Trigger.ExitActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <ColorAnimation Storyboard.TargetName="Hover"
+                                                        Storyboard.TargetProperty="(Border.Background).(SolidColorBrush.Color)"
+                                                        To="{StaticResource Color.Transparent}" Duration="0:0:0.25" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.ExitActions>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="Root" Property="RenderTransform">
+                                <Setter.Value>
+                                    <ScaleTransform ScaleX="0.94" ScaleY="0.94" />
+                                </Setter.Value>
+                            </Setter>
+                        </Trigger>
+                        <!-- Command.CanExecute = false → nút mờ (ví dụ: Xóa khi chưa chọn đối tượng) -->
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="Root" Property="Opacity" Value="0.4" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ===================== Chữ ===================== -->
+    <Style x:Key="PanelHeader" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="{StaticResource Font.Body}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="{StaticResource Brush.TextMuted}" />
+        <Setter Property="Margin" Value="8,8,8,8" />
+    </Style>
+
+    <Style x:Key="PropertyLabel" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="{StaticResource Font.Caption}" />
+        <Setter Property="Foreground" Value="{StaticResource Brush.TextMuted}" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Margin" Value="0,0,8,8" />
+    </Style>
+
+    <!-- Kế thừa style: BasedOn – giống "component con" kế thừa thuộc tính của component cha -->
+    <Style x:Key="PropertyValue" TargetType="TextBlock" BasedOn="{StaticResource PropertyLabel}">
+        <Setter Property="Foreground" Value="{StaticResource Brush.Text}" />
+        <Setter Property="FontSize" Value="{StaticResource Font.Body}" />
+    </Style>
+
+    <!-- ===================== Ô nhập trong bảng thuộc tính ===================== -->
+    <Style x:Key="PropertyBox" TargetType="TextBox">
+        <Setter Property="Margin" Value="{StaticResource Gap.Row}" />
+        <Setter Property="Padding" Value="{StaticResource Pad.Control}" />
+        <Setter Property="Background" Value="{StaticResource Brush.Surface}" />
+        <Setter Property="BorderBrush" Value="{StaticResource Brush.BorderInput}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TextBox">
+                    <Border x:Name="Bd" Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="{StaticResource Radius.Control}">
+                        <!-- PART_ContentHost: tên bắt buộc để TextBox đặt vùng soạn thảo vào -->
+                        <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}"
+                                      VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource Brush.Text}" />
+                        </Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource Brush.Primary}" />
+                        </Trigger>
+                        <Trigger Property="Validation.HasError" Value="True">
+                            <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource Brush.Axis}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <!-- Nhập sai kiểu (chữ vào ô số) → hiện lý do lỗi khi rê chuột -->
+            <Trigger Property="Validation.HasError" Value="True">
+                <Setter Property="ToolTip"
+                        Value="{Binding RelativeSource={RelativeSource Self}, Path=(Validation.Errors)[0].ErrorContent}" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style x:Key="PropertyCombo" TargetType="ComboBox">
+        <Setter Property="Margin" Value="{StaticResource Gap.Row}" />
+        <Setter Property="Height" Value="28" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+
+    <Style x:Key="ToolSeparator" TargetType="Border">
+        <Setter Property="Width" Value="1" />
+        <Setter Property="Margin" Value="8,8,12,8" />
+        <Setter Property="Background" Value="{StaticResource Brush.Border}" />
+    </Style>
+
+    <!-- Viền panel: một màu viền, một bán kính – nhất quán (consistency) -->
+    <Style x:Key="PanelBorder" TargetType="Border">
+        <Setter Property="Background" Value="{StaticResource Brush.Surface}" />
+        <Setter Property="BorderBrush" Value="{StaticResource Brush.Border}" />
+        <Setter Property="BorderThickness" Value="1" />
+    </Style>
+
+</ResourceDictionary>

@@ -1,0 +1,12 @@
+<!--
+    Học phần  : Đồ họa máy tính (Computer Graphics)
+    Bài       : Lab 07b (Buổi 7) – Luyện tập 2D: biểu đồ nội lực dầm đơn giản
+    Giảng viên: ThS. Nguyễn Văn Hải – hainv1@huce.edu.vn
+    Đơn vị    : NCM Tin học Xây dựng – Trường Đại học Xây dựng Hà Nội (HUCE)
+-->
+<Application x:Class="Lab07b_NoiLucDam.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             StartupUri="MainWindow.xaml">
+    <Application.Resources />
+</Application>

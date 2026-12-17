@@ -1,0 +1,50 @@
+<!--
+    Học phần  : Đồ họa máy tính (Computer Graphics)
+    Bài       : Lab 02 (Buổi 2) – Raster hóa với WriteableBitmap
+    Tệp       : MainWindow.xaml
+    Giảng viên: ThS. Nguyễn Văn Hải – hainv1@huce.edu.vn
+    Đơn vị    : NCM Tin học Xây dựng – Trường Đại học Xây dựng Hà Nội (HUCE)
+-->
+<Window x:Class="Lab02_Raster.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Lab 02 – Raster hóa: DDA, Bresenham, Midpoint Circle, Flood Fill"
+        Width="1150" Height="760" WindowStartupLocation="CenterScreen" FontSize="14">
+
+    <DockPanel>
+        <!-- ===== Bảng điều khiển bên trái ===== -->
+        <StackPanel DockPanel.Dock="Left" Width="300" Margin="10">
+            <TextBlock Text="Thuật toán" FontWeight="Bold" />
+            <ComboBox x:Name="CboAlgorithm" Margin="0,4,0,12" SelectedIndex="1"
+                      SelectionChanged="CboAlgorithm_SelectionChanged">
+                <ComboBoxItem Content="Đoạn thẳng – DDA" />
+                <ComboBoxItem Content="Đoạn thẳng – Bresenham" />
+                <ComboBoxItem Content="Đường tròn – Midpoint" />
+                <ComboBoxItem Content="Tô loang – Flood Fill (4 liên thông)" />
+            </ComboBox>
+
+            <CheckBox x:Name="ChkGrid" Content="Hiển thị lưới điểm ảnh" IsChecked="True"
+                      Margin="0,0,0,12" Click="ChkGrid_Click" />
+
+            <Button Content="Xóa màn hình" Margin="0,0,0,6" Click="BtnClear_Click" />
+            <Button Content="Ví dụ: tiết diện cột BTCT" Margin="0,0,0,6" Click="BtnColumn_Click" />
+            <Button Content="So sánh: DDA với Bresenham" Margin="0,0,0,6" Click="BtnCompare_Click" />
+            <Button Content="Đo thời gian (200 000 đoạn)" Margin="0,0,0,12" Click="BtnBenchmark_Click" />
+
+            <TextBlock Text="Hướng dẫn" FontWeight="Bold" />
+            <TextBlock x:Name="TxtHint" TextWrapping="Wrap" Margin="0,4,0,12" Foreground="DimGray" />
+
+            <TextBlock Text="Danh sách điểm ảnh / kết quả" FontWeight="Bold" />
+            <TextBox x:Name="TxtLog" Height="260" Margin="0,4,0,0" IsReadOnly="True"
+                     FontFamily="Consolas" VerticalScrollBarVisibility="Auto" TextWrapping="Wrap" />
+        </StackPanel>
+
+        <!-- ===== Vùng vẽ: Image hiển thị WriteableBitmap ===== -->
+        <Border BorderBrush="Gray" BorderThickness="1" Margin="0,10,10,10">
+            <!-- NearestNeighbor: phóng to không làm mờ, giữ nguyên ô vuông điểm ảnh -->
+            <Image x:Name="ImgCanvas" Stretch="Uniform"
+                   RenderOptions.BitmapScalingMode="NearestNeighbor"
+                   MouseLeftButtonDown="ImgCanvas_MouseLeftButtonDown" />
+        </Border>
+    </DockPanel>
+</Window>

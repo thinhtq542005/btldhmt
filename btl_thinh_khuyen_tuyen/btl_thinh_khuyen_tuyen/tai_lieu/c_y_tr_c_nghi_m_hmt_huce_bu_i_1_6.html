@@ -1,0 +1,1999 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cày Trắc Nghiệm ĐHMT HUCE (Buổi 1 - 6)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #F4F6F9;
+      color: #1F2937;
+    }
+    .huce-navy { background-color: #003366; }
+    .huce-navy-text { color: #003366; }
+    .huce-orange { background-color: #E07A1F; }
+    .huce-orange-text { color: #E07A1F; }
+    .option-btn {
+      transition: all 0.14s ease-out;
+    }
+    .option-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      border-color: #1565C0;
+      background-color: #F0F6FF;
+    }
+    .kbd-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 1.75rem;
+      height: 1.75rem;
+      padding: 0 0.4rem;
+      border-radius: 0.375rem;
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="huce-navy text-white shadow-md sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-lg bg-white/15 border border-white/25 flex items-center justify-center font-extrabold text-lg tracking-tight">
+          CG
+        </div>
+        <div>
+          <h1 class="font-bold text-base sm:text-lg leading-tight">Cày Đề Trắc Nghiệm Đồ Họa Máy Tính (HUCE)</h1>
+          <p class="text-xs text-blue-200">Tổng hợp 100% câu hỏi gốc trong Slide Buổi 1 – Buổi 6 &bull; GV: ThS. Nguyễn Văn Hải</p>
+        </div>
+      </div>
+
+      <!-- Mode Switcher -->
+      <div class="flex items-center bg-blue-950/70 p-1 rounded-xl border border-blue-800/60 text-xs sm:text-sm font-semibold">
+        <button id="tab-drill" onclick="switchMode('drill')" class="px-3 py-1.5 rounded-lg bg-[#E07A1F] text-white shadow-sm transition">
+          ⚡ Cày Lặp Câu Sai
+        </button>
+        <button id="tab-cheat" onclick="switchMode('cheat')" class="px-3 py-1.5 rounded-lg text-blue-100 hover:text-white transition">
+          📖 Bảng Học Thuộc Nhanh
+        </button>
+        <button id="tab-exam" onclick="switchMode('exam')" class="px-3 py-1.5 rounded-lg text-blue-100 hover:text-white transition">
+          ⏱️ Thi Thử 30 Phút
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Filter & Progress Bar -->
+  <section class="bg-white border-b border-slate-200 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <!-- Session Filter -->
+      <div class="flex flex-wrap items-center gap-1.5" id="session-filters">
+        <button onclick="setFilter('all')" data-filter="all" class="filter-pill px-2.5 py-1 rounded-lg text-xs font-semibold bg-blue-600 text-white">
+          Tất cả (72)
+        </button>
+        <button onclick="setFilter('slide')" data-filter="slide" class="filter-pill px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-100 text-amber-900 hover:bg-amber-200">
+          ⭐ Câu gốc trong Slide (48)
+        </button>
+        <button onclick="setFilter('1')" data-filter="1" class="filter-pill px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">
+          Buổi 1 (11)
+        </button>
+        <button onclick="setFilter('2')" data-filter="2" class="filter-pill px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">
+          Buổi 2 (12)
+        </button>
+        <button onclick="setFilter('3')" data-filter="3" class="filter-pill px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">
+          Buổi 3 (14)
+        </button>
+        <button onclick="setFilter('4')" data-filter="4" class="filter-pill px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">
+          Buổi 4 (13)
+        </button>
+        <button onclick="setFilter('5')" data-filter="5" class="filter-pill px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">
+          Buổi 5 (10)
+        </button>
+        <button onclick="setFilter('6')" data-filter="6" class="filter-pill px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">
+          Buổi 6 (12)
+        </button>
+        <button onclick="setFilter('wrong')" data-filter="wrong" id="btn-filter-wrong" class="filter-pill px-2.5 py-1 rounded-lg text-xs font-semibold bg-rose-100 text-rose-800 hover:bg-rose-200">
+          🔥 Câu hay sai (0)
+        </button>
+      </div>
+
+      <!-- Stats -->
+      <div class="flex items-center gap-3 text-xs font-semibold">
+        <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+          Đã thuộc: <strong id="stat-mastered">0</strong>/72
+        </span>
+        <span class="px-2.5 py-1 rounded-full bg-orange-50 text-orange-700 border border-orange-200">
+          Chuỗi đúng: <strong id="stat-streak">0</strong> 🔥
+        </span>
+        <button onclick="resetProgress()" class="text-slate-400 hover:text-rose-600 underline text-xs" title="Xóa tiến độ đã lưu để cày lại từ đầu">
+          Reset
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-5">
+
+    <!-- VIEW 1: ENDLESS DRILL MODE -->
+    <div id="view-drill" class="space-y-4">
+      <!-- Top Controls Bar -->
+      <div class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span id="drill-badge-session" class="px-2.5 py-1 rounded-md text-xs font-bold bg-blue-100 text-blue-900">Buổi 1</span>
+          <span id="drill-badge-origin" class="px-2.5 py-1 rounded-md text-xs font-bold bg-amber-100 text-amber-900">⭐ Câu hỏi gốc trong Slide</span>
+          <span id="drill-counter" class="text-xs font-semibold text-slate-500">Câu 1 / 72</span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 text-xs">
+          <label class="inline-flex items-center gap-1.5 cursor-pointer select-none font-medium text-slate-700">
+            <input type="checkbox" id="chk-peek" onchange="togglePeekMode()" class="rounded text-blue-600 focus:ring-blue-500" />
+            <span>Hiện sẵn đáp án đúng (Học thuộc bước 1)</span>
+          </label>
+          <label class="inline-flex items-center gap-1.5 cursor-pointer select-none font-medium text-slate-700">
+            <input type="checkbox" id="chk-shuffle-opt" checked onchange="renderCurrentDrill()" class="rounded text-blue-600 focus:ring-blue-500" />
+            <span>Đảo vị trí A/B/C/D</span>
+          </label>
+          <button onclick="shuffleDrillQueue()" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold">
+            🔀 Trộn ngẫu nhiên câu
+          </button>
+        </div>
+      </div>
+
+      <!-- Question Card -->
+      <div class="bg-white rounded-2xl shadow-md border border-slate-200 p-5 sm:p-7 space-y-5">
+        <div class="flex items-start justify-between gap-4">
+          <h2 id="drill-question" class="text-base sm:text-xl font-bold text-slate-900 leading-relaxed">
+            Đang tải câu hỏi...
+          </h2>
+        </div>
+
+        <!-- Instant Keyword Hint (Visible when Peek Mode is ON or after answering) -->
+        <div id="drill-keyword-box" class="hidden rounded-xl bg-amber-50 border border-amber-300 px-4 py-3 flex items-start gap-2.5">
+          <span class="text-lg">💡</span>
+          <div class="text-xs sm:text-sm text-amber-950">
+            <span class="font-bold uppercase tracking-wider text-amber-800">Mẹo nhìn 3 giây khoanh ngay:</span>
+            <span id="drill-keyword-text" class="font-semibold ml-1"></span>
+          </div>
+        </div>
+
+        <!-- Options List -->
+        <div id="drill-options" class="grid grid-cols-1 gap-3"></div>
+
+        <!-- Feedback & Explanation Box -->
+        <div id="drill-feedback" class="hidden rounded-xl p-4 border space-y-2 text-sm">
+          <div class="flex items-center justify-between">
+            <span id="drill-feedback-title" class="font-extrabold text-base"></span>
+            <span id="drill-requeue-note" class="text-xs font-semibold px-2 py-0.5 rounded bg-white/80"></span>
+          </div>
+          <p id="drill-explain-text" class="text-slate-700 leading-relaxed"></p>
+        </div>
+
+        <!-- Navigation Footer -->
+        <div class="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+          <div class="text-xs text-slate-400">
+            Phím tắt: bấm <kbd class="px-1.5 py-0.5 bg-slate-100 border rounded text-slate-600 font-mono">1</kbd> <kbd class="px-1.5 py-0.5 bg-slate-100 border rounded text-slate-600 font-mono">2</kbd> <kbd class="px-1.5 py-0.5 bg-slate-100 border rounded text-slate-600 font-mono">3</kbd> <kbd class="px-1.5 py-0.5 bg-slate-100 border rounded text-slate-600 font-mono">4</kbd> để chọn, <kbd class="px-1.5 py-0.5 bg-slate-100 border rounded text-slate-600 font-mono">Space</kbd> hoặc <kbd class="px-1.5 py-0.5 bg-slate-100 border rounded text-slate-600 font-mono">Enter</kbd> qua câu tiếp.
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="prevDrillQuestion()" class="px-3.5 py-2 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-100 text-xs sm:text-sm font-semibold">
+              ← Câu trước
+            </button>
+            <button id="btn-next-drill" onclick="nextDrillQuestion()" class="px-5 py-2 rounded-xl bg-[#003366] hover:bg-blue-900 text-white text-xs sm:text-sm font-bold shadow-sm">
+              Câu tiếp theo →
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW 2: CHEAT SHEET / FLASH-READ MODE -->
+    <div id="view-cheat" class="hidden space-y-4">
+      <div class="bg-white rounded-xl p-4 shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="font-bold text-base text-slate-900">Bảng Tổng Hợp Toàn Bộ Câu Hỏi & Từ Khóa Đáp Án Đúng</h2>
+          <p class="text-xs text-slate-500">Chỉ hiển thị đáp án đúng và mẹo nhận diện nhanh để em đọc lướt không bị nhiễu não bởi 3 phương án sai.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <input type="text" id="cheat-search" oninput="renderCheatSheet()" placeholder="Tìm nhanh từ khóa (vd: Bresenham, Casteljau, WCAG)..." class="px-3 py-1.5 text-xs sm:text-sm border border-slate-300 rounded-lg w-60 sm:w-72 focus:outline-none focus:border-blue-600" />
+          <button id="btn-toggle-hide-ans" onclick="toggleCheatHideAnswers()" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold">
+            🙈 Che đáp án để tự nhẩm
+          </button>
+        </div>
+      </div>
+
+      <div id="cheat-list" class="space-y-3"></div>
+    </div>
+
+    <!-- VIEW 3: 30-MINUTE MOCK EXAM MODE -->
+    <div id="view-exam" class="hidden space-y-4">
+      <div class="bg-white rounded-xl p-4 shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-3 sticky top-16 z-20">
+        <div>
+          <h2 class="font-bold text-base text-slate-900">Đề Thi Thử Trắc Nghiệm 1 (Tiết 3 Buổi 7 - 30 Câu / 30 Phút)</h2>
+          <p id="exam-status-sub" class="text-xs text-slate-500">Đề rút ngẫu nhiên phân bổ đều từ Buổi 1 đến Buổi 6.</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="px-3.5 py-1.5 rounded-xl bg-slate-900 text-white font-mono font-bold text-base flex items-center gap-1.5">
+            <span>⏱️</span>
+            <span id="exam-timer">30:00</span>
+          </div>
+          <button id="btn-submit-exam" onclick="submitExam()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm">
+            Nộp bài & Chấm điểm
+          </button>
+          <button onclick="startNewExam()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold">
+            Đề mới
+          </button>
+        </div>
+      </div>
+
+      <!-- Exam Score Banner -->
+      <div id="exam-result-banner" class="hidden rounded-2xl p-5 bg-gradient-to-r from-blue-900 to-slate-900 text-white shadow-lg flex flex-wrap items-center justify-between gap-4">
+        <div class="space-y-1">
+          <div class="text-xs uppercase tracking-wider text-blue-200 font-semibold">Kết quả bài thi thử</div>
+          <div id="exam-score-headline" class="text-2xl sm:text-3xl font-extrabold"></div>
+          <p id="exam-score-detail" class="text-xs sm:text-sm text-blue-100"></p>
+        </div>
+        <button id="btn-drill-exam-wrong" onclick="drillExamWrongAnswers()" class="px-4 py-2.5 rounded-xl bg-[#E07A1F] hover:bg-orange-600 text-white font-bold text-xs sm:text-sm shadow">
+          ⚡ Cày lại ngay những câu vừa làm sai
+        </button>
+      </div>
+
+      <div id="exam-questions-container" class="space-y-4"></div>
+    </div>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // NGÂN HÀNG 72 CÂU HỎI BÁM SÁT 100% SLIDE BÀI GIẢNG BUỔI 1 -> BUỔI 6 (HUCE)
+    // =========================================================================
+    const QUESTION_BANK = [
+      // ---------------- BUỔI 1: TỔNG QUAN ĐHMT & WPF 2D (11 CÂU) ----------------
+      {
+        id: "B1_01", session: 1, isSlideOriginal: true,
+        q: "[Câu hỏi ôn tập Buổi 1 - Slide 10, 41] Điểm khác biệt cốt lõi giữa Đồ họa máy tính (CG), Xử lý ảnh (Image Processing) và Thị giác máy tính (Computer Vision - CV) là gì?",
+        options: [
+          "CG: Mô hình → Ảnh; Xử lý ảnh: Ảnh → Ảnh; Thị giác máy tính (CV): Ảnh → Mô hình",
+          "CG: Ảnh → Mô hình; Xử lý ảnh: Ảnh → Ảnh; Thị giác máy tính (CV): Mô hình → Ảnh",
+          "CG: Ảnh → Ảnh; Xử lý ảnh: Mô hình → Ảnh; Thị giác máy tính (CV): Ảnh → Mô hình",
+          "Cả 3 lĩnh vực đều biến đổi từ Mô hình hình học sang Ảnh điểm ảnh (Pixel)"
+        ],
+        correct: 0,
+        keyword: "CG: Mô hình → Ảnh | Xử lý ảnh: Ảnh → Ảnh | CV: Ảnh → Mô hình",
+        explain: "Theo sơ đồ trang 5 (Slide 10 Buổi 1): Đồ họa máy tính (CG) tạo ảnh từ mô hình dữ liệu; Thị giác máy tính (CV) đi chiều ngược lại từ Ảnh rút ra Mô hình; còn Xử lý ảnh biến đổi từ Ảnh sang Ảnh."
+      },
+      {
+        id: "B1_02", session: 1, isSlideOriginal: true,
+        q: "[Kiểm tra nhanh & Ôn tập Buổi 1 - Slide 26, 41] Bộ đệm khung (Frame buffer) cho màn hình độ phân giải 2560 × 1440 với độ sâu màu 32 bit/điểm ảnh có dung lượng xấp xỉ bao nhiêu?",
+        options: [
+          "14,1 MiB (tức 14.745.600 byte)",
+          "3,5 MiB",
+          "28,1 MiB",
+          "7,9 MiB"
+        ],
+        correct: 0,
+        keyword: "2560 × 1440 × 4 byte ≈ 14,1 MiB (Còn Full HD 1920 × 1080 × 4 byte ≈ 7,9 MiB)",
+        explain: "32 bit = 4 byte/điểm ảnh. Số byte = 2560 × 1440 × 4 = 14.745.600 byte. Đổi sang MiB (chia cho 1024² = 1.048.576) = 14,0625 MiB ≈ 14,1 MiB."
+      },
+      {
+        id: "B1_03", session: 1, isSlideOriginal: true,
+        q: "[Khởi động Buổi 2 - Slide 20 Buổi 1 & Slide 5 Buổi 2] Bộ đệm khung (Frame buffer) của màn hình Full HD (1920 × 1080), 32 bit/điểm ảnh cần bao nhiêu byte (và xấp xỉ bao nhiêu MiB)?",
+        options: [
+          "8.294.400 byte (xấp xỉ 7,9 MiB / khung hình)",
+          "2.073.600 byte (xấp xỉ 2,0 MiB / khung hình)",
+          "14.745.600 byte (xấp xỉ 14,1 MiB / khung hình)",
+          "4.147.200 byte (xấp xỉ 4,0 MiB / khung hình)"
+        ],
+        correct: 0,
+        keyword: "Full HD 1920×1080×4 = 8.294.400 byte ≈ 7,9 MiB",
+        explain: "Ví dụ tính toán trang 10 (Slide 20 Buổi 1): 1920 × 1080 × 4 byte = 8.294.400 byte ≈ 7,9 MiB / khung hình. Ở tần số 60 Hz, mỗi khung hình có 1000/60 ≈ 16,7 ms."
+      },
+      {
+        id: "B1_04", session: 1, isSlideOriginal: true,
+        q: "[Kiểm tra nhanh Buổi 1 - Slide 23, 26] Định dạng tệp nào sau đây lưu trữ ảnh dưới dạng đồ họa Vector?",
+        options: [
+          "SVG (cùng với DWG, DXF)",
+          "PNG",
+          "JPG / JPEG",
+          "BMP"
+        ],
+        correct: 0,
+        keyword: "Vector = SVG, DWG, DXF (phóng to không vỡ). Raster = PNG, JPG.",
+        explain: "Theo Slide 23 & 26 Buổi 1: PNG, JPG là ma trận điểm ảnh (Raster). SVG, DWG, DXF lưu đối tượng hình học (Vector), khi phóng to không mất chi tiết."
+      },
+      {
+        id: "B1_05", session: 1, isSlideOriginal: true,
+        q: "[Kiểm tra nhanh Buổi 1 - Slide 25, 26] Cho hệ số tỷ lệ s = 50 px/m và tung độ gốc thế giới trên màn hình y0 = 500 px. Điểm có tung độ thế giới y = 2 m sẽ có tung độ màn hình ys bằng bao nhiêu?",
+        options: [
+          "400 px",
+          "600 px",
+          "100 px",
+          "250 px"
+        ],
+        correct: 0,
+        keyword: "ys = y0 - s·y = 500 - 50×2 = 400 px (nhớ dấu TRỪ vì trục y màn hình hướng xuống)",
+        explain: "Công thức Slide 25 Buổi 1: ys = y0 - s·y = 500 - 50 × 2 = 400 px."
+      },
+      {
+        id: "B1_06", session: 1, isSlideOriginal: true,
+        q: "[Câu hỏi ôn tập Buổi 1 - Slide 25, 41] Vì sao trong công thức đổi tung độ thế giới sang màn hình lại có dấu trừ (ys = y0 - s·y)?",
+        options: [
+          "Vì hệ tọa độ thế giới có trục y hướng lên, còn hệ tọa độ màn hình có gốc ở góc trên-trái và trục y hướng xuống dưới",
+          "Vì hệ tọa độ thế giới có trục y hướng xuống, còn màn hình có trục y hướng lên trên",
+          "Để thu nhỏ kích thước bản vẽ cho vừa với khung nhìn màn hình",
+          "Vì tọa độ màn hình luôn nhận giá trị âm"
+        ],
+        correct: 0,
+        keyword: "Thế giới y hướng LÊN, màn hình gốc trên-trái y hướng XUỐNG → phải trừ",
+        explain: "Theo Slide 25 & 33 Buổi 1: Khi y trong thế giới tăng (đi lên cao), điểm trên màn hình phải dịch lên phía mép trên (tức là giá trị ys giảm đi), nên công thức bắt buộc là dấu trừ."
+      },
+      {
+        id: "B1_07", session: 1, isSlideOriginal: true,
+        q: "[Câu hỏi ôn tập Buổi 1 - Slide 29, 30, 41] Sự khác biệt chính giữa Chế độ giữ lại (Retained mode) và Chế độ tức thời (Immediate mode) là gì?",
+        options: [
+          "Retained mode (như WPF, Three.js) tự lưu cây đối tượng cảnh và tự vẽ lại khi cần; còn Immediate mode (như OpenGL, Direct3D) ứng dụng phải tự quản lý và vẽ lại mỗi khung hình",
+          "Retained mode bắt lập trình viên xóa màn hình và gọi lệnh vẽ lại ở mọi khung hình 60 lần/giây",
+          "WPF sử dụng Immediate mode còn OpenGL sử dụng Retained mode",
+          "Immediate mode lập trình đơn giản hơn nhưng không kiểm soát được GPU"
+        ],
+        correct: 0,
+        keyword: "Retained mode (WPF, Three.js) = thư viện lưu cây đối tượng & tự vẽ lại",
+        explain: "Theo bảng so sánh Slide 30 Buổi 1: WPF và Three.js hoạt động theo chế độ giữ lại (Retained mode) - lưu cây đối tượng hình học và tự động vẽ lại khi giao diện thay đổi."
+      },
+      {
+        id: "B1_08", session: 1, isSlideOriginal: false,
+        q: "[Lịch sử ĐHMT - Slide 15, 16 Buổi 1] Nhà khoa học gốc Việt Bùi Tường Phong (1942–1975) đã công bố đóng góp nền tảng nào cho đồ họa máy tính vào năm 1975?",
+        options: [
+          "Mô hình chiếu sáng Phong (gồm 3 thành phần: Môi trường Ambient + Khuếch tán Diffuse + Phản xạ gương Specular) và kỹ thuật tô bóng Phong",
+          "Thuật toán vẽ đoạn thẳng chỉ dùng số nguyên Bresenham",
+          "Giải thuật bộ đệm độ sâu Z-buffer để khử mặt khuất",
+          "Chương trình vẽ tương tác đầu tiên Sketchpad"
+        ],
+        correct: 0,
+        keyword: "Bùi Tường Phong (1975) = Mô hình chiếu sáng Phong (Ambient + Diffuse + Specular)",
+        explain: "Theo Slide 15 & 16 Buổi 1: Sketchpad (1963) là của I. Sutherland, Bresenham (1965), Z-buffer (1974) là của E. Catmull, còn Bùi Tường Phong công bố mô hình chiếu sáng và tô bóng Phong năm 1975."
+      },
+      {
+        id: "B1_09", session: 1, isSlideOriginal: false,
+        q: "[Quy trình kết xuất - Slide 28 Buổi 1] Thứ tự đúng của 6 bước trong Quy trình kết xuất đồ họa (Rendering pipeline) là gì?",
+        options: [
+          "Mô hình hình học (Geometry) → Biến đổi (Transformation) → Chiếu (Projection) → Raster hóa (Rasterization) → Tô màu điểm ảnh (Shading) → Bộ đệm khung (Frame buffer)",
+          "Mô hình hình học → Raster hóa → Biến đổi → Chiếu → Tô màu điểm ảnh → Bộ đệm khung",
+          "Bộ đệm khung → Mô hình hình học → Chiếu → Biến đổi → Tô màu điểm ảnh → Raster hóa",
+          "Mô hình hình học → Tô màu điểm ảnh → Biến đổi → Chiếu → Raster hóa → Bộ đệm khung"
+        ],
+        correct: 0,
+        keyword: "Geometry → Transformation → Projection → Rasterization → Shading → Frame buffer",
+        explain: "Theo sơ đồ trang 14 (Slide 28 Buổi 1): Dữ liệu đỉnh đi từ Geometry qua Biến đổi, Chiếu xuống 2D, sau đó mới Raster hóa thành các điểm ảnh, tính màu (Shading) và ghi vào Frame buffer."
+      },
+      {
+        id: "B1_10", session: 1, isSlideOriginal: false,
+        q: "[Kiến trúc WPF - Slide 29, 33 Buổi 1] Trong WPF, thành phần lõi không phụ thuộc ngôn ngữ quản lý cây thị giác và giao tiếp trực tiếp với DirectX để kết xuất trên GPU có tên là gì?",
+        options: [
+          "milcore (nằm dưới PresentationFramework và PresentationCore, gọi xuống DirectX)",
+          "GDI+ / User32",
+          "OpenGL Shading Language",
+          "WriteableBitmap"
+        ],
+        correct: 0,
+        keyword: "PresentationFramework → PresentationCore → milcore → DirectX → GPU",
+        explain: "Theo sơ đồ kiến trúc trang 15 (Slide 29 Buổi 1): Thứ tự từ trên xuống là PresentationFramework → PresentationCore → milcore → DirectX → GPU."
+      },
+      {
+        id: "B1_11", session: 1, isSlideOriginal: false,
+        q: "[WPF Shapes - Slide 31, 33 Buổi 1] Khi khai báo nhiều phần tử Shape trong cùng một Canvas mà không đặt Panel.ZIndex, nguyên tắc hiển thị nào được áp dụng?",
+        options: [
+          "Phần tử khai báo sau sẽ vẽ đè lên phần tử khai báo trước (Painter's algorithm - thuật toán thợ vẽ)",
+          "Phần tử khai báo trước luôn nằm đè lên trên phần tử khai báo sau",
+          "Phần tử nào có diện tích nhỏ hơn sẽ tự động nổi lên trên",
+          "WPF báo lỗi biên dịch nếu hai hình chồng lên nhau"
+        ],
+        correct: 0,
+        keyword: "Khai báo SAU vẽ đè lên khai báo TRƯỚC (Painter's algorithm)",
+        explain: "Theo Slide 33 Buổi 1 và Slide 25 Buổi 5: WPF vẽ theo thứ tự khai báo (Painter's algorithm) – phần tử thêm vào sau sẽ đè lên phần tử vẽ trước."
+      },
+
+      // ---------------- BUỔI 2: RASTER HÓA 2D (12 CÂU) ----------------
+      {
+        id: "B2_01", session: 2, isSlideOriginal: true,
+        q: "[Khởi động Buổi 2 - Slide 5 Buổi 2 & Slide 23 Buổi 1] Vì sao mọi đối tượng đồ họa vector (đoạn thẳng, đường tròn, chữ, đa giác) đều bắt buộc phải trải qua bước Raster hóa trước khi hiển thị lên màn hình?",
+        options: [
+          "Vì màn hình hiển thị vật lý có cấu tạo là một lưới điểm ảnh rời rạc (Raster)",
+          "Vì GPU không thể thực hiện phép nhân ma trận trên tọa độ thực",
+          "Để giảm dung lượng bộ nhớ của tệp bản vẽ",
+          "Vì hệ điều hành Windows không hỗ trợ lưu trữ số thực"
+        ],
+        correct: 0,
+        keyword: "Màn hình là lưới điểm ảnh rời rạc (Raster) nên mọi hình vector đều phải raster hóa",
+        explain: "Theo Slide 23 Buổi 1 & Slide 5 Buổi 2: Thiết bị hiển thị là ma trận điểm ảnh (raster), nên mọi mô tả toán học vector đều phải quy đổi thành tập các pixel nguyên."
+      },
+      {
+        id: "B2_02", session: 2, isSlideOriginal: false,
+        q: "[Phương pháp trực tiếp - Slide 8 Buổi 2] Khi vẽ đoạn thẳng bằng phương pháp trực tiếp y = m·x + b (cho x chạy từng đơn vị rồi làm tròn y), hiện tượng gì xảy ra nếu độ dốc |m| > 1?",
+        options: [
+          "Đường thẳng bị đứt quãng (các điểm ảnh rời nhau theo phương dọc) do Δy lớn hơn Δx",
+          "Đường thẳng bị biến thành đường cong parabol",
+          "Chương trình bị chia cho 0",
+          "Đường thẳng dày gấp đôi bình thường"
+        ],
+        correct: 0,
+        keyword: "|m| > 1 mà tăng theo x thì đường bị ĐỨT QUÃNG → khắc phục bằng cách bước theo trục biến thiên lớn hơn",
+        explain: "Theo Slide 8 Buổi 2: Khi |m| > 1, mỗi bước x tăng 1 thì y nhảy hơn 1 đơn vị nên các điểm ảnh bị hở/đứt quãng. Thuật toán DDA khắc phục bằng cách lấy steps = max(|Δx|, |Δy|)."
+      },
+      {
+        id: "B2_03", session: 2, isSlideOriginal: false,
+        q: "[Thuật toán DDA - Slide 10, 11, 13 Buổi 2] Khi dùng thuật toán DDA vẽ đoạn thẳng từ (1, 1) đến (8, 5), số bước lặp (steps) và gia số yInc lần lượt là bao nhiêu?",
+        options: [
+          "steps = 7 và yInc = 4/7 ≈ 0,571",
+          "steps = 4 và yInc = 7/4 = 1,75",
+          "steps = 8 và yInc = 5/8 = 0,625",
+          "steps = 11 và yInc = 1,0"
+        ],
+        correct: 0,
+        keyword: "Δx = 7, Δy = 4 → steps = max(7, 4) = 7; yInc = Δy/steps = 4/7 ≈ 0,571",
+        explain: "Theo ví dụ Slide 11 Buổi 2: Δx = 8 - 1 = 7, Δy = 5 - 1 = 4. steps = max(|Δx|, |Δy|) = 7. Do đó xInc = 1 và yInc = 4/7 ≈ 0,571."
+      },
+      {
+        id: "B2_04", session: 2, isSlideOriginal: false,
+        q: "[So sánh DDA và Bresenham - Slide 13, 17, 23 Buổi 2] Ưu điểm vượt trội nhất của thuật toán Bresenham so với thuật toán DDA khi vẽ đoạn thẳng là gì?",
+        options: [
+          "Chỉ dùng số nguyên (int) và phép cộng/so sánh trong vòng lặp, hoàn toàn không có sai số tích lũy và không cần làm tròn số thực",
+          "Chỉ cần tính 1/8 đoạn thẳng rồi lấy đối xứng",
+          "Tự động khử răng cưa (anti-aliasing) mà không cần tính độ phủ",
+          "Vẽ được cả đường cong Bézier bậc 3"
+        ],
+        correct: 0,
+        keyword: "Bresenham = Chỉ dùng số nguyên (int), không làm tròn, không sai số tích lũy",
+        explain: "Theo bảng so sánh Slide 23 Buổi 2: DDA dùng số thực (double), phải làm tròn mỗi bước và có sai số tích lũy; Bresenham nhân Δx để khử phân số nên hoàn toàn dùng số nguyên."
+      },
+      {
+        id: "B2_05", session: 2, isSlideOriginal: true,
+        q: "[Bài tập tại lớp Bresenham - Slide 17, 19 Buổi 2] Dùng thuật toán Bresenham vẽ đoạn thẳng từ (0, 0) đến (6, 4). Giá trị tham số quyết định ban đầu p0 và hai hằng số cập nhật (2Δy, 2Δy - 2Δx) bằng bao nhiêu?",
+        options: [
+          "p0 = 2; 2Δy = 8; 2Δy - 2Δx = -4 (Điểm vẽ tiếp theo ở k=0 là (1, 1) và p1 = -2)",
+          "p0 = 1; 2Δy = 8; 2Δy - 2Δx = -6",
+          "p0 = -2; 2Δy = 4; 2Δy - 2Δx = -2",
+          "p0 = 6; 2Δy = 12; 2Δy - 2Δx = 4"
+        ],
+        correct: 0,
+        keyword: "Δx = 6, Δy = 4 → p0 = 2Δy - Δx = 8 - 6 = 2 (≥ 0 nên chọn B(1,1) và cộng 2Δy - 2Δx = -4)",
+        explain: "Theo công thức Slide 17 & bài tập Slide 19 Buổi 2: Δx = 6, Δy = 4 ⇒ 2Δy = 8; p0 = 2Δy - Δx = 8 - 6 = 2. Vì p0 ≥ 0 nên bước đầu tăng cả x và y lên (1, 1), và p1 = p0 + (2Δy - 2Δx) = 2 + (8 - 12) = -2."
+      },
+      {
+        id: "B2_06", session: 2, isSlideOriginal: false,
+        q: "[Ví dụ Bresenham - Slide 18 Buổi 2] Với đoạn thẳng từ (1, 1) đến (8, 5), có Δx = 7, Δy = 4. Tham số quyết định ban đầu p0 = 2Δy - Δx có giá trị là bao nhiêu?",
+        options: [
+          "p0 = 1 (vì 2×4 - 7 = 1 ≥ 0 nên điểm tiếp theo là (2, 2) và p1 = 1 + (8 - 14) = -5)",
+          "p0 = -3",
+          "p0 = 3",
+          "p0 = 0"
+        ],
+        correct: 0,
+        keyword: "Đoạn (1,1)→(8,5): Δx=7, Δy=4 → p0 = 2(4) - 7 = 1, p1 = -5",
+        explain: "Theo bảng tính sẵn ở Slide 18 Buổi 2: p0 = 2Δy - Δx = 8 - 7 = 1. Do p0 ≥ 0 nên chọn điểm (2, 2) và p1 = 1 + (2Δy - 2Δx) = 1 - 6 = -5."
+      },
+      {
+        id: "B2_07", session: 2, isSlideOriginal: true,
+        q: "[Câu hỏi ôn tập Buổi 2 - Slide 25, 41] Vì sao thuật toán Midpoint vẽ đường tròn chỉ cần tính toán các điểm ảnh trên 1/8 cung tròn (từ x = 0, y = r đến khi x ≥ y)?",
+        options: [
+          "Vì đường tròn có tính đối xứng 8 phần (8 octants) qua hai trục tọa độ và hai đường phân giác y = ±x; 7 điểm còn lại suy ra chỉ bằng cách đổi dấu và hoán đổi x, y",
+          "Vì 7/8 cung tròn còn lại nằm ngoài màn hình",
+          "Vì hàm căn bậc hai chỉ xác định trên góc phần tám thứ nhất",
+          "Vì WPF tự động vẽ 7 phần còn lại bằng phần cứng"
+        ],
+        correct: 0,
+        keyword: "Đường tròn đối xứng 8 phần → tính 1 điểm từ (0, r) đến x = y sẽ suy ra được 8 điểm",
+        explain: "Theo Slide 25 & 41 Buổi 2: Nhờ tính đối xứng 8 phần (±x, ±y) và (±y, ±x), ta chỉ cần tính cung 1/8 từ (0, r) đến x = y, tránh được phép khai căn tốn kém và giúp điểm phân bố đều."
+      },
+      {
+        id: "B2_08", session: 2, isSlideOriginal: true,
+        q: "[Câu hỏi ôn tập Buổi 2 - Slide 27, 41] Khi tính tay thuật toán Midpoint vẽ đường tròn tâm (0, 0) bán kính r = 8, giá trị tham số quyết định ban đầu p0 = 1 - r và điểm vẽ đầu tiên sau (0, 8) là gì?",
+        options: [
+          "p0 = -7 (< 0 nên giữ nguyên y = 8, chọn điểm (1, 8) và cập nhật p1 = -7 + 2(1) + 1 = -4)",
+          "p0 = -8 (< 0 nên chọn điểm (1, 7) và p1 = -5)",
+          "p0 = 7 (≥ 0 nên chọn điểm (1, 7) và p1 = -6)",
+          "p0 = -9 (< 0 nên chọn điểm (1, 10))"
+        ],
+        correct: 0,
+        keyword: "r = 8 → p0 = 1 - r = -7 (< 0 chọn A(1, 8), p1 = p0 + 2x1 + 1 = -7 + 3 = -4)",
+        explain: "Áp dụng công thức Slide 27 cho Câu hỏi ôn tập 1 (Slide 41 Buổi 2): Với r = 8, p0 = 1 - 8 = -7. Vì p0 < 0 nên tại k=0 ta chọn A(x0+1, y0) = (1, 8), và p1 = p0 + 2x1 + 1 = -7 + 2(1) + 1 = -4."
+      },
+      {
+        id: "B2_09", session: 2, isSlideOriginal: true,
+        q: "[Câu hỏi ôn tập Buổi 2 - Slide 32, 41] Vì sao vùng kín có đường biên vẽ bằng thuật toán Bresenham bắt buộc phải tô loang (Flood fill) theo 4 liên thông mà không được dùng 8 liên thông?",
+        options: [
+          "Vì đường biên Bresenham là đường 8 liên thông (các điểm biên có thể chỉ chạm nhau ở góc chéo), nếu tô loang 8 liên thông thì màu sẽ bị rò rỉ (tràn) qua khe chéo ra ngoài",
+          "Vì tô 8 liên thông làm giảm một nửa số màu của bảng màu RGB",
+          "Vì thuật toán Bresenham không vẽ được đường chéo",
+          "Vì ngăn xếp (Stack) chỉ lưu được tối đa 4 phần tử cùng lúc"
+        ],
+        correct: 0,
+        keyword: "Biên Bresenham là 8 liên thông → phải tô 4 liên thông để KHÔNG RÒ MÀU QUA KHE CHÉO",
+        explain: "Theo Lưu ý quan trọng ở Slide 32 Buổi 2: Đường thẳng Bresenham đi chéo chỉ nối các pixel theo đỉnh chéo (8 liên thông). Nếu hạt giống loang theo cả 8 hướng (gồm 4 hướng chéo) thì sẽ nhảy xuyên qua khe chéo của biên."
+      },
+      {
+        id: "B2_10", session: 2, isSlideOriginal: true,
+        q: "[Câu hỏi ôn tập Buổi 2 - Slide 33, 41] Rủi ro lớn nhất khi cài đặt thuật toán tô loang (Flood fill) bằng hàm đệ quy trực tiếp thay vì dùng cấu trúc Ngăn xếp (Stack) tường minh là gì?",
+        options: [
+          "Tràn bộ nhớ ngăn xếp lời gọi hàm (StackOverflowException) khi vùng cần tô có diện tích lớn (nhiều điểm ảnh)",
+          "Màu tô bị biến đổi sang hệ màu HSV",
+          "Không kiểm tra được màu của điểm hạt giống (seed)",
+          "Chỉ tô được hình tròn mà không tô được hình chữ nhật"
+        ],
+        correct: 0,
+        keyword: "Flood fill đệ quy = Tràn ngăn xếp (Stack Overflow) khi vùng tô lớn → phải dùng Stack tường minh",
+        explain: "Theo Slide 33 & 41 Buổi 2: Một vùng vài chục nghìn pixel nếu gọi đệ quy sâu sẽ làm tràn Call Stack của hệ thống, nên thực tế phải dùng cấu trúc dữ liệu Stack<T> trên Heap."
+      },
+      {
+        id: "B2_11", session: 2, isSlideOriginal: true,
+        q: "[Khởi động Buổi 3 - Slide 5 Buổi 3 & Slide 34 Buổi 2] Thuật toán tô đa giác theo dòng quét (Scan-line) cần dữ liệu đầu vào gì mà thuật toán tô loang (Flood fill) không cần?",
+        options: [
+          "Danh sách tọa độ các đỉnh/cạnh hình học (vector) của đa giác để tính giao điểm với từng dòng quét y",
+          "Tọa độ điểm hạt giống (seed point) và màu của các điểm ảnh lân cận trong bộ đệm khung",
+          "Ma trận biến đổi 3 × 3 của camera",
+          "Độ sáng tương đối theo chuẩn WCAG 2.2"
+        ],
+        correct: 0,
+        keyword: "Scan-line cần danh sách ĐỈNH/CẠNH đa giác (tính giao điểm), còn Flood fill chỉ cần điểm hạt giống (seed) trên ảnh pixel",
+        explain: "Theo Slide 31, 34 Buổi 2 & Slide 5 Buổi 3: Flood fill hoạt động trên mức điểm ảnh (chỉ cần 1 điểm seed trong vùng kín), còn Scan-line hoạt động trên mức hình học (cần biết phương trình các cạnh đa giác để tìm giao điểm x1, x2, x3, x4 rồi tô từng cặp theo quy tắc chẵn–lẻ)."
+      },
+      {
+        id: "B2_12", session: 2, isSlideOriginal: true,
+        q: "[Bài tập thảo luận Buổi 2 - Slide 40 Buổi 2 & Slide 25 Buổi 5] Khi lập trình vẽ mặt cắt tiết diện cột/dầm bê tông cốt thép bằng thuật toán tô loang (Lab 02), vì sao nên vẽ các thanh cốt thép đặc TRƯỚC khi tô loang nền bê tông (hoặc ngược lại trong Painter's algorithm)?",
+        options: [
+          "Trong Lab 02 (tô loang theo màu hạt giống): nếu vẽ các vòng tròn thép đặc trước thì khi tô loang nền bê tông, màu bê tông sẽ tự động dừng lại quanh biên các thanh thép mà không làm mất thép; còn nếu dùng Painter's algorithm (Buổi 5) thì vẽ nền bê tông trước rồi vẽ thép đè lên sau",
+          "Vì cốt thép luôn có tọa độ âm còn bê tông có tọa độ dương",
+          "Vì đường tròn Midpoint không thể vẽ trên nền đã có màu",
+          "Vì WPF không cho phép vẽ hình tròn sau hình chữ nhật"
+        ],
+        correct: 0,
+        keyword: "Tô loang (Lab 02): vẽ thép trước để biên thép chặn màu loang; Painter's algorithm (Lab 05): vẽ bê tông trước, vẽ thép đè lên sau",
+        explain: "Theo Slide 40 Buổi 2 và Slide 25 Buổi 5: Cần phân biệt rõ 2 cơ chế: với Flood Fill (loang vùng cùng màu nền trắng), vẽ thép trước sẽ tạo biên chặn màu loang; còn với vẽ lớp (Painter's algorithm ở Buổi 5), lớp vẽ sau đè lên lớp vẽ trước nên vẽ bê tông trước rồi vẽ cốt đai, thép dọc đè lên trên."
+      },
+
+      // ---------------- BUỔI 3: ĐỒ HỌA VECTOR 2D, MÀU SẮC & BRUSH (14 CÂU) ----------------
+      {
+        id: "B3_01", session: 3, isSlideOriginal: true,
+        q: "[Khởi động Buổi 3 - Slide 5 Buổi 3] Một bản vẽ mặt bằng rộng 24 m hiển thị vừa khít chiều ngang 1920 điểm ảnh trên màn hình. Hỏi 1 điểm ảnh (pixel) tương ứng với bao nhiêu mm ngoài thực tế?",
+        options: [
+          "12,5 mm (vì 24.000 mm / 1920 px = 12,5 mm/px)",
+          "0,08 mm",
+          "1,25 mm",
+          "80 mm"
+        ],
+        correct: 0,
+        keyword: "24 m = 24.000 mm → 24.000 / 1920 = 12,5 mm/điểm ảnh",
+        explain: "Đổi 24 m = 24.000 mm. Mỗi điểm ảnh ứng với 24.000 / 1920 = 12,5 mm."
+      },
+      {
+        id: "B3_02", session: 3, isSlideOriginal: false,
+        q: "[Đơn vị DIP - Slide 7 Buổi 3] Trong WPF, đơn vị độc lập thiết bị (DIP - Device-Independent Pixel) được định nghĩa bằng bao nhiêu inch, và ở mức thu phóng màn hình Windows 125% thì 1 DIP bằng bao nhiêu điểm ảnh vật lý?",
+        options: [
+          "1 DIP = 1/96 inch; ở mức phóng 125% thì 1 DIP = 1,25 điểm ảnh vật lý",
+          "1 DIP = 1/72 inch; ở mức phóng 125% thì 1 DIP = 0,8 điểm ảnh vật lý",
+          "1 DIP = 1 mm; luôn cố định bằng 1 điểm ảnh ở mọi độ phân giải",
+          "1 DIP = 1/120 inch; ở mức phóng 125% thì 1 DIP = 1,5 điểm ảnh vật lý"
+        ],
+        correct: 0,
+        keyword: "1 DIP = 1/96 inch; phóng 125% → 1 DIP = 1,25 pixel",
+        explain: "Theo Slide 7 Buổi 3: Đơn vị chuẩn của WPF là DIP = 1/96 inch. Khi màn hình đặt tỷ lệ 125% (120 DPI), 1 DIP = 1,25 pixel."
+      },
+      {
+        id: "B3_03", session: 3, isSlideOriginal: true,
+        q: "[Câu hỏi ôn tập Buổi 3 - Slide 9, 10, 49] Trong công thức ánh xạ Window–Viewport, vì sao ta phải chọn hệ số tỷ lệ chung s = min(sx, sy)?",
+        options: [
+          "Để giữ nguyên tỷ lệ hình học (không bị méo/biến dạng co giãn lệch theo hai phương) và đảm bảo toàn bộ cửa sổ bản vẽ (Window) nằm trọn bên trong khung nhìn (Viewport)",
+          "Để hình vẽ tự động xoay 90 độ cho vừa màn hình dọc",
+          "Để tăng tốc độ tính toán của GPU",
+          "Để lật ngược trục tung y từ dưới lên trên"
+        ],
+        correct: 0,
+        keyword: "s = min(sx, sy) → Giữ tỷ lệ (không méo hình) và vừa khít trọn trong Viewport",
+        explain: "Theo Slide 9 & 10 Buổi 3: Nếu dùng sx và sy khác nhau hình sẽ bị méo (tròn thành elip); nếu lấy max(sx, sy) thì một chiều của bản vẽ sẽ bị tràn ra ngoài Viewport. Do đó bắt buộc chọn s = min(sx, sy)."
+      },
+      {
+        id: "B3_04", session: 3, isSlideOriginal: true,
+        q: "[Bài tập tại lớp Buổi 3 & Khởi động Buổi 4 - Slide 10, 11 Buổi 3] Cho Window [0; 18.000] × [0; 9.000] mm và Viewport [0; 900] × [0; 500] DIP (suy ra s = 0,05 DIP/mm, OffsetX = 0, OffsetY = 500). Điểm cột B-2 (6.000; 4.500) mm hiện ở đâu trên màn hình, và nếu con trỏ chuột ở (450; 100) DIP thì tọa độ thực (mm) là bao nhiêu?",
+        options: [
+          "Cột B-2 ở (300; 275) DIP; Con trỏ chuột (450; 100) DIP ứng với (9.000; 8.000) mm",
+          "Cột B-2 ở (300; 225) DIP; Con trỏ chuột (450; 100) DIP ứng với (9.000; 2.000) mm",
+          "Cột B-2 ở (275; 300) DIP; Con trỏ chuột (450; 100) DIP ứng với (8.000; 9.000) mm",
+          "Cột B-2 ở (600; 450) DIP; Con trỏ chuột (450; 100) DIP ứng với (4.500; 1.000) mm"
+        ],
+        correct: 0,
+        keyword: "B-2(6000; 4500) → (300; 275) DIP | Chuột (450; 100) DIP → (9000; 8000) mm",
+        explain: "Theo Slide 11 Buổi 3 và Slide 27 Buổi 4: xs = 6000×0,05 = 300; ys = 500 - 4500×0,05 = 275. Phép ngược cho chuột (450; 100): xw = 450 / 0,05 = 9000 mm; yw = (500 - 100) / 0,05 = 8000 mm."
+      },
+      {
+        id: "B3_05", session: 3, isSlideOriginal: false,
+        q: "[Shape vs Geometry - Slide 17, 18 Buổi 3] Điểm khác nhau căn bản giữa lớp Shape và lớp Geometry trong WPF là gì?",
+        options: [
+          "Shape là UIElement (có Fill, Stroke, tự vẽ lên màn hình và nhận sự kiện chuột), còn Geometry là Freezable (chỉ mô tả toán học của hình, không tự vẽ, dùng làm dữ liệu cho Path.Data, cắt ghép hoặc hit test)",
+          "Geometry có thể nhận trực tiếp sự kiện MouseDown còn Shape thì không",
+          "Shape dùng để cắt ghép hai hình theo phép toán tập hợp (Union, Intersect, Exclude) còn Geometry thì không",
+          "Shape nhẹ hơn Geometry vì không tham gia vào hệ thống bố cục (Layout)"
+        ],
+        correct: 0,
+        keyword: "Shape (UIElement) = tự vẽ, có sự kiện chuột | Geometry (Freezable) = chỉ mô tả hình, không tự vẽ, dùng cho Path.Data",
+        explain: "Theo bảng đối chiếu Slide 17 Buổi 3: Path chính là cầu nối nhận một Geometry vào thuộc tính Path.Data (Geometry mô tả hình, Path vẽ hình)."
+      },
+      {
+        id: "B3_06", session: 3, isSlideOriginal: false,
+        q: "[Cú pháp Path Markup - Slide 20 Buổi 3] Trong ngôn ngữ ký hiệu đường dẫn (Path Markup mini-language) của WPF, các ký tự lệnh M, L, Q, C, A, Z và tiền tố F0 / F1 có ý nghĩa gì?",
+        options: [
+          "M: Move (di chuyển), L: đoạn thẳng, Q: Bézier bậc 2, C: Bézier bậc 3, A: cung elip, Z: đóng kín hình; F0 là EvenOdd, F1 là Nonzero (Chữ hoa: tọa độ tuyệt đối, chữ thường: tương đối)",
+          "M: mặt cắt, L: lưới trục, Q: quay, C: đường tròn, A: alpha, Z: zoom; F0 là Nonzero, F1 là EvenOdd",
+          "Q là Bézier bậc 3 còn C là Bézier bậc 2; chữ hoa là tọa độ tương đối",
+          "Z là lệnh xóa hình và F0 là tắt tô màu"
+        ],
+        correct: 0,
+        keyword: "M(Move), L(Line), Q(Quadratic-Bậc 2), C(Cubic-Bậc 3), A(Arc), Z(Đóng hình) | Hoa=Tuyệt đối, thường=Tương đối | F0=EvenOdd, F1=Nonzero",
+        explain: "Theo bảng Slide 20 Buổi 3: Q = Quadratic (bậc 2, 1 điểm điều khiển), C = Cubic (bậc 3, 2 điểm điều khiển). Tiền tố F0 đặt quy tắc tô EvenOdd, F1 đặt Nonzero."
+      },
+      {
+        id: "B3_07", session: 3, isSlideOriginal: true,
+        q: "[Câu hỏi ôn tập Buổi 3 - Slide 21, 22, 49] Khi nào hai quy tắc tô vùng FillRule là EvenOdd (chẵn–lẻ) và Nonzero (khác không) cho kết quả tô khác nhau (ví dụ tại tâm ngôi sao 5 cánh tự cắt hoặc hai vòng tròn đồng tâm cùng chiều)?",
+        options: [
+          "Khi tia bắn từ điểm xét ra vô cùng cắt các cạnh biên một số CHẴN lần (ví dụ 2 lần) nhưng các cạnh đó đi CÙNG CHIỀU nên tổng chỉ số cuốn (winding number) KHÁC 0 (ví dụ bằng +2): lúc này EvenOdd coi là NGOÀI (không tô), còn Nonzero coi là TRONG (có tô)",
+          "Khi tia bắn từ điểm xét cắt biên đúng 1 lần duy nhất",
+          "Khi hình đa giác là hình chữ nhật đơn không tự cắt",
+          "Khi điểm xét nằm hoàn toàn bên ngoài hộp bao của hình (số lần cắt = 0)"
+        ],
+        correct: 0,
+        keyword: "Khác nhau khi: Số lần cắt là CHẴN (>0, vd 2 lần) nhưng cùng chiều nên Chỉ số cuốn ≠ 0 (vd ±2) → EvenOdd = Ngoài (rỗng), Nonzero = Trong (đặc)",
+        explain: "Theo Slide 21 & 22 Buổi 3 (Bài tập ngôi sao 5 cánh): Điểm A ở chính giữa tâm ngôi sao có tia ngang cắt 2 cạnh cùng chiều đi lên ⇒ Số lần cắt = 2 (chẵn → EvenOdd không tô, rỗng ruột), nhưng Chỉ số cuốn = +2 ≠ 0 (→ Nonzero có tô đặc)."
+      },
+      {
+        id: "B3_08", session: 3, isSlideOriginal: false,
+        q: "[Đường cong Bézier - Slide 25, 26 Buổi 3] Phát biểu nào sau đây là ĐÚNG về tính chất của đường cong Bézier bậc 3 có 4 điểm điều khiển P0, P1, P2, P3?",
+        options: [
+          "Đường cong đi qua hai điểm đầu mút P0 và P3, tiếp tuyến tại P0 cùng phương P0P1, nằm trọn trong bao lồi của 4 điểm điều khiển, và tại t = 0,5 có bộ 4 trọng số Bernstein là (1/8, 3/8, 3/8, 1/8)",
+          "Đường cong luôn đi qua tất cả 4 điểm điều khiển P0, P1, P2, P3",
+          "Tổng các đa thức cơ sở Bernstein phụ thuộc vào tọa độ các điểm điều khiển và bằng 0 tại t = 0,5",
+          "Khi thực hiện phép biến đổi affine (quay, tịnh tiến) lên đường cong, ta không thể biến đổi trực tiếp trên các điểm điều khiển"
+        ],
+        correct: 0,
+        keyword: "Qua P0 và Pn | Tiếp tuyến P0P1 | Nằm trong bao lồi | Tổng trọng số = 1 | Tại t=0,5 trọng số là (1/8, 3/8, 3/8, 1/8)",
+        explain: "Theo Slide 25 & 26 Buổi 3: P1, P2 chỉ 'kéo' đường cong chứ thường không nằm trên đường cong. Tổng các trọng số Bernstein luôn bằng 1 với mọi t ∈ [0, 1]."
+      },
+      {
+        id: "B3_09", session: 3, isSlideOriginal: true,
+        q: "[Ví dụ & Bài tập tại lớp + Câu hỏi ôn tập Buổi 3 - Slide 28, 29, 49] Cho đường cong Bézier bậc 3 với 4 điểm điều khiển P0(0; 0), P1(2; 4), P2(6; 4), P3(8; 0). Tọa độ điểm B(t) tại t = 0,5; t = 0,25 và t = 0,75 lần lượt bằng bao nhiêu?",
+        options: [
+          "B(0,5) = (4; 3); B(0,25) = (2,125; 2,25) tức (17/8; 9/4); và B(0,75) = (5,875; 2,25) tức (47/8; 9/4)",
+          "B(0,5) = (4; 4); B(0,25) = (2; 2); và B(0,75) = (6; 2)",
+          "B(0,5) = (4; 2); B(0,25) = (2; 3); và B(0,75) = (6; 3)",
+          "B(0,5) = (3; 4); B(0,25) = (1,5; 2); và B(0,75) = (6,5; 2)"
+        ],
+        correct: 0,
+        keyword: "Với P0(0,0), P1(2,4), P2(6,4), P3(8,0): B(0,5) = (4; 3) | B(0,25) = (2,125; 2,25) | B(0,75) = (5,875; 2,25)",
+        explain: "1) Tại t = 0,5 (Slide 28): B(0,5) = 1/8(0;0) + 3/8(2;4) + 3/8(6;4) + 1/8(8;0) = (4; 3). 2) Tại t = 0,25 (Slide 29, trọng số 27/64, 27/64, 9/64, 1/64): x = (27×0 + 27×2 + 9×6 + 1×8)/64 = 116/64 = 2,125; y = (0 + 108 + 36 + 0)/64 = 144/64 = 2,25. 3) Tại t = 0,75 (Câu ôn tập 2 Slide 49, đối xứng qua x = 4): x = 8 - 2,125 = 5,875; y = 2,25."
+      },
+      {
+        id: "B3_10", session: 3, isSlideOriginal: false,
+        q: "[Thuật toán de Casteljau & Chia đôi - Slide 27, 30 Buổi 3] Khi tính điểm B(t) trên đường cong Bézier bậc n bằng thuật toán de Casteljau, số phép nội suy tuyến tính (lerp) cần thực hiện là bao nhiêu và hai nửa đường cong chia đôi (Left, Right) được lấy từ đâu?",
+        options: [
+          "Cần n(n + 1)/2 phép lerp (bậc 3 là 6 phép lerp); nửa trái (Left) lấy điểm ĐẦU của mỗi mức P0^(0)..P0^(n), nửa phải (Right) lấy điểm CUỐI của mỗi mức đi ngược",
+          "Cần 2^n phép lerp; nửa trái lấy các điểm chẵn, nửa phải lấy các điểm lẻ",
+          "Cần n phép lerp; không thể dùng các điểm trung gian để chia đôi đường cong",
+          "Cần n² phép lerp; hai nửa sau khi chia là đường cong bậc thấp hơn đường cong gốc"
+        ],
+        correct: 0,
+        keyword: "Khối lượng = n(n+1)/2 phép lerp (bậc 3 = 6 lerp) | Chia đôi: Left = điểm đầu mỗi mức, Right = điểm cuối mỗi mức",
+        explain: "Theo Slide 27 & 30 Buổi 3: Với bậc n, số phép lerp là n + (n-1) + ... + 1 = n(n+1)/2. Các điểm trung gian cho luôn 2 đường Bézier con cùng bậc n ghép trùng khít đường gốc."
+      },
+      {
+        id: "B3_11", session: 3, isSlideOriginal: true,
+        q: "[Câu hỏi ôn tập Buổi 3 - Slide 37, 49] Khi tính khoảng cách từ điểm P đến đoạn thẳng AB bằng tham số hình chiếu t = ((P - A)·(B - A)) / |B - A|², vì sao bắt buộc phải kẹp (clamp) giá trị t vào đoạn [0, 1]?",
+        options: [
+          "Vì nếu không kẹp t ∈ [0, 1], điểm hình chiếu Q = A + t(B - A) sẽ rơi ra ngoài hai đầu mút trên đường thẳng kéo dài (t < 0 thì điểm gần nhất trên đoạn thực chất là đầu A, t > 1 thì điểm gần nhất là đầu B)",
+          "Vì tích vô hướng của hai vector luôn nằm trong khoảng [0, 1]",
+          "Để tránh phép chia cho 0 khi hai điểm A và B trùng nhau",
+          "Vì tọa độ màn hình chỉ nhận giá trị từ 0 đến 1"
+        ],
+        correct: 0,
+        keyword: "Phải kẹp t ∈ [0, 1] vì đoạn thẳng hữu hạn: t < 0 kẹp về 0 (gần mút A nhất), t > 1 kẹp về 1 (gần mút B nhất)",
+        explain: "Theo Slide 37 & 49 Buổi 3: Công thức hình chiếu vuông góc tính trên đường thẳng vô hạn chứa AB. Với đoạn thẳng hữu hạn AB, nếu hình chiếu rơi ngoài đầu B (như ví dụ P'(13; 4) có t = 1,3 > 1) thì phải kẹp t = 1 để lấy Q = B (khoảng cách d = |P' - B| = 5)."
+      },
+      {
+        id: "B3_12", session: 3, isSlideOriginal: true,
+        q: "[Bài tập & Câu hỏi ôn tập Buổi 3 - Slide 40, 49] Khi chuyển đổi màu từ mô hình RGB sang HSV cho: (1) màu xanh HUCE #003366 = (0, 51, 102); (2) màu cam #E07A1F = (224, 122, 31); và (3) màu hồng tím (255, 0, 128), kết quả (H, S, V) lần lượt là gì?",
+        options: [
+          "#003366 → (H = 210°, S = 100%, V = 40%); #E07A1F → (H ≈ 28,2°, S ≈ 86,2%, V ≈ 87,8%); và (255, 0, 128) → (H ≈ 329,9° hay 330°, S = 100%, V = 100%)",
+          "#003366 → (H = 120°, S = 50%, V = 40%); #E07A1F → (H = 60°, S = 50%, V = 50%); và (255, 0, 128) → (H = 240°, S = 50%, V = 100%)",
+          "#003366 → (H = 240°, S = 100%, V = 100%); #E07A1F → (H = 0°, S = 100%, V = 88%); và (255, 0, 128) → (H = 300°, S = 100%, V = 50%)",
+          "#003366 → (H = 30°, S = 40%, V = 100%); #E07A1F → (H = 210°, S = 86%, V = 88%); và (255, 0, 128) → (H = 180°, S = 100%, V = 100%)"
+        ],
+        correct: 0,
+        keyword: "#003366: (210°, 100%, 40%) | #E07A1F: (28°, 86,2%, 87,8%) | (255, 0, 128): (330°, 100%, 100%)",
+        explain: "Áp dụng công thức Slide 40 Buổi 3: 1) #003366 có r=0, g=0,2, b=0,4 ⇒ V=40%, S=100%, H=60°((0-0,2)/0,4 + 4)=210°. 2) #E07A1F (224,122,31) có M=224/255≈0,878, m=31/255≈0,122, Δ=193/255 ⇒ V=87,8%, S=193/224≈86,2%, H=60°×(122-31)/193 ≈ 28,2° (Slide 15 Buổi 6 ghi H=28°). 3) (255,0,128) có M=r=1, m=0, Δ=1 ⇒ V=100%, S=100%, H=60°((0 - 128/255)/1 mod 6) = 60°×(5,498) ≈ 330°."
+      },
+      {
+        id: "B3_13", session: 3, isSlideOriginal: true,
+        q: "[Trộn màu Alpha & Nội suy thang màu - Slide 41, 44 Buổi 3] (1) Màu cam Cf = (224, 122, 31) với α = 0,5 vẽ đè lên nền trắng Cb = (255, 255, 255) cho màu kết quả là gì? (2) Ứng suất σ = 75 MPa nằm giữa điểm dừng 50 MPa (lục: 0, 200, 0) và 100 MPa (đỏ: 255, 0, 0) có màu nội suy là gì?",
+        options: [
+          "Màu trộn Alpha trên nền trắng = (240, 189, 143); Màu ứng suất 75 MPa (t = 0,5) = (128, 100, 0)",
+          "Màu trộn Alpha trên nền trắng = (112, 61, 16); Màu ứng suất 75 MPa = (255, 200, 0)",
+          "Màu trộn Alpha trên nền trắng = (207, 156, 110); Màu ứng suất 75 MPa = (64, 150, 0)",
+          "Màu trộn Alpha trên nền trắng = (224, 122, 31); Màu ứng suất 75 MPa = (128, 128, 128)"
+        ],
+        correct: 0,
+        keyword: "Trộn cam α=0,5 nền trắng → (240, 189, 143) [nền xám: (207,156,110); nền đen: (112,61,16)] | Nội suy 75 MPa → (128, 100, 0)",
+        explain: "Theo Slide 41 Buổi 3: C = α·Cf + (1-α)·Cb = 0,5×(224, 122, 31) + 0,5×(255, 255, 255) = (239,5; 188,5; 143) → làm tròn (240, 189, 143). Theo Slide 44: t = (75-50)/(100-50) = 0,5 ⇒ C = 0,5×(0, 200, 0) + 0,5×(255, 0, 0) = (127,5; 100; 0) → (128, 100, 0)."
+      },
+      {
+        id: "B3_14", session: 3, isSlideOriginal: true,
+        q: "[Bài tập về nhà 3 - Slide 42, 48 Buổi 3] (1) Trong phần mềm xây dựng viết bằng WPF, loại Brush nào dùng để tô ký hiệu mặt cắt vật liệu lặp lại (hatch gạch, bê tông)? (2) Vì sao người ta ưu tiên nối nhiều đoạn Bézier bậc 3 thay vì dùng một đường cong Bézier bậc cao (n lớn)?",
+        options: [
+          "Dùng DrawingBrush (hoặc ImageBrush với TileMode='Tile'); Đường cong bậc cao khó điều khiển vì thiếu tính cục bộ (dời 1 điểm điều khiển làm thay đổi toàn bộ đường cong) và dễ bị dao động/uốn lượn ngoài ý muốn",
+          "Dùng SolidColorBrush; Đường cong bậc cao không thể đi qua điểm đầu và điểm cuối",
+          "Dùng RadialGradientBrush; Đường cong bậc cao không tính được bằng thuật toán de Casteljau",
+          "Dùng VisualBrush; Đường cong bậc cao chỉ vẽ được đoạn thẳng"
+        ],
+        correct: 0,
+        keyword: "Hatch vật liệu = DrawingBrush / ImageBrush (TileMode=Tile) | Bézier bậc cao khó điều khiển vì dịch 1 điểm làm đổi cả đường cong (không có tính cục bộ)",
+        explain: "Theo Slide 42 & 48 Buổi 3: Trong đa thức Bernstein bậc n, mọi điểm điều khiển đều có trọng số khác 0 trên toàn khoảng (0, 1), nên dịch 1 điểm sẽ ảnh hưởng toàn cục; ghép nối các đoạn bậc 3 (PolyBezierSegment) giúp kiểm soát cục bộ dễ dàng hơn."
+      },
+
+      // ---------------- BUỔI 4: PHÉP BIẾN ĐỔI 2D (13 CÂU) ----------------
+      {
+        id: "B4_01", session: 4, isSlideOriginal: true,
+        q: "[Khởi động Buổi 4 - Slide 5 Buổi 4] Phép nội suy tuyến tính Lerp(A, B, t) = (1 - t)·A + t·B = A + t·(B - A) thực chất là phép toán gì trên vector?",
+        options: [
+          "Tổ hợp tuyến tính lồi (tổng các hệ số bằng 1) của hai điểm/vector: đi từ điểm A cộng thêm t lần vector hiệu (B - A)",
+          "Tích có hướng của hai vector A và B",
+          "Tích vô hướng dùng để tính góc giữa hai vector",
+          "Phép lấy ma trận nghịch đảo của A và B"
+        ],
+        correct: 0,
+        keyword: "Lerp(A, B, t) = A + t(B - A): đi từ A theo hướng vector AB một tỷ lệ t (tổ hợp affine/lồi có tổng trọng số bằng 1)",
+        explain: "Theo Slide 5 Buổi 4 và Slide 27, 29 Buổi 3: Lerp kết hợp phép nhân vector với số vô hướng và phép cộng vector để tìm điểm chia đoạn AB theo tỷ lệ t."
+      },
+      {
+        id: "B4_02", session: 4, isSlideOriginal: false,
+        q: "[Phép toán Vector 2D - Slide 7 Buổi 4] Trong không gian 2D, tích vô hướng (a·b = ax·bx + ay·by) và tích có hướng 2D (a × b = ax·by - ay·bx) có ứng dụng hình học tương ứng là gì?",
+        options: [
+          "Tích vô hướng dùng để tính góc và hình chiếu (khoảng cách điểm–đoạn); Tích có hướng 2D có dấu cho biết hướng rẽ trái / phải (dùng tính chỉ số cuốn ở Buổi 3)",
+          "Tích vô hướng cho biết hướng rẽ trái/phải; Tích có hướng 2D dùng để tịnh tiến hình",
+          "Cả hai đều luôn trả về một vector vuông góc với mặt phẳng 2D",
+          "Tích có hướng 2D của hai vector cùng phương luôn bằng tích độ dài của chúng"
+        ],
+        correct: 0,
+        keyword: "Tích vô hướng (a·b) = Góc, Hình chiếu | Tích có hướng 2D (ax·by - ay·bx) = Dấu cho biết Trái / Phải (chỉ số cuốn)",
+        explain: "Theo Slide 7 Buổi 4: Với ví dụ a = (3; 4), b = (1; 0), ta có |a| = 5, a·b = 3 ⇒ cos φ = 0,6; còn a × b = 3×0 - 4×1 = -4 (dấu âm cho biết b nằm bên phải a)."
+      },
+      {
+        id: "B4_03", session: 4, isSlideOriginal: true,
+        q: "[Bài tập tại lớp: Nhân ma trận - Slide 9 Buổi 4] Cho ma trận A = [1, 2; 3, 4] và ma trận đối xứng qua đường y = x là B = [0, 1; 1, 0]. Kết quả của A·B và B·A cùng nhận xét về tác dụng của B lên A là gì?",
+        options: [
+          "A·B = [2, 1; 4, 3] (nhân B bên phải làm đổi chỗ 2 CỘT của A); còn B·A = [3, 4; 1, 2] (nhân B bên trái làm đổi chỗ 2 HÀNG của A) ⇒ A·B ≠ B·A",
+          "A·B = [3, 4; 1, 2] và B·A = [2, 1; 4, 3]",
+          "A·B = B·A = [1, 2; 3, 4] vì B là ma trận đơn vị",
+          "A·B = [0, 2; 3, 0] và B·A = [0, 1; 3, 0]"
+        ],
+        correct: 0,
+        keyword: "Nhân B=[0,1; 1,0] bên PHẢI (A·B) = đổi chỗ 2 CỘT ([2,1; 4,3]) | Nhân bên TRÁI (B·A) = đổi chỗ 2 HÀNG ([3,4; 1,2])",
+        explain: "Giải Bài tập tại lớp Slide 9 Buổi 4: Hàng 1 của A·B là (1×0+2×1; 1×1+2×0) = (2, 1), Hàng 2 là (4, 3). Ngược lại B·A có Hàng 1 là (3, 4) và Hàng 2 là (1, 2)."
+      },
+      {
+        id: "B4_04", session: 4, isSlideOriginal: true,
+        q: "[Câu hỏi ôn tập Buổi 4 - Slide 11, 12, 41] Vì sao trong đồ họa máy tính 2D phải sử dụng hệ tọa độ đồng nhất (biểu diễn điểm P = (x; y; 1), vector v = (vx; vy; 0) và ma trận 3 × 3) thay vì chỉ dùng ma trận 2 × 2?",
+        options: [
+          "Vì phép tịnh tiến (P' = P + t) là phép cộng, không giữ nguyên gốc tọa độ nên không thể biểu diễn bằng phép nhân ma trận 2 × 2; dùng tọa độ đồng nhất 3 × 3 giúp đưa mọi phép biến đổi affine (kể cả tịnh tiến) về cùng một phép nhân ma trận để gộp chuỗi biến đổi",
+          "Vì màn hình máy tính có 3 kênh màu R, G, B nên ma trận phải có kích thước 3 × 3",
+          "Vì ma trận 2 × 2 không thể tính được định thức (determinant)",
+          "Để vector cũng bị thay đổi độ dài và hướng khi thực hiện phép tịnh tiến"
+        ],
+        correct: 0,
+        keyword: "Tọa độ đồng nhất 3×3 giúp đưa phép TỊNH TIẾN (phép cộng) về phép NHÂN ma trận → gộp chuỗi biến đổi (composition)",
+        explain: "Theo Slide 11 & 12 Buổi 4: Mọi phép tuyến tính 2×2 đều giữ nguyên gốc tọa độ A·(0;0) = (0;0). Thêm tọa độ thứ ba (w=1 cho điểm, w=0 cho vector) giúp biểu diễn tịnh tiến ở cột thứ 3 của ma trận 3×3. Đặc biệt, vector có w=0 nên không bị ảnh hưởng bởi phép tịnh tiến."
+      },
+      {
+        id: "B4_05", session: 4, isSlideOriginal: true,
+        q: "[Câu hỏi ôn tập Buổi 4 - Slide 17, 41] Khối ma trận 2 × 2 của phép đối xứng qua đường thẳng y = x và phép đối xứng qua đường thẳng y = -x lần lượt là gì?",
+        options: [
+          "Qua y = x là [0, 1; 1, 0] (biến (x; y) thành (y; x)); Qua y = -x là [0, -1; -1, 0] (biến (x; y) thành (-y; -x))",
+          "Qua y = x là [1, 0; 0, -1]; Qua y = -x là [-1, 0; 0, 1]",
+          "Qua y = x là [-1, 0; 0, -1]; Qua y = -x là [1, 0; 0, 1]",
+          "Qua y = x là [0, -1; 1, 0]; Qua y = -x là [0, 1; -1, 0]"
+        ],
+        correct: 0,
+        keyword: "Đối xứng qua y = x: (x; y) → (y; x) ma trận [0, 1; 1, 0] | Đối xứng qua y = -x: (x; y) → (-y; -x) ma trận [0, -1; -1, 0]",
+        explain: "Theo Slide 17 & Câu hỏi ôn tập 2 (Slide 41 Buổi 4): Đối xứng qua y = -x biến x' = -y và y' = -x, nên ma trận 3×3 là [[0, -1, 0], [-1, 0, 0], [0, 0, 1]]."
+      },
+      {
+        id: "B4_06", session: 4, isSlideOriginal: false,
+        q: "[Định thức của ma trận biến đổi - Slide 18 Buổi 4] Định thức det = a·d - b·c của khối ma trận biến đổi 2 × 2 cho biết điều gì về hình học?",
+        options: [
+          "|det| là hệ số thay đổi diện tích của hình; nếu det = 0 hình bị ép bẹp thành đoạn thẳng/điểm (ma trận suy biến, không nghịch đảo được); nếu det < 0 (như phép đối xứng, hoặc lật trục y) thì thứ tự vòng đỉnh bị đảo chiều",
+          "det luôn bằng 0 đối với phép quay và phép tịnh tiến",
+          "Nếu det < 0 thì diện tích của hình bị giảm đi một nửa",
+          "Phép biến dạng trượt (Shear) có det = 0 nên làm mất diện tích hình"
+        ],
+        correct: 0,
+        keyword: "|det| = hệ số diện tích | det = 0: ép bẹp, không nghịch đảo được | det < 0: đảo chiều thứ tự đỉnh (ảnh hưởng chỉ số cuốn)",
+        explain: "Theo Slide 18 Buổi 4: Ví dụ tỷ lệ S(2; 1) có det = 2 (diện tích gấp đôi); trượt shx = 0,5 có det = 1 (giữ nguyên diện tích); đối xứng Oy có det = -1 (đảo chiều thứ tự đỉnh)."
+      },
+      {
+        id: "B4_07", session: 4, isSlideOriginal: true,
+        q: "[Câu hỏi ôn tập Buổi 4 - Slide 19, 23, 41] Ma trận nghịch đảo (Inverse) của chuỗi phép biến đổi quay 90° quanh điểm C(2; 1) là M = T(2; 1)·R(90°)·T(-2; -1) được viết như thế nào?",
+        options: [
+          "M⁻¹ = T(2; 1)·R(-90°)·T(-2; -1) (vì (A·B·C)⁻¹ = C⁻¹·B⁻¹·A⁻¹ = (T(-2;-1))⁻¹ · (R(90°))⁻¹ · (T(2;1))⁻¹)",
+          "M⁻¹ = T(-2; -1)·R(-90°)·T(2; 1)",
+          "M⁻¹ = T(2; 1)·R(90°)·T(-2; -1)",
+          "M⁻¹ = R(-90°)·T(-2; -1)·T(2; 1)"
+        ],
+        correct: 0,
+        keyword: "Nghịch đảo của quay góc +90° quanh tâm C(2; 1) chính là quay góc -90° quanh đúng tâm C(2; 1): T(2; 1)·R(-90°)·T(-2; -1)",
+        explain: "Theo Slide 19 & Câu hỏi ôn tập 3 (Slide 41 Buổi 4): Áp dụng quy tắc 'tháo ngược thứ tự' (A·B·C)⁻¹ = C⁻¹·B⁻¹·A⁻¹: nghịch đảo của T(-2;-1) là T(2;1) đứng đầu; nghịch đảo của R(90°) là R(-90°) ở giữa; nghịch đảo của T(2;1) là T(-2;-1) đứng cuối. Về mặt hình học, làm ngược lại phép quay +90° quanh C chính là quay -90° quanh C!"
+      },
+      {
+        id: "B4_08", session: 4, isSlideOriginal: true,
+        q: "[Bài tập tại lớp 1 Buổi 4 - Slide 24, 26] Thực hiện phép quay 90° quanh tâm C(1; 2). Ma trận biến đổi kết hợp M (theo quy ước vector cột) và ảnh P' của điểm P(3; 2) là gì?",
+        options: [
+          "M = [[0, -1, 3], [1, 0, 1], [0, 0, 1]] và ảnh P'(1; 4)",
+          "M = [[0, -1, 1], [1, 0, 2], [0, 0, 1]] và ảnh P'(-1; 5)",
+          "M = [[0, 1, 3], [-1, 0, 1], [0, 0, 1]] và ảnh P'(5; -1)",
+          "M = [[1, 0, 1], [0, 1, 2], [0, 0, 1]] và ảnh P'(4; 4)"
+        ],
+        correct: 0,
+        keyword: "Cách nhanh: Khối 2×2 là R(90°)=[0,-1; 1,0]; Cột tịnh tiến t = C - R·C = (1;2) - (-2;1) = (3;1) → P(3;2) biến thành P'(1; 4)",
+        explain: "Giải Bài 1 Slide 26 Buổi 4 (theo công thức nhanh Slide 24): Khối 2×2 là R(90°) = [0, -1; 1, 0]. Cột tịnh tiến t = C - R(90°)·C = (1; 2) - (-2; 1) = (3; 1). Áp cho P(3; 2): x' = 0(3) - 1(2) + 3 = 1; y' = 1(3) + 0(2) + 1 = 4 ⇒ P'(1; 4)."
+      },
+      {
+        id: "B4_09", session: 4, isSlideOriginal: true,
+        q: "[Bài tập tại lớp 2 Buổi 4 - Slide 21, 26] Thực hiện lần lượt chuỗi biến đổi: Tỷ lệ S(2; 1) → Quay R(90°) → Tịnh tiến T(1; 0). Ma trận kết hợp M (vector cột: làm trước đứng bên phải) và ảnh P' của điểm P(1; 1) là gì?",
+        options: [
+          "M = T(1; 0)·R(90°)·S(2; 1) = [[0, -1, 1], [2, 0, 0], [0, 0, 1]] và ảnh P'(0; 2)",
+          "M = S(2; 1)·R(90°)·T(1; 0) = [[0, -2, 0], [1, 0, 1], [0, 0, 1]] và ảnh P'(-2; 2)",
+          "M = [[2, 0, 1], [0, 1, 0], [0, 0, 1]] và ảnh P'(3; 1)",
+          "M = [[0, -1, 0], [1, 0, 1], [0, 0, 1]] và ảnh P'(-1; 2)"
+        ],
+        correct: 0,
+        keyword: "P(1;1) qua S(2;1) → (2;1) → qua R(90°) → (-1;2) → qua T(1;0) → P'(0; 2)",
+        explain: "Giải Bài 2 Slide 26 Buổi 4: Tính nhẩm từng bước trên điểm P(1; 1): 1) Qua S(2; 1) thành (2; 1). 2) Qua R(90°) biến (x; y) thành (-y; x) = (-1; 2). 3) Qua T(1; 0) cộng thêm (1; 0) thành (0; 2). Ma trận cột M = T·R·S = [[0, -1, 1], [2, 0, 0], [0, 0, 1]]."
+      },
+      {
+        id: "B4_10", session: 4, isSlideOriginal: false,
+        q: "[Quy ước Vector hàng của WPF - Slide 31 Buổi 4] WPF biểu diễn điểm dưới dạng vector hàng [x, y, 1]·M_wpf. Nếu ma trận bài giảng (vector cột) là [[a, b, tx], [c, d, ty], [0, 0, 1]] thì 6 hệ số của cấu trúc Matrix(M11, M12, M21, M22, OffsetX, OffsetY) trong WPF tương ứng thế nào?",
+        options: [
+          "M_wpf là ma trận chuyển vị của bài giảng: M11 = a, M12 = c, M21 = b, M22 = d, OffsetX = tx, OffsetY = ty",
+          "Giữ nguyên vị trí: M11 = a, M12 = b, M21 = c, M22 = d, OffsetX = tx, OffsetY = ty",
+          "OffsetX = a, OffsetY = d, còn M11 = tx, M22 = ty",
+          "WPF không lưu hệ số tịnh tiến trong cấu trúc Matrix"
+        ],
+        correct: 0,
+        keyword: "WPF dùng vector hàng → M_wpf = M^T (chuyển vị: M12 = c, M21 = b, hàng cuối là OffsetX = tx, OffsetY = ty)",
+        explain: "Theo Slide 31 Buổi 4: Với ví dụ R(90°) rồi T(3; 0), bài giảng có [[0, -1, 3], [1, 0, 0]], chuyển sang WPF sẽ là M11 = 0, M12 = 1, M21 = -1, M22 = 0, OffsetX = 3, OffsetY = 0."
+      },
+      {
+        id: "B4_11", session: 4, isSlideOriginal: true,
+        q: "[Câu hỏi ôn tập Buổi 4 - Slide 32, 41] Trong XAML, một hình có gắn TransformGroup gồm { <TranslateTransform X='3'/> rồi đến <RotateTransform Angle='90'/> }. Điểm (1; 0) sau khi đi qua TransformGroup này sẽ biến thành điểm nào?",
+        options: [
+          "Thành điểm (0; 4) (vì trong TransformGroup của WPF, phần tử khai báo đầu danh sách làm TRƯỚC: (1; 0) tịnh tiến X=3 thành (4; 0), sau đó quay 90° quanh gốc O thành (0; 4))",
+          "Thành điểm (3; 1) (quay 90° trước thành (0; 1) rồi tịnh tiến X=3 thành (3; 1))",
+          "Thành điểm (4; 0)",
+          "Thành điểm (-4; 0)"
+        ],
+        correct: 0,
+        keyword: "Trong TransformGroup WPF: khai báo đầu làm TRƯỚC → (1;0) qua Translate(3,0) thành (4;0) → qua Rotate(90°) thành (0; 4)",
+        explain: "Giải Câu hỏi ôn tập 4 (Slide 41 & Slide 22, 32 Buổi 4): Trong TransformGroup, phần tử đầu tiên (Translate X=3) thực hiện trước, biến P(1; 0) thành (4; 0). Phần tử thứ hai (Rotate 90°) thực hiện sau, quay điểm (4; 0) quanh gốc tọa độ một góc 90° thành (0; 4)."
+      },
+      {
+        id: "B4_12", session: 4, isSlideOriginal: true,
+        q: "[Câu hỏi ôn tập Buổi 4 - Slide 33, 41] Phân biệt RenderTransform và LayoutTransform trong WPF: khi nào ta cần dùng LayoutTransform?",
+        options: [
+          "LayoutTransform áp dụng TRƯỚC bước bố cục (Measure/Arrange) nên làm thay đổi hộp bao DesiredSize và khiến các phần tử xung quanh tự động dịch chuyển nhường chỗ (dùng khi xoay nhãn 90°, tiêu đề cột trong bảng); còn RenderTransform áp dụng SAU bố cục (chỉ khi vẽ), rất nhanh, dùng cho hoạt ảnh và zoom/pan",
+          "LayoutTransform dùng để zoom/pan bản vẽ 60 khung hình/giây vì không tính lại bố cục",
+          "RenderTransform làm các nút bấm bên cạnh tự động dãn ra để không bị đè lên nhau",
+          "Hai thuộc tính này hoàn toàn giống nhau về thời điểm thực thi trong pipeline"
+        ],
+        correct: 0,
+        keyword: "LayoutTransform = TRƯỚC bố cục (phần tử khác nhường chỗ, dùng xoay nhãn/tiêu đề cột) | RenderTransform = SAU bố cục (nhanh, dùng zoom/hoạt ảnh)",
+        explain: "Theo Slide 33 & 41 Buổi 4: RenderTransform giữ nguyên ô bố cục nên khi xoay hình sẽ đè lên phần tử bên cạnh; LayoutTransform tính lại kích thước ô bố cục trước khi sắp xếp."
+      },
+      {
+        id: "B4_13", session: 4, isSlideOriginal: true,
+        q: "[Khởi động Buổi 4 & Buổi 5 - Slide 35 Buổi 4 & Slide 5 Buổi 5] Khi thực hiện Zoom bản vẽ kỹ thuật trong WPF, để độ dày nét vẽ (StrokeThickness) KHÔNG bị phóng to dày cộp lên theo mức zoom, ta phải gắn MatrixTransform vào đâu?",
+        options: [
+          "Gắn vào Geometry.Transform (ví dụ StreamGeometry.Transform hoặc Path.Data.Transform) hoặc tính lại tọa độ đỉnh, chứ KHÔNG gắn vào Path.RenderTransform",
+          "Gắn trực tiếp vào Canvas.RenderTransform",
+          "Gắn vào Window.LayoutTransform",
+          "Bắt buộc dùng Viewbox bọc ngoài Canvas"
+        ],
+        correct: 0,
+        keyword: "Muốn zoom mà GIỮ NGUYÊN ĐỘ DÀY NÉT → gắn vào Geometry.Transform (Nếu gắn vào RenderTransform thì nét vẽ bị phóng to theo)",
+        explain: "Theo Slide 35 Buổi 4 và Slide 5, 15 Buổi 5: Path.RenderTransform biến đổi cả hình ảnh đã vẽ gồm cả bút Pen nên nét bị dày lên; còn Geometry.Transform chỉ biến đổi tọa độ hình học trước khi Pen 2 DIP vẽ đè lên, nên nét vẽ luôn giữ đúng 2 DIP."
+      },
+
+      // ---------------- BUỔI 5: THỰC HÀNH 1 - BẢN VẼ XÂY DỰNG 2D (10 CÂU) ----------------
+      {
+        id: "B5_01", session: 5, isSlideOriginal: true,
+        q: "[Khởi động Buổi 5 - Slide 5, 15 Buổi 5] Ma trận nhìn (View Matrix) trong WPF biến tọa độ thực (mm) thành tọa độ màn hình (DIP) với hệ số tỷ lệ s, lật trục y và đặt gốc thế giới tại điểm (ox; oy) trên màn hình được khởi tạo như thế nào?",
+        options: [
+          "new Matrix(s, 0, 0, -s, ox, oy) (tức M11 = s, M12 = 0, M21 = 0, M22 = -s, OffsetX = ox, OffsetY = oy)",
+          "new Matrix(s, 0, 0, s, ox, oy)",
+          "new Matrix(0, s, -s, 0, ox, oy)",
+          "new Matrix(ox, oy, s, -s, 0, 0)"
+        ],
+        correct: 0,
+        keyword: "new Matrix(s, 0, 0, -s, ox, oy) → M11 = s, M22 = -s (lật trục y), OffsetX = ox, OffsetY = oy",
+        explain: "Theo Slide 5 & 15 Buổi 5 và Slide 27 Buổi 4: xs = ox + s·xw và ys = oy - s·yw, tương ứng với конструктор Matrix(M11, M12, M21, M22, OffsetX, OffsetY) = Matrix(s, 0, 0, -s, ox, oy)."
+      },
+      {
+        id: "B5_02", session: 5, isSlideOriginal: true,
+        q: "[Khởi động Buổi 5 - Slide 5, 18 Buổi 5] Đường kích thước (Dimension) đo đoạn nằm ngang giữa A(0; 0) và B(6000; 0) mm được đặt lệch về phía trên (bên trái chiều A → B) một khoảng d = 600 mm. Hai đầu đường kích thước A' và B' có tọa độ thực là bao nhiêu?",
+        options: [
+          "A'(0; 600) mm và B'(6000; 600) mm (vì vector đơn vị chỉ phương u = (1; 0), pháp tuyến trái n = (-uy; ux) = (0; 1) nên A' = A + d·n = (0; 600))",
+          "A'(600; 0) mm và B'(6600; 0) mm",
+          "A'(0; -600) mm và B'(6000; -600) mm",
+          "A'(-600; 600) mm và B'(5400; 600) mm"
+        ],
+        correct: 0,
+        keyword: "AB nằm ngang từ (0;0) đến (6000;0), d = 600 phía trên → A'(0; 600) và B'(6000; 600) (Công thức pháp tuyến trái: n = (-uy; ux))",
+        explain: "Theo Slide 5 & 18 Buổi 5: Vector đơn vị u = (B - A)/|B - A| = (1; 0). Pháp tuyến trái n = (-uy; ux) = (0; 1). Suy ra A' = A + 600·(0; 1) = (0; 600) và B' = (6000; 600)."
+      },
+      {
+        id: "B5_03", session: 5, isSlideOriginal: false,
+        q: "[Kiến trúc 3 tầng - Slide 8, 11, 12, 28 Buổi 5] Trong kiến trúc 3 tầng (Mô hình – Bản vẽ – Hiển thị) của chương trình vẽ kỹ thuật Lab 05, phát biểu nào sau đây là ĐÚNG?",
+        options: [
+          "Tầng Mô hình (GridSystem, BeamSection, ISection) viết thuần C# (không có using System.Windows) để tái sử dụng cho 3D; khi người dùng Zoom/Pan thì KHÔNG tạo lại mô hình mà chỉ cập nhật ma trận nhìn _view và gọi InvalidateVisual() để OnRender vẽ lại",
+          "Mỗi lần lăn chuột Zoom, chương trình phải đọc lại TextBox và khởi tạo lại đối tượng BeamSection từ đầu",
+          "Tầng Mô hình kế thừa trực tiếp từ lớp Canvas của WPF",
+          "Hàm OnRender chỉ được gọi đúng 1 lần duy nhất khi mở ứng dụng và không bao giờ chạy lại khi Zoom"
+        ],
+        correct: 0,
+        keyword: "Mô hình thuần C# (không có using System.Windows) | Khi Zoom/Pan chỉ đổi Matrix và gọi InvalidateVisual() chứ KHÔNG tạo lại mô hình",
+        explain: "Theo Slide 11, 12 & Checklist Slide 28 Buổi 5: Tách biệt hoàn toàn dữ liệu/công thức (Mô hình) khỏi hiển thị WPF để dùng lại ở MiniProject3D."
+      },
+      {
+        id: "B5_04", session: 5, isSlideOriginal: false,
+        q: "[Kỹ thuật OnRender - Slide 14 Buổi 5] Khi kế thừa FrameworkElement và ghi đè phương thức OnRender(DrawingContext dc), vì sao ta cần vẽ một hình chữ nhật nền trắng dc.DrawRectangle(Brushes.White, null, new Rect(RenderSize)) phủ kín vùng vẽ?",
+        options: [
+          "Để toàn bộ vùng vẽ có nền (không bị null/trong suốt đối với hệ thống Hit Test), giúp phần tử nhận được sự kiện chuột (lăn chuột zoom, kéo chuột pan) tại mọi vị trí trên vùng vẽ",
+          "Vì nếu không vẽ hình chữ nhật trắng thì StreamGeometry không thể hiển thị màu đen",
+          "Để xóa bộ nhớ của GPU sau mỗi 60 giây",
+          "Để tự động lật ngược trục tung y của màn hình"
+        ],
+        correct: 0,
+        keyword: "Vẽ nền trắng trong OnRender giúp phần tử NHẬN SỰ KIỆN CHUỘT trên toàn bộ vùng vẽ",
+        explain: "Theo chú thích tại Slide 14 Buổi 5: Trong WPF, vùng nào không được tô (Brush = null) sẽ bị xuyên qua khi Hit Test chuột. Vẽ nền trắng phủ kín RenderSize giúp bắt sự kiện chuột trên toàn vùng."
+      },
+      {
+        id: "B5_05", session: 5, isSlideOriginal: false,
+        q: "[FormattedText & DrawingBrush - Slide 16, 17 Buổi 5] Làm thế nào để chữ ghi chú kích thước (FormattedText) và mật độ nét gạch vật liệu (DrawingBrush hatch) KHÔNG bị phóng to/thu nhỏ khi người dùng Zoom bản vẽ?",
+        options: [
+          "Với chữ: chỉ biến đổi tọa độ điểm neo (anchor point) qua ma trận _view.Transform, còn cỡ chữ khai báo cố định theo DIP (ví dụ 12 DIP); Với hatch: khai báo DrawingBrush có ViewportUnits = BrushMappingMode.Absolute (ô mẫu cố định 14×14 DIP)",
+          "Gắn cả chữ và hatch vào trong Canvas có RenderTransform",
+          "Dùng ScaleTransform phóng to chữ ngược lại mỗi khi người dùng di chuột",
+          "Lưu chữ dưới dạng ảnh bitmap JPG rồi dán lên bản vẽ"
+        ],
+        correct: 0,
+        keyword: "Chữ cố định = chỉ biến đổi ĐIỂM NEO qua _view.Transform, cỡ chữ tính bằng DIP | Hatch cố định = DrawingBrush với ViewportUnits = Absolute (14×14 DIP)",
+        explain: "Theo Slide 16 & 17 Buổi 5: Khi ô mẫu hatch và cỡ chữ được định nghĩa theo đơn vị màn hình DIP độc lập với ma trận thế giới, mật độ nét gạch và kích thước chữ sẽ giữ nguyên như bản in kỹ thuật."
+      },
+      {
+        id: "B5_06", session: 5, isSlideOriginal: false,
+        q: "[Lưới trục - Slide 20 Buổi 5] Trong bài toán vẽ lưới trục từ chuỗi khoảng cách nhịp nhập vào là '6000, 2x4500 3600', danh sách tọa độ các trục X (cộng dồn từ x0 = 0) sẽ là gì và tên trục được đánh theo quy ước nào?",
+        options: [
+          "Tọa độ trục: 0; 6000; 10500; 15000; 18600 (mm) — Tên trục đứng X đánh số 1, 2, 3, ...; trục ngang Y đánh chữ cái A, B, C, ...",
+          "Tọa độ trục: 6000; 4500; 4500; 3600 (mm) — Tên trục X đánh chữ A, B, C; trục Y đánh số 1, 2, 3",
+          "Tọa độ trục: 0; 6000; 9000; 12600 (mm)",
+          "Tọa độ trục: 6000; 15000; 18600 (mm)"
+        ],
+        correct: 0,
+        keyword: "Cộng dồn x0 = 0, xi = xi-1 + Li → '6000, 2x4500 3600' cho: 0; 6000; 10500; 15000; 18600 | Trục X: 1, 2, 3...; Trục Y: A, B, C...",
+        explain: "Theo bảng trang 10 (Slide 20 Buổi 5): '2x4500' nghĩa là 2 nhịp 4500 mm liên tiếp. Cộng dồn từ 0: 0 → +6000 = 6000 → +4500 = 10500 → +4500 = 15000 → +3600 = 18600."
+      },
+      {
+        id: "B5_07", session: 5, isSlideOriginal: false,
+        q: "[Vị trí cốt thép dầm BTCT - Slide 23 Buổi 5] Cho mặt cắt dầm rộng b = 300 mm, cao h = 600 mm, lớp bê tông bảo vệ c = 25 mm, cốt đai Ø8, cốt dọc hàng dưới 3Ø22 và hàng trên 2Ø18. Khoảng cách từ mép bê tông đến tâm cốt thép dọc (a = c + Ø_đai + Ø/2) và bước các thanh thép hàng dưới là bao nhiêu?",
+        options: [
+          "Hàng dưới (3Ø22): a = 25 + 8 + 11 = 44 mm, hoành độ tâm 3 thanh là x = 44; 150; 256 mm (bước 106 mm); Hàng trên (2Ø18): a = 25 + 8 + 9 = 42 mm, tung độ y = 600 - 42 = 558 mm",
+          "Hàng dưới: a = 25 + 11 = 36 mm, bước 114 mm; Hàng trên: a = 25 + 9 = 34 mm",
+          "Hàng dưới: a = 25 + 8 + 22 = 55 mm, bước 95 mm; Hàng trên: a = 51 mm",
+          "Cả hai hàng đều có a = 25 mm và bước thép bằng 100 mm"
+        ],
+        correct: 0,
+        keyword: "a = c + Ø_đai + Ø/2 → Với 3Ø22 (c=25, đai 8): a = 25 + 8 + 11 = 44 mm; bước = (b - 2a)/(n - 1) = (300 - 88)/2 = 106 mm",
+        explain: "Theo Slide 23 Buổi 5: Khoảng cách từ mép dầm đến tâm thanh thép dọc là a = c + Ø_đai + Ø/2. Với 3Ø22: a = 25 + 8 + 22/2 = 44 mm. Khoảng cách tâm giữa các thanh = (300 - 2×44)/(3 - 1) = 212 / 2 = 106 mm."
+      },
+      {
+        id: "B5_08", session: 5, isSlideOriginal: true,
+        q: "[Bài tập tại lớp: Kiểm tra khoảng hở cốt thép - Slide 24 Buổi 5] Với c = 25 mm, Ø_đai = 8 mm, kiểm tra khoảng hở thông thủy s0 = (b - 2a)/(n - 1) - Ø ≥ max(Ø; 25) ở hàng dưới cho 2 trường hợp: (1) b = 250, 4Ø25 và (2) b = 250, 5Ø25. Kết quả nào sau đây ĐÚNG?",
+        options: [
+          "Cả 2 trường hợp đều có a = 45,5 mm; Trường hợp (1) 4Ø25 có s0 = 159/3 - 25 = 28 mm ≥ 25 mm (ĐẠT); Trường hợp (2) 5Ø25 có s0 = 159/4 - 25 = 14,75 mm < 25 mm (KHÔNG ĐẠT → phải bố trí thép thành 2 lớp hoặc tăng bề rộng dầm b)",
+          "Cả 2 trường hợp đều ĐẠT vì s0 đều lớn hơn 30 mm",
+          "Trường hợp (1) 4Ø25 có s0 = 20 mm (KHÔNG ĐẠT) và (2) 5Ø25 có s0 = 10 mm (KHÔNG ĐẠT)",
+          "a = 44 mm; (1) có s0 = 53 mm (ĐẠT) và (2) có s0 = 39,75 mm (ĐẠT)"
+        ],
+        correct: 0,
+        keyword: "Với Ø25 (c=25, đai 8): a = 25 + 8 + 12,5 = 45,5 mm → b - 2a = 250 - 91 = 159 mm | 4Ø25: s0 = 159/3 - 25 = 28 mm (ĐẠT) | 5Ø25: s0 = 159/4 - 25 = 14,75 mm < 25 (KHÔNG ĐẠT → đặt 2 lớp thép)",
+        explain: "Giải Bài tập tại lớp Slide 24 & Slide 29 Buổi 5: Với Ø = 25, a = 25 + 8 + 12,5 = 45,5 mm ⇒ khoảng cách giữa 2 thanh biên là b - 2a = 250 - 91 = 159 mm. Với n = 4 thanh (3 khoảng): bước = 159/3 = 53 mm ⇒ s0 = 53 - 25 = 28 mm ≥ 25 (Đạt). Với n = 5 thanh (4 khoảng): bước = 159/4 = 39,75 mm ⇒ s0 = 39,75 - 25 = 14,75 mm < 25 (Không đạt theo TCVN 5574:2018; cách xử lý là bố trí thép thành 2 lớp hoặc giảm số thanh/tăng b)."
+      },
+      {
+        id: "B5_09", session: 5, isSlideOriginal: false,
+        q: "[Thứ tự lớp vẽ mặt cắt dầm - Slide 25 Buổi 5] Khi vẽ mặt cắt dầm BTCT theo nguyên tắc vẽ sau đè lên vẽ trước (Painter's algorithm), thứ tự vẽ 5 lớp từ dưới lên trên (1 → 5) chuẩn xác là gì?",
+        options: [
+          "1. Bê tông (đa giác + hatch bê tông) → 2. Cốt đai (chữ nhật bo góc + móc 135°) → 3. Thép dọc (hình tròn đặc) → 4. Kích thước (b, h, a) → 5. Ghi chú (2Ø18, 3Ø22...)",
+          "1. Thép dọc → 2. Cốt đai → 3. Bê tông (hatch đè lên thép) → 4. Ghi chú → 5. Kích thước",
+          "1. Kích thước → 2. Ghi chú → 3. Bê tông → 4. Thép dọc → 5. Cốt đai",
+          "Thứ tự lớp nào vẽ trước cũng cho kết quả hiển thị giống hệt nhau"
+        ],
+        correct: 0,
+        keyword: "1. Bê tông + Hatch → 2. Cốt đai → 3. Thép dọc → 4. Kích thước → 5. Ghi chú",
+        explain: "Theo Slide 25 Buổi 5: Vì dùng tô đặc bằng Brush (Painter's algorithm), phải vẽ nền bê tông và hatch ở lớp dưới cùng (số 1), sau đó mới vẽ cốt đai và chấm tròn thép dọc đè lên trên."
+      },
+      {
+        id: "B5_10", session: 5, isSlideOriginal: false,
+        q: "[Tiết diện thép chữ I - Slide 26 Buổi 5] Đa giác tiết diện thép hình chữ I (bỏ qua bán kính lượn chân cánh) có bao nhiêu đỉnh và diện tích mặt cắt A được tính theo công thức nào từ chiều cao h, bề rộng cánh bf, chiều dày bụng tw, chiều dày cánh tf?",
+        options: [
+          "Có 12 đỉnh; Diện tích A = 2·bf·tf + (h - 2·tf)·tw (Với I400×200×8×13 thì A = 2×200×13 + (400 - 26)×8 = 8192 mm²)",
+          "Có 8 đỉnh; Diện tích A = bf·h - tw·tf",
+          "Có 16 đỉnh; Diện tích A = 2·bf·tf + h·tw",
+          "Có 10 đỉnh; Diện tích A = bf·tf + (h - tf)·tw"
+        ],
+        correct: 0,
+        keyword: "Thép chữ I = 12 đỉnh | Diện tích A = 2·bf·tf + (h - 2tf)·tw | Với I400×200×8×13: A = 8192 mm²",
+        explain: "Theo Slide 26 Buổi 5: Tiết diện chữ I gồm 2 bản cánh (mỗi cánh diện tích bf·tf) và 1 bản bụng cao (h - 2tf) dày tw, tổng cộng có 12 góc (12 đỉnh)."
+      },
+
+      // ---------------- BUỔI 6: GIAO DIỆN NGƯỜI DÙNG (UI/UX) & HOẠT ẢNH (12 CÂU) ----------------
+      {
+        id: "B6_01", session: 6, isSlideOriginal: true,
+        q: "[Khởi động 3 Buổi 6 - Slide 5, 67 Buổi 6] Một hoạt ảnh 'phóng to đều từ 1× lên 2×' trong thời gian 0,5 giây được biểu diễn bằng chuỗi ma trận tỷ lệ S(k(τ)) với τ ∈ [0; 0,5]. Hàm hệ số tỷ lệ tuyến tính k(τ) có biểu thức là gì?",
+        options: [
+          "k(τ) = 1 + (2 - 1)·(τ / 0,5) = 1 + 2τ (tại τ = 0 thì k = 1; tại τ = 0,25 s thì k = 1,5; tại τ = 0,5 s thì k = 2)",
+          "k(τ) = 2·τ",
+          "k(τ) = 1 + 0,5·τ",
+          "k(τ) = 2 - 2τ"
+        ],
+        correct: 0,
+        keyword: "Phóng to 1 → 2 trong 0,5 s: k(τ) = 1 + τ/0,5 = 1 + 2τ",
+        explain: "Theo Slide 5 & 67 Buổi 6: Áp dụng công thức nội suy tuyến tính giữa hai keyframe (0; 1) và (0,5; 2): t = τ / 0,5 ⇒ k(τ) = 1 + (2 - 1)·(τ / 0,5) = 1 + 2τ."
+      },
+      {
+        id: "B6_02", session: 6, isSlideOriginal: false,
+        q: "[Usability & Nguyên lý Gestalt - Slide 7, 9, 10 Buổi 6] (1) Theo chuẩn ISO 9241-11, tính dễ sử dụng (Usability) gồm 3 yếu tố nào? (2) Việc đặt khoảng cách giữa các nhóm nút (16 px + vạch ngăn) lớn hơn khoảng cách giữa các nút trong cùng nhóm (4 px) trên thanh công cụ là áp dụng nguyên lý Gestalt nào?",
+        options: [
+          "Usability gồm: Hiệu lực (Effectiveness), Hiệu suất (Efficiency) và Sự hài lòng (Satisfaction); Việc nhóm các nút gần nhau là nguyên lý Proximity (Gần nhau → cùng nhóm)",
+          "Usability gồm: Tốc độ, Dung lượng và Màu sắc; Việc đặt gần nhau là nguyên lý Continuity (Liên tục)",
+          "Usability gồm: UI, UX và WCAG; Việc đặt gần nhau là nguyên lý Similarity (Giống nhau)",
+          "Usability gồm: Measure, Arrange và Render; Việc đặt gần nhau là Định luật Fitts"
+        ],
+        correct: 0,
+        keyword: "ISO 9241-11 Usability = Hiệu lực + Hiệu suất + Sự hài lòng | Khoảng cách gần nhau = Proximity (Cùng kiểu dáng = Similarity, Cùng khung viền = Common region, Thẳng hàng = Continuity)",
+        explain: "Theo Slide 7, 9, 10 Buổi 6: Ngoài ra trên thanh công cụ, nhóm công cụ chỉ chọn tối đa 1 ở một thời điểm (như Chọn, Cột, Dầm) dùng RadioButton, còn lệnh tức thời (như Xóa, Zoom Extents) dùng Button."
+      },
+      {
+        id: "B6_03", session: 6, isSlideOriginal: false,
+        q: "[Lưới 8 pt & Phối màu - Slide 11, 13, 14, 15 Buổi 6] Phát biểu nào sau đây là ĐÚNG về quy ước Lưới 8 pt, quy tắc màu 60–30–10 và tiêu chuẩn trợ năng màu sắc WCAG 1.4.1?",
+        options: [
+          "Trong lưới 8 pt, kích thước/khoảng cách là bội của 8 (chi tiết nhỏ là 4) và 1 px Figma (ở mức 100%) = 1 DIP WPF; Quy tắc 60–30–10 ứng với Nền trung tính (60%) – Bề mặt (30%) – Màu nhấn (10%); WCAG 1.4.1 yêu cầu không chỉ dựa vào màu sắc mà phải kèm chữ, biểu tượng hoặc hình dạng (vì ~8% nam giới mù màu đỏ–lục)",
+          "1 px trong Figma bằng 2 DIP trong WPF; Màu nhấn đối lập (complementary) nên chiếm 60% diện tích màn hình",
+          "Trong phần mềm kết cấu, chỉ cần đổi màu viền ô nhập sang đỏ là đủ báo lỗi theo chuẩn WCAG 1.4.1",
+          "Hai màu đối nhau (Complementary) trên bánh xe màu lệch nhau một góc H = 90°"
+        ],
+        correct: 0,
+        keyword: "1 px Figma (100%) = 1 DIP WPF | 60-30-10 = Nền - Bề mặt - Nhấn | Complementary lệch 180° (#003366 và #E07A1F lệch 182°) | WCAG 1.4.1 = Không chỉ dựa vào màu",
+        explain: "Theo Slide 11, 13, 14, 15 Buổi 6: Các kiểu phối màu trên bánh xe màu gồm: Monochromatic (cùng H), Analogous (±30°), Complementary (180°), Split-complementary (180° ± 30°), Triadic (±120°)."
+      },
+      {
+        id: "B6_04", session: 6, isSlideOriginal: true,
+        q: "[Khởi động 2 & Câu hỏi ôn tập 1 Buổi 6 - Slide 5, 19, 41] Vì sao trước khi tính độ chói tương đối L = 0,2126·R + 0,7152·G + 0,0722·B và tỷ lệ tương phản WCAG 2.2, ta bắt buộc phải tuyến tính hóa từng kênh màu (bỏ mã hóa gamma sRGB)?",
+        options: [
+          "Vì các giá trị màu sRGB lưu trong máy tính (#RRGGBB) đã được nén phi tuyến bằng hàm mũ gamma (≈ 2,2 – 2,4) theo cảm nhận mắt người; muốn cộng tuyến tính năng lượng ánh sáng vật lý để tính độ chói L chính xác thì phải giải mã gamma về không gian tuyến tính trước",
+          "Để đổi giá trị kênh màu từ khoảng [0; 255] sang góc [0°; 360°] của hệ HSV",
+          "Vì màn hình máy tính không hiển thị được màu xanh lục (Green)",
+          "Để tỷ lệ tương phản CR luôn nhỏ hơn 1"
+        ],
+        correct: 0,
+        keyword: "sRGB đã bị mã hóa phi tuyến (gamma) → phải tuyến tính hóa (bỏ gamma) trước khi cộng trọng số tính độ chói vật lý L",
+        explain: "Giải Khởi động 2 (Slide 5) & Câu hỏi ôn tập 1 (Slide 81 Buổi 6): Công thức L = 0,2126R + 0,7152G + 0,0722B chỉ đúng trên cường độ sáng vật lý tuyến tính. Trong đó mắt người nhạy nhất với màu Lục (trọng số 0,7152) và kém nhạy nhất với màu Lam (0,0722)."
+      },
+      {
+        id: "B6_05", session: 6, isSlideOriginal: true,
+        q: "[Bài tập tại lớp: Tính tỷ lệ tương phản WCAG - Slide 16, 19, 20 Buổi 6] Theo chuẩn WCAG 2.2, ngưỡng tỷ lệ tương phản CR = (L_sáng + 0,05)/(L_tối + 0,05) tối thiểu cho mức AA (chữ thường), AA (chữ lớn / biểu tượng) và AAA (chữ thường) lần lượt là bao nhiêu; và nút chính màu #1565C0 với chữ trắng #FFFFFF trong Lab 06 có CR bằng bao nhiêu?",
+        options: [
+          "Ngưỡng: AA chữ thường ≥ 4,5 : 1; AA chữ lớn/thành phần UI ≥ 3 : 1; AAA chữ thường ≥ 7 : 1 — Nút chính #1565C0 trên nền/chữ trắng có CR ≈ 5,8 : 1 (đạt chuẩn AA cho mọi cỡ chữ)",
+          "Ngưỡng: AA chữ thường ≥ 3 : 1; AA chữ lớn ≥ 2 : 1; AAA ≥ 4,5 : 1 — #1565C0 có CR = 2,85 : 1 (không đạt)",
+          "Ngưỡng: AA chữ thường ≥ 7 : 1; AAA ≥ 10 : 1 — #1565C0 có CR = 12,61 : 1",
+          "Ngưỡng: AA chữ thường ≥ 4,5 : 1 — Màu cam #E07A1F có CR = 3,01 : 1 nên dùng tốt cho chữ thường cỡ 12 px"
+        ],
+        correct: 0,
+        keyword: "AA chữ thường ≥ 4,5:1 | AA chữ lớn/UI ≥ 3:1 | AAA ≥ 7:1 | Các mốc CR trong slide: #003366 = 12,61 (AAA); #1565C0 (bậc 600) = 5,8 (AA); #767676 = 4,54 (AA tối thiểu); #E07A1F = 3,01 (chỉ chữ lớn); #999999 = 2,85 (Không đạt)",
+        explain: "Theo Slide 16, 19, 20 Buổi 6: Với #1565C0 = (21, 101, 192), tuyến tính hóa được r_lin ≈ 0,0075, g_lin ≈ 0,1301, b_lin ≈ 0,5271 ⇒ L = 0,2126(0,0075) + 0,7152(0,1301) + 0,0722(0,5271) ≈ 0,1327. Với chữ trắng L = 1,0 ⇒ CR = (1 + 0,05)/(0,1327 + 0,05) ≈ 5,75 ≈ 5,8 : 1 (khớp số 5,8 ở bậc 600 trên Slide 16!)."
+      },
+      {
+        id: "B6_06", session: 6, isSlideOriginal: false,
+        q: "[Định luật Fitts - Slide 21 Buổi 6] Công thức Định luật Fitts T = a + b·log2(D/W + 1) giải thích nguyên tắc thiết kế giao diện nào sau đây?",
+        options: [
+          "Thời gian trỏ chuột T tăng theo khoảng cách D và giảm khi kích thước nút W lớn: vì vậy các lệnh hay dùng phải có vùng bấm đủ lớn (tối thiểu 24×24 px theo WCAG AA, Lab 06 dùng 56×56), đặt gần vùng làm việc, còn Context Menu (menu chuột phải) nhanh nhất vì xuất hiện ngay tại con trỏ (D ≈ 0)",
+          "Nút bấm càng nhỏ (W càng nhỏ) và đặt càng xa (D càng lớn) thì người dùng bấm càng chính xác",
+          "Menu đặt ở giữa màn hình luôn dễ bấm hơn menu đặt sát mép trên cùng của màn hình",
+          "Thời gian bấm chuột phụ thuộc vào độ tương phản màu sắc của nút"
+        ],
+        correct: 0,
+        keyword: "Fitts: T = a + b·log2(D/W + 1) → Nút to (W lớn ≥ 24×24 px) và gần (D nhỏ) thì bấm nhanh; Menu chuột phải có D ≈ 0; Mép màn hình có W coi như vô hạn",
+        explain: "Theo Slide 21 Buổi 6: Mép màn hình là mục tiêu 'vô hạn' theo một phương vì chuột không thể đi vượt qua mép màn hình; Context menu xuất hiện ngay tại vị trí chuột nên khoảng cách D ≈ 0."
+      },
+      {
+        id: "B6_07", session: 6, isSlideOriginal: true,
+        q: "[Bài tập tại lớp: Chia cột Grid - Slide 34 Buổi 6] Một cửa sổ rộng W = 1280 DIP sử dụng Grid gồm 4 cột lần lượt là: 240 (Cây mô hình) | Auto rộng 4 (GridSplitter) | * (Viewport) | 296 (Bảng thuộc tính). Hỏi vùng Viewport (*) rộng bao nhiêu DIP? (Và trong ví dụ W = 1000 với 3 cột 200 | * | 2* thì cột * và 2* rộng bao nhiêu?)",
+        options: [
+          "Với cửa sổ 1280: Viewport (*) rộng 1280 - 240 - 4 - 296 = 740 DIP; (Với W = 1000 chia 200 | * | 2*: phần còn lại R = 800, cột * = 266,7 DIP và cột 2* = 533,3 DIP)",
+          "Với cửa sổ 1280: Viewport (*) rộng 640 DIP",
+          "Với cửa sổ 1280: Viewport (*) rộng 1040 DIP",
+          "Với cửa sổ 1280: Viewport (*) rộng 744 DIP"
+        ],
+        correct: 0,
+        keyword: "Cửa sổ 1280 trừ (240 + 4 + 296 = 540) → Viewport (*) = 740 DIP | Công thức: R = W - ΣCố_định - ΣAuto, sau đó 1* = R / Σhệ_số",
+        explain: "Giải Bài tập tại lớp Slide 34 Buổi 6: Phần rộng còn lại dành cho các cột dấu sao (*) là R = W - ΣCố_định - ΣAuto = 1280 - (240 + 296) - 4 = 740 DIP."
+      },
+      {
+        id: "B6_08", session: 6, isSlideOriginal: false,
+        q: "[Chọn Panel bố cục WPF - Slide 30, 33, 35 Buổi 6] Trong WPF: (1) Thứ tự 4 con số trong thuộc tính Margin='8,4,8,0' là gì? (2) Khi cần bố cục một bảng chọn vật liệu/thư viện tiết diện mà các ô tự động xuống dòng khi cửa sổ hẹp lại, ta dùng Panel nào?",
+        options: [
+          "Margin='Trái, Trên, Phải, Dưới' (Left, Top, Right, Bottom – khác với CSS!); Khi cần hết chỗ tự xuống dòng thì dùng WrapPanel (còn xếp 1 hàng không xuống dòng là StackPanel, lưới các ô bằng nhau là UniformGrid)",
+          "Margin='Trên, Phải, Dưới, Trái' (giống CSS); Tự xuống dòng dùng StackPanel",
+          "Margin='Trái, Phải, Trên, Dưới'; Tự xuống dòng dùng DockPanel",
+          "Margin='Trên, Dưới, Trái, Phải'; Tự xuống dòng dùng Canvas"
+        ],
+        correct: 0,
+        keyword: "Margin WPF 4 số = 'Trái, Trên, Phải, Dưới' (Left, Top, Right, Bottom) | Hết chỗ tự xuống dòng = WrapPanel | Lưới ô bằng nhau = UniformGrid",
+        explain: "Theo Slide 30 & 35 Buổi 6: Nếu viết 2 số Margin='8,4' thì nghĩa là 'Trái-Phải 8, Trên-Dưới 4'; nếu viết 4 số Margin='8,4,8,0' thì theo thứ tự Trái, Trên, Phải, Dưới."
+      },
+      {
+        id: "B6_09", session: 6, isSlideOriginal: true,
+        q: "[Câu hỏi ôn tập 2 Buổi 6 - Slide 40, 53, 81] Khi chuyển thiết kế từ Figma sang XAML của WPF, 3 chế độ kích thước Hug, Fill và Fixed trong Auto Layout của Figma tương ứng với giá trị nào của RowDefinition / ColumnDefinition trong Grid?",
+        options: [
+          "Hug (co vừa khít nội dung) ↔ Auto; Fill (giãn lấp đầy chỗ trống còn lại) ↔ * (Star sizing); Fixed (kích thước cố định) ↔ Con số cụ thể (ví dụ Width='240')",
+          "Hug ↔ *; Fill ↔ Auto; Fixed ↔ Stretch",
+          "Hug ↔ Con số cố định; Fill ↔ Auto; Fixed ↔ *",
+          "Cả 3 đều dịch thành Width='Auto' trong Grid"
+        ],
+        correct: 0,
+        keyword: "Hug = Auto | Fill = * (dấu sao) | Fixed = Số cụ thể (px/DIP)",
+        explain: "Giải Câu hỏi ôn tập 2 (Slide 40, 53, 81 Buổi 6): Ngoài ra, Component/Instance trong Figma tương ứng với Style + ControlTemplate; Variant tương ứng với Trigger; Variable tương ứng với ResourceDictionary (design token)."
+      },
+      {
+        id: "B6_10", session: 6, isSlideOriginal: true,
+        q: "[Câu hỏi ôn tập 3 Buổi 6 - Slide 54, 56, 59, 81] Trong WPF, sự khác biệt giữa {StaticResource} và {DynamicResource} là gì, và khi nào bắt buộc phải dùng DynamicResource?",
+        options: [
+          "StaticResource chỉ tra cứu tài nguyên một lần duy nhất khi nạp XAML; còn DynamicResource theo dõi sự thay đổi của từ điển tài nguyên nên bắt buộc dùng khi cần đổi giao diện Sáng / Tối (Light / Dark theme) lúc chương trình đang chạy",
+          "DynamicResource dùng để nối (bind) vào thuộc tính của ViewModel thay cho {Binding}",
+          "StaticResource tự động đổi màu khi thay thế ResourceDictionary trong MergedDictionaries",
+          "DynamicResource chạy nhanh hơn và tốn ít bộ nhớ hơn StaticResource"
+        ],
+        correct: 0,
+        keyword: "StaticResource = tra 1 lần lúc tải | DynamicResource = tự cập nhật khi đổi Theme Sáng/Tối lúc đang chạy (runtime)",
+        explain: "Giải Câu hỏi ôn tập 3 (Slide 54, 59, 81 Buổi 6): Khi đổi Theme lúc chạy bằng cách gán ResourceDictionary mới vào MergedDictionaries[0], chỉ các control dùng {DynamicResource Brush.Primary} mới tự đổi sang màu mới."
+      },
+      {
+        id: "B6_11", session: 6, isSlideOriginal: true,
+        q: "[Câu hỏi ôn tập 4 Buổi 6 - Slide 68, 81] Trong hệ thống hàm Easing của hoạt ảnh WPF, cho hàm tăng tốc (EaseIn) là f(t) = t². Biểu thức của hàm giảm tốc (EaseOut) tương ứng được suy ra theo công thức chuẩn của WPF là gì?",
+        options: [
+          "EaseOut(t) = 1 - f(1 - t) = 1 - (1 - t)² = 2t - t² (và dùng EaseOut cho phần tử XUẤT HIỆN trên giao diện để nhanh lúc đầu rồi dừng êm, còn EaseIn cho phần tử RỜI ĐI)",
+          "EaseOut(t) = f(1 - t) = (1 - t)²",
+          "EaseOut(t) = 1 - t²",
+          "EaseOut(t) = t³"
+        ],
+        correct: 0,
+        keyword: "Công thức WPF: EaseOut(t) = 1 - f(1 - t) → Với f(t) = t² thì EaseOut(t) = 1 - (1 - t)² = 2t - t² | Xuất hiện = EaseOut, Rời đi = EaseIn",
+        explain: "Giải Câu hỏi ôn tập 4 (Slide 68 & 81 Buổi 6): WPF định nghĩa hàm gốc f(t) cho chế độ EaseIn. Từ đó suy ra EaseOut(t) = 1 - f(1 - t). Với f(t) = t², ta có EaseOut(t) = 1 - (1 - t)² = 2t - t²."
+      },
+      {
+        id: "B6_12", session: 6, isSlideOriginal: true,
+        q: "[Câu hỏi ôn tập 5 Buổi 6 - Slide 70, 81] Vì sao sau khi chạy xong một hoạt ảnh làm thay đổi chiều rộng bằng RightPanel.BeginAnimation(WidthProperty, anim), câu lệnh gán trực tiếp RightPanel.Width = 296 trong C# lại KHÔNG có tác dụng?",
+        options: [
+          "Vì trong hệ thống Dependency Property của WPF, giá trị do Hoạt ảnh (Animation) quản lý có độ ưu tiên cao hơn giá trị gán cục bộ và mặc định giữ trạng thái cuối (FillBehavior = HoldEnd); muốn gán lại bằng code phải gỡ hoạt ảnh bằng lệnh BeginAnimation(WidthProperty, null)",
+          "Vì thuộc tính Width của Panel là thuộc tính chỉ đọc (Read-only)",
+          "Vì sau khi chạy hoạt ảnh, phần tử tự động bị xóa khỏi cây Visual Tree",
+          "Vì C# không cho phép thay đổi kích thước giao diện ngoài hàm OnRender"
+        ],
+        correct: 0,
+        keyword: "Giá trị Animation có ĐỘ ƯU TIÊN CAO HƠN giá trị gán thường (do HoldEnd giữ chặt) → phải gỡ bằng BeginAnimation(WidthProperty, null)",
+        explain: "Giải Câu hỏi ôn tập 5 (Slide 70 & 81 Buổi 6): Khi hoạt ảnh kết thúc với hành vi mặc định HoldEnd, clock hoạt ảnh vẫn giữ quyền ưu tiên cao hơn local value. Phải gọi BeginAnimation(p, null) để trả quyền điều khiển về cho phép gán thông thường."
+      },
+
+      // ---------------- BỔ SUNG CÁC CÂU HỎI ÔN TẬP & BÀI TẬP LỚP CÒN LẠI TRONG SLIDE (20 CÂU) ----------------
+      {
+        id: "B3_15", session: 3, isSlideOriginal: true,
+        q: "[Khởi động 1 Buổi 3 - Slide 5 Buổi 3] Khi phóng to 4 lần một bức ảnh Raster kích thước 100 × 100 điểm ảnh và một hình Vector, kết quả hiển thị khác nhau như thế nào?",
+        options: [
+          "Ảnh Raster bị vỡ hạt (nhìn rõ các ô vuông pixel / răng cưa hoặc bị mờ nhòe do nội suy) vì số điểm ảnh thực tế không tăng thêm; còn hình Vector được tính toán và vẽ lại từ công thức hình học ở độ phân giải mới nên đường nét vẫn sắc nét tuyệt đối",
+          "Ảnh Vector bị vỡ hạt còn ảnh Raster tự động sinh thêm chi tiết mới sắc nét hơn",
+          "Cả hai đều bị vỡ hạt răng cưa giống hệt nhau",
+          "Ảnh Raster tự động chuyển thành tệp SVG khi phóng to quá 2 lần"
+        ],
+        correct: 0,
+        keyword: "Phóng to 4 lần: Ảnh Raster bị VỠ HẠT / RĂNG CƯA (phụ thuộc độ phân giải), còn hình Vector SẮC NÉT tuyệt đối",
+        explain: "Giải Khởi động 1 (Slide 5 Buổi 3): Hình vector lưu tọa độ đỉnh và phương trình đường, khi zoom hệ thống ánh xạ lại tọa độ sang màn hình rồi mới raster hóa nên không bao giờ bị vỡ hạt."
+      },
+      {
+        id: "B4_14", session: 4, isSlideOriginal: true,
+        q: "[Khởi động 2 Buổi 4 - Slide 5 Buổi 4 & Slide 12 Buổi 3] Vì sao trong Lab 03, mỗi lần người dùng Zoom bản vẽ, chương trình lại tính lại tọa độ màn hình (WorldToScreen) của các đỉnh thay vì dùng ScaleTransform phóng to cả Canvas?",
+        options: [
+          "Để giữ nguyên độ dày nét vẽ (StrokeThickness) và cỡ chữ chú thích không bị phình to hay mảnh đi theo mức zoom — đúng tiêu chuẩn của bản vẽ kỹ thuật xây dựng",
+          "Vì Canvas trong WPF không có thuộc tính RenderTransform",
+          "Vì tính lại tọa độ từng điểm bằng CPU nhanh hơn dùng GPU",
+          "Vì ScaleTransform làm mất màu Fill của các đa giác"
+        ],
+        correct: 0,
+        keyword: "Tính lại tọa độ khi zoom (thay vì phóng to cả Canvas) để NÉT VẼ VÀ CỠ CHỮ KHÔNG ĐỔI theo mức zoom",
+        explain: "Giải Khởi động 2 (Slide 5 Buổi 4 & Slide 12 Buổi 3): Nếu phóng to cả Canvas bằng RenderTransform, một nét vẽ 2 DIP khi zoom 10× sẽ biến thành vệt dày 20 DIP và chữ cũng to gấp 10 lần."
+      },
+      {
+        id: "B3_16", session: 3, isSlideOriginal: true,
+        q: "[Bài tập tại lớp FillRule - Slide 22 Buổi 3] Xét hình ngôi sao 5 cánh tự cắt (vẽ liên tiếp V0 → V1 → V2 → V3 → V4 → V0) với tia ngang hướng +x: Điểm A (ở tâm ngũ giác giữa ngôi sao), Điểm B (ở trong 1 cánh sao) và Điểm C (ở ngoài ngôi sao) có (Số lần cắt; Chỉ số cuốn; Kết quả EvenOdd; Kết quả Nonzero) như thế nào?",
+        options: [
+          "Điểm A (tâm): Cắt 2 lần cùng chiều, Chỉ số cuốn = ±2 → EvenOdd = Ngoài (không tô), Nonzero = Trong (có tô); Điểm B (cánh sao): Cắt 1 lần, Chỉ số cuốn = ±1 → Cả hai đều Trong (có tô); Điểm C (ngoài): Cắt 0 lần, Chỉ số cuốn = 0 → Cả hai đều Ngoài",
+          "Điểm A: Cắt 1 lần → Cả EvenOdd và Nonzero đều tô đặc",
+          "Điểm B: Cắt 2 lần → EvenOdd không tô cánh ngôi sao",
+          "Điểm C: Cắt 2 lần ngược chiều → Nonzero tô cả vùng bên ngoài ngôi sao"
+        ],
+        correct: 0,
+        keyword: "Ngôi sao 5 cánh: Tâm A (cắt 2, cuốn 2 → EvenOdd RỖNG, Nonzero ĐẶC) | Cánh B (cắt 1, cuốn 1 → Cả 2 ĐẶC) | Ngoài C (cắt 0, cuốn 0 → Cả 2 NGOÀI)",
+        explain: "Giải chi tiết bảng Bài tập tại lớp Slide 22 Buổi 3: Đây chính là ví dụ kinh điển nhất để phân biệt EvenOdd (rỗng tâm ngôi sao vì cắt 2 lần là số chẵn) và Nonzero (đặc tâm ngôi sao vì 2 cạnh cắt cùng chiều cho tổng chỉ số cuốn = 2 ≠ 0)."
+      },
+      {
+        id: "B3_17", session: 3, isSlideOriginal: false,
+        q: "[Zoom tại vị trí con trỏ - Slide 12, 13 Buổi 3] Trong lớp ViewportMapper, để thực hiện Zoom với hệ số k tại đúng vị trí con trỏ chuột (xs, ys) sao cho điểm thế giới (xw, yw) dưới con trỏ đứng yên trên màn hình, thứ tự 3 bước tính toán là gì?",
+        options: [
+          "1. Đổi (xs, ys) sang tọa độ thế giới (xw, yw) bằng ScreenToWorld; 2. Cập nhật Scale mới s' = k·s; 3. Tính lại OffsetX' = xs - s'·xw và OffsetY' = ys + s'·yw",
+          "1. Nhân đôi OffsetX và OffsetY; 2. Cập nhật s' = k·s; 3. Đưa con trỏ chuột về gốc (0, 0)",
+          "1. Cộng thêm k vào OffsetX; 2. Trừ k khỏi OffsetY; 3. Giữ nguyên hệ số Scale s",
+          "1. Xóa toàn bộ các hình trên Canvas; 2. Đổi màu nền; 3. Vẽ lại với s = 1"
+        ],
+        correct: 0,
+        keyword: "Zoom tại con trỏ: (1) Đổi chuột (xs, ys) → (xw, yw) | (2) s' = k·s | (3) OffsetX' = xs - s'·xw, OffsetY' = ys + s'·yw (chú ý dấu + ở OffsetY')",
+        explain: "Theo Slide 12 & 13 Buổi 3: Vì ys = OffsetY' - s'·yw nên muốn giữ nguyên ys tại điểm xw, yw thì ta giải phương trình tìm OffsetX' = xs - s'·xw và OffsetY' = ys + s'·yw."
+      },
+      {
+        id: "B3_18", session: 3, isSlideOriginal: false,
+        q: "[Hit testing đường mảnh với dung sai - Slide 35, 36 Buổi 3] Khi người dùng nhấp chuột chọn một đoạn thẳng mảnh (Line có StrokeThickness = 1 hoặc 2 px), VisualTreeHelper.HitTest rất dễ trả về null vì bấm lệch vài pixel. Trong Lab 03, cách xử lý chuẩn của WPF để chọn đường mảnh với dung sai 6 px mỗi bên là gì?",
+        options: [
+          "Tạo một bút thử tạm var pen = new Pen(Brushes.Black, s.StrokeThickness + 12) (cộng thêm 2×6 = 12 px) rồi kiểm tra s.RenderedGeometry.StrokeContains(pen, q)",
+          "Tăng trực tiếp StrokeThickness của mọi đường thẳng trên màn hình lên 12 px vĩnh viễn",
+          "Dùng phương thức Geometry.FillContains(p) cho đoạn thẳng Line",
+          "Gọi hàm Matrix.Invert() hai lần liên tiếp"
+        ],
+        correct: 0,
+        keyword: "Hit test đường mảnh dung sai 6 px = tạo Pen dày (StrokeThickness + 12) rồi gọi RenderedGeometry.StrokeContains(pen, q)",
+        explain: "Theo đoạn mã C# ở Slide 36 Buổi 3: Duyệt ngược danh sách shapes.Reverse() (từ hình trên cùng xuống), tạo Pen có bề dày bằng StrokeThickness + 12 (tức mở rộng mỗi bên 6 px) và gọi s.RenderedGeometry.StrokeContains(pen, q)."
+      },
+      {
+        id: "B4_15", session: 4, isSlideOriginal: false,
+        q: "[Tỷ lệ quanh điểm bất kỳ - Slide 25 Buổi 4] Khi phóng to một tiết diện tại chỗ với hệ số k = 2 quanh tâm C(1; 1), ma trận kết hợp M = T(C)·S(k)·T(-C) có cột tịnh tiến t = (1 - k)·C bằng bao nhiêu và biến điểm (2; 2) thành điểm nào?",
+        options: [
+          "Cột tịnh tiến t = (1 - 2)·(1; 1) = (-1; -1), ma trận M = [[2, 0, -1], [0, 2, -1], [0, 0, 1]]; Điểm (2; 2) biến thành (3; 3) còn tâm (1; 1) đứng yên tại (1; 1)",
+          "Cột tịnh tiến t = (2; 2); Điểm (2; 2) biến thành (4; 4)",
+          "Cột tịnh tiến t = (1; 1); Điểm (2; 2) biến thành (5; 5)",
+          "Cột tịnh tiến t = (0; 0); Điểm (2; 2) biến thành (2; 2)"
+        ],
+        correct: 0,
+        keyword: "Tỷ lệ hệ số k quanh tâm C: cột tịnh tiến t = (1 - k)·C → Với C(1;1), k=2 thì t = (-1; -1) và điểm (2;2) → (3;3)",
+        explain: "Theo Slide 25 Buổi 4: x' = 2x - 1, y' = 2y - 1. Thay (1; 1) vào được (1; 1) (tâm đứng yên); thay (2; 2) vào được (3; 3)."
+      },
+      {
+        id: "B4_16", session: 4, isSlideOriginal: true,
+        q: "[Bài tập về nhà 4 - Slide 40 Buổi 4] Để xây dựng ma trận phép đối xứng qua một đường thẳng Δ bất kỳ đi qua hai điểm A và B (tạo với trục Ox một góc α), ta kết hợp chuỗi 5 phép biến đổi cơ bản nào?",
+        options: [
+          "1. Tịnh tiến T(-A) đưa A về gốc O → 2. Quay R(-α) đưa đường thẳng trùng với trục Ox → 3. Đối xứng qua trục Ox → 4. Quay ngược lại R(α) → 5. Tịnh tiến ngược lại T(A): tức M = T(A)·R(α)·ReflectOx·R(-α)·T(-A)",
+          "Chỉ cần lấy trung bình cộng ma trận đối xứng Ox và ma trận đối xứng Oy",
+          "Thực hiện phép trượt (Shear) theo phương x rồi nhân với ma trận tỷ lệ âm",
+          "Dùng phép quay 180° quanh gốc tọa độ O"
+        ],
+        correct: 0,
+        keyword: "Đối xứng qua đường thẳng AB bất kỳ: Dời A về gốc T(-A) → Quay trùng Ox R(-α) → Đối xứng Ox → Quay lại R(α) → Dời lại T(A)",
+        explain: "Theo yêu cầu 3 Bài tập về nhà 4 (Slide 40 Buổi 4): Mọi phép biến đổi quanh tâm/trục bất kỳ đều quy về gốc/trục tọa độ chuẩn, thực hiện phép biến đổi cơ bản, rồi trả về vị trí cũ."
+      },
+      {
+        id: "B6_13", session: 6, isSlideOriginal: false,
+        q: "[MVVM & Data Binding trong WPF - Slide 62, 63, 64, 65 Buổi 6] Trong kiến trúc MVVM với thư viện CommunityToolkit.Mvvm của Lab 06, phát biểu nào sau đây là ĐÚNG?",
+        options: [
+          "[ObservableProperty] trên biến _activeTool tự sinh thuộc tính ActiveTool có phát sự kiện INotifyPropertyChanged; [RelayCommand] tự sinh lệnh ICommand; danh sách động dùng ObservableCollection<T>; và DataTrigger dùng để ẩn/hiện bảng thuộc tính theo dữ liệu (ví dụ khi SelectedElement == null)",
+          "TextBox mặc định cập nhật nguồn dữ liệu sau mỗi phím gõ mà không cần khai báo UpdateSourceTrigger=PropertyChanged",
+          "Trigger thường dùng để kiểm tra thuộc tính của ViewModel, còn DataTrigger dùng để kiểm tra thuộc tính IsMouseOver của Button",
+          "Muốn làm mờ nút Xóa khi chưa chọn cấu kiện, bắt buộc phải viết btnXoa.IsEnabled = false trong file code-behind .xaml.cs"
+        ],
+        correct: 0,
+        keyword: "[ObservableProperty] sinh Property + INotifyPropertyChanged | [RelayCommand] sinh Command | TextBox mặc định là LostFocus (muốn gõ tới đâu cập nhật tới đó phải đặt PropertyChanged) | DataTrigger = theo dữ liệu, Trigger = theo thuộc tính control",
+        explain: "Theo Slide 62, 63, 64, 65 Buổi 6: Mặc định UpdateSourceTrigger của TextBox.Text là LostFocus; muốn cập nhật theo từng phím gõ phải ghi rõ UpdateSourceTrigger=PropertyChanged."
+      },
+      {
+        id: "B6_14", session: 6, isSlideOriginal: false,
+        q: "[ControlTemplate & Hệ màu 3 tầng - Slide 56, 57, 60 Buổi 6] (1) Trong ControlTemplate của WPF, thành phần nào dùng để lấy giá trị thuộc tính của control cha (như Padding, Foreground) và thành phần nào đánh dấu chỗ đặt nội dung Content? (2) Trong kiến trúc màu 3 tầng (Palette → Semantic brush → Style), giao diện MainWindow.xaml chỉ được phép dùng tầng nào?",
+        options: [
+          "(1) Dùng {TemplateBinding ...} để lấy thuộc tính control cha và <ContentPresenter/> để đặt nội dung; (2) Giao diện chỉ dùng tầng 2 (Semantic brush như Brush.Primary) và tầng 3 (Style như PrimaryButton), tuyệt đối không viết mã màu cứng #1564BE hay tên màu tầng 1 (Blue600) vào MainWindow.xaml",
+          "(1) Dùng {StaticResource} và <TextBlock/>; (2) Giao diện nên viết trực tiếp mã hex #1564BE vào từng nút bấm",
+          "(1) Dùng DataTrigger; (2) Thuộc tính Background của Button nhận trực tiếp đối tượng Color chứ không nhận SolidColorBrush",
+          "(1) ControlTemplate làm thay đổi toàn bộ hành vi sự kiện Click của nút; (2) Tầng 1 là Style, tầng 3 là Palette"
+        ],
+        correct: 0,
+        keyword: "ControlTemplate giữ nguyên hành vi, chỉ thay hình ảnh (dùng TemplateBinding + ContentPresenter) | Màu 3 tầng: 1.Palette (Color) → 2.Semantic (SolidColorBrush) → 3.Style (MainWindow chỉ dùng tầng 2 & 3)",
+        explain: "Theo Slide 56, 57, 60 Buổi 6: Color chỉ là giá trị màu, còn SolidColorBrush mới là cọ tô — thuộc tính Background và Foreground bắt buộc nhận Brush chứ không nhận Color."
+      },
+      {
+        id: "B6_15", session: 6, isSlideOriginal: false,
+        q: "[Nguyên tắc hoạt ảnh trong phần mềm kỹ thuật - Slide 69, 72, 74 Buổi 6] (1) Thời lượng hợp lý cho hoạt ảnh phản hồi thao tác (Hover/nhấn nút) và chuyển trạng thái (thu gọn Panel) là bao nhiêu? (2) Khi viết code C# tạo DoubleAnimation thu gọn bảng thuộc tính, vì sao nên bỏ trống thuộc tính From?",
+        options: [
+          "(1) Hover/nhấn nút: 100 – 150 ms; Thu gọn Panel/toast: 200 – 300 ms (Camera zoom extents: 300 – 500 ms); (2) Bỏ trống From để khi người dùng bấm F4 liên tục khi hoạt ảnh chưa chạy xong, hoạt ảnh mới sẽ nối tiếp mượt mà ngay từ vị trí hiện tại thay vì bị giật nhảy về đầu",
+          "(1) Mọi hoạt ảnh trong phần mềm kỹ thuật nên kéo dài từ 2 đến 5 giây để người dùng kịp quan sát; (2) Bỏ trống From để hoạt ảnh chạy vô hạn",
+          "(1) Hover: 1000 ms; (2) Bỏ trống From để tắt chế độ khử răng cưa",
+          "(1) Không bao giờ được dùng hoạt ảnh trong phần mềm kỹ thuật; (2) Bỏ trống From vì DoubleAnimation không có thuộc tính From"
+        ],
+        correct: 0,
+        keyword: "Thời lượng: Hover 100–150 ms | Panel/Toast 200–300 ms | Camera 300–500 ms | Bỏ trống From trong DoubleAnimation để bấm liên tục vẫn nối tiếp mượt, không bị giật",
+        explain: "Theo Slide 72 & 74 Buổi 6: Ngoài ra trong Easing bằng đường cong Bézier bậc 3 (KeySpline), hai điểm đầu cuối cố định là P0(0; 0) và P3(1; 1), chỉ thay đổi P1 và P2."
+      },
+      {
+        id: "B1_12", session: 1, isSlideOriginal: false,
+        q: "[Mô hình màu RGB trong WPF - Slide 24 Buổi 1 & Slide 39 Buổi 3] Trong XAML của WPF, mã màu thập lục phân 8 ký tự có định dạng thứ tự các kênh như thế nào, và giá trị Alpha = 0 khác Alpha = 255 (FF) ra sao?",
+        options: [
+          "Định dạng là #AARRGGBB (Alpha đứng ĐẦU, rồi đến Red, Green, Blue); A = 0 (00) là trong suốt hoàn toàn, A = 255 (FF) là đục hoàn toàn (với 8 bit/kênh cho 2²⁴ ≈ 16,7 triệu màu RGB)",
+          "Định dạng là #RRGGBBAA (Alpha đứng cuối cùng); A = 0 là đục hoàn toàn, A = 255 là trong suốt",
+          "Định dạng là #AABBGGRR; chỉ biểu diễn được tối đa 256 màu",
+          "Định dạng là #HSVA; dùng hệ màu trừ CMYK"
+        ],
+        correct: 0,
+        keyword: "WPF XAML Hex = #AARRGGBB (Alpha đứng ĐẦU: 00 = trong suốt, FF = 255 = đục hoàn toàn) | 8 bit/kênh → 2²⁴ ≈ 16,7 triệu màu",
+        explain: "Theo Slide 24 Buổi 1 và Slide 39 Buổi 3: Ví dụ Color.FromArgb(255, 0, 51, 102) viết trong XAML là #FF003366."
+      },
+      {
+        id: "B2_13", session: 2, isSlideOriginal: false,
+        q: "[WriteableBitmap trong Lab 02 - Slide 38 Buổi 2] Khi ghi trực tiếp mảng điểm ảnh uint[] pixels lên WriteableBitmap có chiều rộng w, chiều cao h và định dạng Bgra32 (4 byte/pixel), tham số stride (số byte trên 1 dòng ảnh) và chỉ số mảng khi muốn trục y hướng lên trên được tính như thế nào?",
+        options: [
+          "stride = w * 4 (byte); và chỉ số mảng để lật trục y hướng lên là pixels[(h - 1 - y) * w + x] = color",
+          "stride = w (byte); và chỉ số mảng là pixels[x * h + y] = color",
+          "stride = h * 4 (byte); và chỉ số mảng là pixels[y * w + x] = color",
+          "stride = w * h * 4 (byte); và chỉ số mảng là pixels[x + y] = color"
+        ],
+        correct: 0,
+        keyword: "WriteableBitmap (Bgra32): stride = w * 4 byte | Lật y hướng lên: chỉ số mảng = (h - 1 - y) * w + x",
+        explain: "Theo đoạn mã Slide 38 Buổi 2: Mỗi điểm ảnh Bgra32 chiếm 4 byte nên độ dài 1 dòng quét ngang (stride) là w * 4 byte. Vì bộ nhớ bitmap tính dòng 0 ở trên cùng nên dòng ứng với tung độ y (hướng lên) là dòng (h - 1 - y)."
+      },
+      {
+        id: "B3_19", session: 3, isSlideOriginal: false,
+        q: "[CombinedGeometry vs GeometryGroup - Slide 18 Buổi 3] Khi muốn tạo hình mặt sàn bê tông có khoét một lỗ mở cầu thang ở giữa (lấy hình sàn trừ đi hình lỗ mở), ta dùng lớp nào và chế độ nào trong WPF?",
+        options: [
+          "Dùng CombinedGeometry với GeometryCombineMode='Exclude' (còn lấy phần giao của 2 cấu kiện dùng 'Intersect', hợp 2 hình dùng 'Union', lấy phần không chung dùng 'Xor')",
+          "Dùng StackPanel với Orientation='Horizontal'",
+          "Dùng Polyline vì Polyline tự động khoét lỗ ở tâm",
+          "Dùng RotateTransform với góc 180 độ"
+        ],
+        correct: 0,
+        keyword: "CombinedGeometry: Khoét lỗ mở trên sàn = Exclude | Vùng giao cấu kiện = Intersect | Hợp = Union | Phần không chung = Xor",
+        explain: "Theo Slide 18 Buổi 3: GeometryGroup gom nhiều Geometry và xử lý vùng chồng lấn theo FillRule; còn CombinedGeometry thực hiện phép toán tập hợp giữa 2 hình theo GeometryCombineMode (Union, Intersect, Xor, Exclude)."
+      },
+      {
+        id: "B3_20", session: 3, isSlideOriginal: false,
+        q: "[LinearGradientBrush & ImageBrush - Slide 43 Buổi 3] Trong LinearGradientBrush, tọa độ StartPoint='0,0' và EndPoint='1,1' cùng Offset của GradientStop được tính theo hệ quy chiếu nào?",
+        options: [
+          "Tính theo tọa độ tương đối (từ 0 đến 1) so với hộp bao (bounding box) của hình được tô: (0,0) là góc trên-trái, (1,1) là góc dưới-phải, đường chuyển màu đi theo đường chéo",
+          "Tính theo đơn vị milimét (mm) trong hệ tọa độ thế giới",
+          "Tính theo số điểm ảnh (pixel) cố định trên màn hình, chỉ dài đúng 1 pixel",
+          "Tính theo góc độ từ 0 đến 360 độ"
+        ],
+        correct: 0,
+        keyword: "LinearGradientBrush: StartPoint, EndPoint và Offset mặc định là tọa độ TƯƠNG ĐỐI [0..1] theo hộp bao của hình",
+        explain: "Theo Slide 43 Buổi 3: StartPoint='0,0' đến EndPoint='1,1' tạo dải chuyển màu chéo từ góc trên-trái xuống góc dưới-phải của bất kỳ hình nào dùng cọ đó."
+      },
+      {
+        id: "B4_17", session: 4, isSlideOriginal: false,
+        q: "[Chiều quay trên màn hình - Slide 16 Buổi 4] Với ma trận quay chuẩn R(θ) = [cos θ, -sin θ; sin θ, cos θ], khi góc θ > 0 thì hình quay theo chiều nào trong hệ tọa độ thế giới (trục y hướng lên) và nhìn thấy quay theo chiều nào trên màn hình WPF (trục y hướng xuống)?",
+        options: [
+          "Với θ > 0: trong hệ tọa độ thế giới (y hướng lên) hình quay NGƯỢC chiều kim đồng hồ; nhưng trên màn hình WPF (do trục y hướng xuống) mắt người sẽ nhìn thấy hình quay CÙNG chiều kim đồng hồ",
+          "Với θ > 0: cả hai hệ tọa độ đều quay ngược chiều kim đồng hồ",
+          "Với θ > 0: trong hệ thế giới quay cùng chiều kim đồng hồ, trên màn hình quay ngược chiều kim đồng hồ",
+          "Góc θ > 0 chỉ làm phóng to hình chứ không làm quay hình"
+        ],
+        correct: 0,
+        keyword: "θ > 0: Hệ thế giới (y lên) = NGƯỢC chiều kim đồng hồ | Hệ màn hình WPF (y xuống) = CÙNG chiều kim đồng hồ",
+        explain: "Theo Slide 16 Buổi 4: Phép quay chuẩn đưa trục +x về phía trục +y. Khi trục +y hướng lên thì từ +x sang +y là ngược chiều kim đồng hồ; nhưng trên màn hình trục +y chúc xuống dưới nên từ +x (phải) sang +y (dưới) lại là chiều kim đồng hồ."
+      },
+      {
+        id: "B4_18", session: 4, isSlideOriginal: false,
+        q: "[Biến dạng trượt Shear - Slide 17, 30 Buổi 4] Phép biến dạng trượt theo phương ngang x với hệ số shx = 0,5 có ma trận khối 2 × 2 là gì, biến điểm P(2; 2) thành điểm nào, và liên hệ với góc AngleX trong SkewTransform của WPF ra sao?",
+        options: [
+          "Khối 2 × 2 là [1, shx; 0, 1] (biến (x; y) thành (x + shx·y; y)); Điểm P(2; 2) biến thành (2 + 0,5×2; 2) = (3; 2); Trong SkewTransform của WPF thì shx = tan(AngleX)",
+          "Khối 2 × 2 là [shx, 0; 0, 1]; Điểm P(2; 2) biến thành (1; 2); shx = sin(AngleX)",
+          "Khối 2 × 2 là [1, 0; shx, 1]; Điểm P(2; 2) biến thành (2; 3); shx = cos(AngleX)",
+          "Khối 2 × 2 là [1, 0,5; 0,5, 1]; Điểm P(2; 2) biến thành (3; 3)"
+        ],
+        correct: 0,
+        keyword: "Trượt theo x (shx): x' = x + shx·y, y' = y | Với shx = 0,5 thì P(2; 2) → (3; 2) | Trong SkewTransform WPF: shx = tan(AngleX)",
+        explain: "Theo Slide 17 & 30 Buổi 4: Trượt theo x giữ nguyên tung độ y, còn hoành độ x dịch đi một lượng tỷ lệ với y (x' = x + shx·y). Ứng dụng để vẽ chữ nghiêng hoặc hình chiếu trục đo (axonometric)."
+      },
+      {
+        id: "B6_16", session: 6, isSlideOriginal: false,
+        q: "[DockPanel & Quy luật quét mắt F-pattern - Slide 24, 33 Buổi 6] (1) Trong giao diện phần mềm kỹ thuật, mắt người dùng thường quét theo mẫu hình chữ gì? (2) Trong DockPanel của WPF, thứ tự khai báo các phần tử con ảnh hưởng thế nào đến bố cục?",
+        options: [
+          "(1) Mắt quét theo F-pattern (trái → phải, trên → dưới) nên Menu/Toolbar đặt trên cùng, Cây mô hình đặt bên trái; (2) Trong DockPanel, phần tử khai báo trước sẽ chiếm trọn cạnh của nó trước, và phần tử khai báo cuối cùng sẽ tự động lấp đầy toàn bộ diện tích còn lại (LastChildFill='True' mặc định)",
+          "(1) Mắt quét từ dưới lên trên; (2) Trong DockPanel, phần tử đầu tiên luôn lấp đầy phần giữa màn hình",
+          "(1) Mắt chỉ nhìn vào góc dưới bên phải; (2) DockPanel không phụ thuộc thứ tự khai báo trong XAML",
+          "(1) Mắt quét theo hình tròn; (2) DockPanel tự động chia đều các cột bằng nhau như UniformGrid"
+        ],
+        correct: 0,
+        keyword: "Mắt quét theo F-pattern (trái → phải, trên → dưới) | DockPanel phụ thuộc THỨ TỰ KHAI BÁO (khai báo trước chiếm trọn cạnh trước, con cuối cùng lấp đầy LastChildFill)",
+        explain: "Theo Slide 24 & 33 Buổi 6: Trong DockPanel, nếu khai báo Top trước Left thì thanh Top kéo dài hết chiều ngang; nếu khai báo Left trước Top thì cột Left kéo dài hết chiều dọc từ đỉnh xuống đáy."
+      }
+    ];
+
+    // =========================================================================
+    // STATE MANAGEMENT
+    // =========================================================================
+    let currentMode = 'drill'; // 'drill' | 'cheat' | 'exam'
+    let activeFilter = 'all';  // 'all' | 'slide' | '1'..'6' | 'wrong'
+    let drillQueue = [];
+    let drillIndex = 0;
+    let currentDrillAnswered = false;
+    let currentShuffledOptions = [];
+    let peekMode = false;
+    let cheatHideAnswers = false;
+
+    // Persistent progress
+    let masteredIds = new Set();
+    let wrongIds = new Set();
+    let streak = 0;
+
+    // Exam state
+    let examQuestions = [];
+    let examUserAnswers = {};
+    let examSubmitted = false;
+    let examTimerSeconds = 1800;
+    let examTimerInterval = null;
+
+    const SESSION_NAMES = {
+      1: "Buổi 1: Tổng quan & WPF 2D",
+      2: "Buổi 2: Raster hóa 2D",
+      3: "Buổi 3: Vector 2D, Màu & Brush",
+      4: "Buổi 4: Phép biến đổi 2D",
+      5: "Buổi 5: TH1 Bản vẽ xây dựng 2D",
+      6: "Buổi 6: Giao diện UI/UX & Hoạt ảnh"
+    };
+
+    function loadProgress() {
+      try {
+        const savedMastered = localStorage.getItem('dhmt_huce_mastered');
+        const savedWrong = localStorage.getItem('dhmt_huce_wrong');
+        if (savedMastered) masteredIds = new Set(JSON.parse(savedMastered));
+        if (savedWrong) wrongIds = new Set(JSON.parse(savedWrong));
+      } catch (e) {
+        // Ignore storage error in sandbox
+      }
+      updateStatsUI();
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem('dhmt_huce_mastered', JSON.stringify([...masteredIds]));
+        localStorage.setItem('dhmt_huce_wrong', JSON.stringify([...wrongIds]));
+      } catch (e) {
+        // Ignore storage error
+      }
+      updateStatsUI();
+    }
+
+    function resetProgress() {
+      masteredIds.clear();
+      wrongIds.clear();
+      streak = 0;
+      saveProgress();
+      buildDrillQueue();
+      renderCurrentDrill();
+      if (currentMode === 'cheat') renderCheatSheet();
+    }
+
+    function updateStatsUI() {
+      document.getElementById('stat-mastered').textContent = masteredIds.size;
+      document.getElementById('stat-streak').textContent = streak;
+      const wrongBtn = document.getElementById('btn-filter-wrong');
+      if (wrongBtn) {
+        wrongBtn.textContent = `🔥 Câu hay sai (${wrongIds.size})`;
+      }
+    }
+
+    // =========================================================================
+    // FILTERING & QUEUE BUILDING
+    // =========================================================================
+    function getFilteredQuestions() {
+      return QUESTION_BANK.filter(item => {
+        if (activeFilter === 'all') return true;
+        if (activeFilter === 'slide') return item.isSlideOriginal;
+        if (activeFilter === 'wrong') return wrongIds.has(item.id);
+        return String(item.session) === String(activeFilter);
+      });
+    }
+
+    function setFilter(filterKey) {
+      activeFilter = filterKey;
+      document.querySelectorAll('.filter-pill').forEach(btn => {
+        const key = btn.getAttribute('data-filter');
+        if (key === filterKey) {
+          btn.className = "filter-pill px-2.5 py-1 rounded-lg text-xs font-semibold bg-blue-600 text-white shadow-sm";
+        } else if (key === 'slide') {
+          btn.className = "filter-pill px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-100 text-amber-900 hover:bg-amber-200";
+        } else if (key === 'wrong') {
+          btn.className = "filter-pill px-2.5 py-1 rounded-lg text-xs font-semibold bg-rose-100 text-rose-800 hover:bg-rose-200";
+        } else {
+          btn.className = "filter-pill px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200";
+        }
+      });
+
+      buildDrillQueue();
+      renderCurrentDrill();
+      if (currentMode === 'cheat') {
+        renderCheatSheet();
+      }
+    }
+
+    function buildDrillQueue() {
+      const filtered = getFilteredQuestions();
+      drillQueue = filtered.map(q => q.id);
+      drillIndex = 0;
+    }
+
+    function shuffleDrillQueue() {
+      for (let i = drillQueue.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [drillQueue[i], drillQueue[j]] = [drillQueue[j], drillQueue[i]];
+      }
+      drillIndex = 0;
+      renderCurrentDrill();
+    }
+
+    // =========================================================================
+    // MODE SWITCHING
+    // =========================================================================
+    function switchMode(mode) {
+      currentMode = mode;
+      const modes = ['drill', 'cheat', 'exam'];
+      modes.forEach(m => {
+        const tabBtn = document.getElementById(`tab-${m}`);
+        const viewDiv = document.getElementById(`view-${m}`);
+        if (m === mode) {
+          tabBtn.className = "px-3 py-1.5 rounded-lg bg-[#E07A1F] text-white shadow-sm transition";
+          viewDiv.classList.remove('hidden');
+        } else {
+          tabBtn.className = "px-3 py-1.5 rounded-lg text-blue-100 hover:text-white transition";
+          viewDiv.classList.add('hidden');
+        }
+      });
+
+      if (mode === 'drill') {
+        if (drillQueue.length === 0) buildDrillQueue();
+        renderCurrentDrill();
+      } else if (mode === 'cheat') {
+        renderCheatSheet();
+      } else if (mode === 'exam') {
+        if (examQuestions.length === 0) startNewExam();
+      }
+    }
+
+    // =========================================================================
+    // VIEW 1: ENDLESS DRILL LOGIC
+    // =========================================================================
+    function togglePeekMode() {
+      peekMode = document.getElementById('chk-peek').checked;
+      renderCurrentDrill();
+    }
+
+    function getQuestionById(id) {
+      return QUESTION_BANK.find(q => q.id === id);
+    }
+
+    function renderCurrentDrill() {
+      const qEl = document.getElementById('drill-question');
+      const optContainer = document.getElementById('drill-options');
+      const feedbackBox = document.getElementById('drill-feedback');
+      const keywordBox = document.getElementById('drill-keyword-box');
+      const keywordText = document.getElementById('drill-keyword-text');
+      const counterEl = document.getElementById('drill-counter');
+      const sessionBadge = document.getElementById('drill-badge-session');
+      const originBadge = document.getElementById('drill-badge-origin');
+
+      if (drillQueue.length === 0) {
+        qEl.textContent = activeFilter === 'wrong'
+          ? "🎉 Tuyệt vời! Hiện tại em không có câu nào trong danh sách làm sai. Hãy chọn 'Tất cả (72)' hoặc 'Câu gốc trong Slide' để luyện tiếp nhé!"
+          : "Không có câu hỏi nào trong bộ lọc này.";
+        optContainer.innerHTML = "";
+        feedbackBox.classList.add('hidden');
+        keywordBox.classList.add('hidden');
+        counterEl.textContent = "0 / 0";
+        return;
+      }
+
+      if (drillIndex >= drillQueue.length) drillIndex = 0;
+      if (drillIndex < 0) drillIndex = drillQueue.length - 1;
+
+      const qObj = getQuestionById(drillQueue[drillIndex]);
+      currentDrillAnswered = false;
+
+      sessionBadge.textContent = SESSION_NAMES[qObj.session] || `Buổi ${qObj.session}`;
+      if (qObj.isSlideOriginal) {
+        originBadge.textContent = "⭐ Câu gốc trong Slide";
+        originBadge.className = "px-2.5 py-1 rounded-md text-xs font-bold bg-amber-100 text-amber-900";
+      } else {
+        originBadge.textContent = "📌 Trọng tâm Lý thuyết & Code";
+        originBadge.className = "px-2.5 py-1 rounded-md text-xs font-bold bg-slate-100 text-slate-700";
+      }
+
+      counterEl.textContent = `Câu ${drillIndex + 1} / ${drillQueue.length}`;
+      qEl.textContent = qObj.q;
+
+      // Keyword box
+      keywordText.textContent = qObj.keyword;
+      if (peekMode) {
+        keywordBox.classList.remove('hidden');
+      } else {
+        keywordBox.classList.add('hidden');
+      }
+
+      // Prepare options (shuffled or fixed)
+      const shouldShuffle = document.getElementById('chk-shuffle-opt').checked;
+      const indexedOptions = qObj.options.map((text, idx) => ({
+        text,
+        isCorrect: idx === qObj.correct
+      }));
+
+      if (shouldShuffle) {
+        for (let i = indexedOptions.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [indexedOptions[i], indexedOptions[j]] = [indexedOptions[j], indexedOptions[i]];
+        }
+      }
+      currentShuffledOptions = indexedOptions;
+
+      const letters = ['A', 'B', 'C', 'D'];
+      optContainer.innerHTML = "";
+
+      indexedOptions.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.type = "button";
+        const isPeekHighlight = peekMode && opt.isCorrect;
+        btn.className = isPeekHighlight
+          ? "option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border-2 border-emerald-500 bg-emerald-50/80 flex items-start gap-3 shadow-sm"
+          : "option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border-2 border-slate-200 bg-white flex items-start gap-3";
+
+        btn.innerHTML = `
+          <span class="kbd-badge ${isPeekHighlight ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-700'} shrink-0 mt-0.5">${letters[idx]}</span>
+          <span class="text-sm sm:text-base font-medium text-slate-800 leading-snug flex-1">${opt.text}</span>
+        `;
+        btn.addEventListener('click', () => selectDrillAnswer(idx));
+        optContainer.appendChild(btn);
+      });
+
+      feedbackBox.classList.add('hidden');
+    }
+
+    function selectDrillAnswer(chosenIndex) {
+      if (currentDrillAnswered || drillQueue.length === 0) return;
+      currentDrillAnswered = true;
+
+      const qObj = getQuestionById(drillQueue[drillIndex]);
+      const chosenOpt = currentShuffledOptions[chosenIndex];
+      const isCorrect = chosenOpt.isCorrect;
+
+      const optButtons = document.getElementById('drill-options').querySelectorAll('button');
+      const letters = ['A', 'B', 'C', 'D'];
+
+      optButtons.forEach((btn, idx) => {
+        btn.disabled = true;
+        const opt = currentShuffledOptions[idx];
+        const badge = btn.querySelector('.kbd-badge');
+        if (opt.isCorrect) {
+          btn.className = "w-full text-left p-3.5 sm:p-4 rounded-xl border-2 border-emerald-600 bg-emerald-50 flex items-start gap-3 shadow-sm";
+          if (badge) badge.className = "kbd-badge bg-emerald-600 text-white shrink-0 mt-0.5";
+        } else if (idx === chosenIndex && !isCorrect) {
+          btn.className = "w-full text-left p-3.5 sm:p-4 rounded-xl border-2 border-rose-500 bg-rose-50 flex items-start gap-3";
+          if (badge) badge.className = "kbd-badge bg-rose-600 text-white shrink-0 mt-0.5";
+        } else {
+          btn.className = "w-full text-left p-3.5 sm:p-4 rounded-xl border border-slate-200 bg-slate-50/60 opacity-60 flex items-start gap-3";
+        }
+      });
+
+      // Show keyword & explanation
+      const keywordBox = document.getElementById('drill-keyword-box');
+      const feedbackBox = document.getElementById('drill-feedback');
+      const feedbackTitle = document.getElementById('drill-feedback-title');
+      const requeueNote = document.getElementById('drill-requeue-note');
+      const explainText = document.getElementById('drill-explain-text');
+
+      keywordBox.classList.remove('hidden');
+      feedbackBox.classList.remove('hidden');
+      explainText.textContent = qObj.explain;
+
+      if (isCorrect) {
+        streak++;
+        masteredIds.add(qObj.id);
+        wrongIds.delete(qObj.id);
+        feedbackBox.className = "rounded-xl p-4 border border-emerald-300 bg-emerald-50/90 space-y-1.5 text-sm";
+        feedbackTitle.className = "font-extrabold text-emerald-800 text-base";
+        feedbackTitle.textContent = `✅ Chính xác! (Chuỗi đúng: ${streak})`;
+        requeueNote.textContent = "Đã đánh dấu Thuộc lòng";
+        requeueNote.className = "text-xs font-semibold px-2 py-0.5 rounded bg-emerald-200/70 text-emerald-900";
+      } else {
+        streak = 0;
+        wrongIds.add(qObj.id);
+        masteredIds.delete(qObj.id);
+        feedbackBox.className = "rounded-xl p-4 border border-rose-300 bg-rose-50/90 space-y-1.5 text-sm";
+        feedbackTitle.className = "font-extrabold text-rose-800 text-base";
+        feedbackTitle.textContent = "❌ Chưa đúng! Hãy đọc dòng Mẹo màu vàng ở trên để nhớ ngay.";
+        requeueNote.textContent = "🔄 Đã tự động xếp lặp lại sau 3 câu nữa";
+        requeueNote.className = "text-xs font-semibold px-2 py-0.5 rounded bg-rose-200/80 text-rose-900";
+
+        // Insert again 3 positions ahead so the user drills it until mastered
+        const insertPos = Math.min(drillIndex + 4, drillQueue.length);
+        drillQueue.splice(insertPos, 0, qObj.id);
+        document.getElementById('drill-counter').textContent = `Câu ${drillIndex + 1} / ${drillQueue.length}`;
+      }
+
+      saveProgress();
+    }
+
+    function nextDrillQuestion() {
+      if (drillQueue.length === 0) return;
+      drillIndex = (drillIndex + 1) % drillQueue.length;
+      renderCurrentDrill();
+    }
+
+    function prevDrillQuestion() {
+      if (drillQueue.length === 0) return;
+      drillIndex = (drillIndex - 1 + drillQueue.length) % drillQueue.length;
+      renderCurrentDrill();
+    }
+
+    // Keyboard shortcuts for fast drilling
+    window.addEventListener('keydown', (e) => {
+      if (currentMode !== 'drill') return;
+      if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+
+      const key = e.key.toUpperCase();
+      if (['1', 'A'].includes(key)) { e.preventDefault(); selectDrillAnswer(0); }
+      else if (['2', 'B'].includes(key)) { e.preventDefault(); selectDrillAnswer(1); }
+      else if (['3', 'C'].includes(key)) { e.preventDefault(); selectDrillAnswer(2); }
+      else if (['4', 'D'].includes(key)) { e.preventDefault(); selectDrillAnswer(3); }
+      else if (e.code === 'Space' || e.code === 'Enter' || e.code === 'ArrowRight') {
+        e.preventDefault();
+        nextDrillQuestion();
+      } else if (e.code === 'ArrowLeft') {
+        e.preventDefault();
+        prevDrillQuestion();
+      }
+    });
+
+    // =========================================================================
+    // VIEW 2: CHEAT SHEET / FLASH-READ LOGIC
+    // =========================================================================
+    function toggleCheatHideAnswers() {
+      cheatHideAnswers = !cheatHideAnswers;
+      const btn = document.getElementById('btn-toggle-hide-ans');
+      if (cheatHideAnswers) {
+        btn.textContent = "👁️ Hiện lại toàn bộ đáp án";
+        btn.className = "px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold";
+      } else {
+        btn.textContent = "🙈 Che đáp án để tự nhẩm";
+        btn.className = "px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold";
+      }
+      renderCheatSheet();
+    }
+
+    function renderCheatSheet() {
+      const container = document.getElementById('cheat-list');
+      const query = (document.getElementById('cheat-search').value || "").trim().toLowerCase();
+      const filtered = getFilteredQuestions().filter(item => {
+        if (!query) return true;
+        return item.q.toLowerCase().includes(query) ||
+               item.keyword.toLowerCase().includes(query) ||
+               item.options[item.correct].toLowerCase().includes(query) ||
+               item.explain.toLowerCase().includes(query);
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="bg-white rounded-xl p-6 text-center text-slate-500 text-sm border">Không tìm thấy câu hỏi nào khớp từ khóa.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map((item, idx) => {
+        const ansText = item.options[item.correct];
+        const hiddenClass = cheatHideAnswers ? "blur-sm select-none hover:blur-none transition cursor-pointer" : "";
+        return `
+          <div class="bg-white rounded-xl p-4 sm:p-5 shadow-sm border border-slate-200 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded bg-blue-900 text-white text-xs font-bold">#${idx + 1}</span>
+                <span class="px-2 py-0.5 rounded bg-blue-50 text-blue-800 text-xs font-semibold">${SESSION_NAMES[item.session]}</span>
+                ${item.isSlideOriginal ? `<span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-xs font-bold">⭐ Câu gốc Slide</span>` : ''}
+              </div>
+              <span class="text-xs font-semibold ${masteredIds.has(item.id) ? 'text-emerald-600' : 'text-slate-400'}">
+                ${masteredIds.has(item.id) ? '✓ Đã thuộc' : 'Chưa thuộc'}
+              </span>
+            </div>
+
+            <h3 class="font-bold text-slate-900 text-sm sm:text-base leading-snug">${item.q}</h3>
+
+            <div class="${hiddenClass} space-y-2 pt-1">
+              <div class="p-3 rounded-lg bg-amber-50 border border-amber-300 text-xs sm:text-sm text-amber-950">
+                <span class="font-extrabold text-amber-800 uppercase">💡 Mẹo 3 giây:</span>
+                <span class="font-bold ml-1">${item.keyword}</span>
+              </div>
+              <div class="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-xs sm:text-sm text-emerald-950">
+                <span class="font-extrabold text-emerald-700">✔ Đáp án đúng:</span>
+                <span class="font-semibold ml-1">${ansText}</span>
+              </div>
+              <p class="text-xs text-slate-500 leading-relaxed pl-1"><strong>Giải thích:</strong> ${item.explain}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // VIEW 3: 30-MINUTE MOCK EXAM LOGIC
+    // =========================================================================
+    function startNewExam() {
+      if (examTimerInterval) clearInterval(examTimerInterval);
+      examSubmitted = false;
+      examUserAnswers = {};
+      examTimerSeconds = 30 * 60;
+
+      // Pick 5 random questions per session (1..6) = 30 questions balanced
+      const picked = [];
+      for (let s = 1; s <= 6; s++) {
+        const pool = QUESTION_BANK.filter(q => q.session === s);
+        const shuffled = [...pool].sort(() => Math.random() - 0.5);
+        picked.push(...shuffled.slice(0, 5));
+      }
+      examQuestions = picked.map(q => {
+        const opts = q.options.map((text, idx) => ({ text, isCorrect: idx === q.correct }));
+        opts.sort(() => Math.random() - 0.5);
+        return { ...q, examOptions: opts };
+      });
+
+      document.getElementById('exam-result-banner').classList.add('hidden');
+      document.getElementById('btn-submit-exam').classList.remove('hidden');
+      document.getElementById('exam-status-sub').textContent = "Đề gồm 30 câu phân bổ đều 6 buổi (5 câu/buổi). Hãy chọn đáp án rồi bấm Nộp bài.";
+      updateExamTimerUI();
+
+      examTimerInterval = setInterval(() => {
+        if (examSubmitted) return;
+        examTimerSeconds--;
+        updateExamTimerUI();
+        if (examTimerSeconds <= 0) {
+          clearInterval(examTimerInterval);
+          submitExam();
+        }
+      }, 1000);
+
+      renderExamQuestions();
+    }
+
+    function updateExamTimerUI() {
+      const mins = String(Math.floor(examTimerSeconds / 60)).padStart(2, '0');
+      const secs = String(examTimerSeconds % 60).padStart(2, '0');
+      const el = document.getElementById('exam-timer');
+      if (el) el.textContent = `${mins}:${secs}`;
+    }
+
+    function selectExamOption(qIndex, optIndex) {
+      if (examSubmitted) return;
+      examUserAnswers[qIndex] = optIndex;
+      renderExamQuestions();
+    }
+
+    function renderExamQuestions() {
+      const container = document.getElementById('exam-questions-container');
+      const letters = ['A', 'B', 'C', 'D'];
+
+      container.innerHTML = examQuestions.map((q, qIdx) => {
+        const chosen = examUserAnswers[qIdx];
+        const optionsHtml = q.examOptions.map((opt, oIdx) => {
+          let btnStyle = "border-slate-200 bg-white hover:bg-slate-50 text-slate-800";
+          let badgeStyle = "bg-slate-100 text-slate-700";
+
+          if (!examSubmitted) {
+            if (chosen === oIdx) {
+              btnStyle = "border-blue-600 bg-blue-50/80 text-blue-950 font-semibold";
+              badgeStyle = "bg-blue-600 text-white";
+            }
+          } else {
+            if (opt.isCorrect) {
+              btnStyle = "border-emerald-600 bg-emerald-50 text-emerald-950 font-semibold";
+              badgeStyle = "bg-emerald-600 text-white";
+            } else if (chosen === oIdx && !opt.isCorrect) {
+              btnStyle = "border-rose-500 bg-rose-50 text-rose-950";
+              badgeStyle = "bg-rose-600 text-white";
+            } else {
+              btnStyle = "border-slate-200 bg-slate-50 opacity-60";
+            }
+          }
+
+          return `
+            <button type="button" onclick="selectExamOption(${qIdx}, ${oIdx})" ${examSubmitted ? 'disabled' : ''}
+              class="w-full text-left p-3 rounded-xl border-2 ${btnStyle} flex items-start gap-2.5 text-xs sm:text-sm transition">
+              <span class="kbd-badge ${badgeStyle} shrink-0">${letters[oIdx]}</span>
+              <span class="flex-1 leading-snug mt-0.5">${opt.text}</span>
+            </button>
+          `;
+        }).join('');
+
+        let explainHtml = '';
+        if (examSubmitted) {
+          const isUserRight = chosen !== undefined && q.examOptions[chosen]?.isCorrect;
+          explainHtml = `
+            <div class="mt-3 p-3 rounded-xl border ${isUserRight ? 'bg-emerald-50/70 border-emerald-200' : 'bg-rose-50/70 border-rose-200'} text-xs space-y-1">
+              <div class="font-bold ${isUserRight ? 'text-emerald-800' : 'text-rose-800'}">
+                ${isUserRight ? '✔ Đúng' : (chosen === undefined ? '⚠ Chưa chọn đáp án' : '✘ Sai')} — 💡 Mẹo nhớ: ${q.keyword}
+              </div>
+              <div class="text-slate-600">${q.explain}</div>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="bg-white rounded-xl p-4 sm:p-5 shadow-sm border border-slate-200 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-blue-900 bg-blue-100 px-2.5 py-0.5 rounded">Câu ${qIdx + 1}/30 &bull; Buổi ${q.session}</span>
+              ${q.isSlideOriginal ? `<span class="text-xs font-semibold text-amber-800 bg-amber-100 px-2 py-0.5 rounded">⭐ Câu gốc Slide</span>` : ''}
+            </div>
+            <h3 class="font-bold text-sm sm:text-base text-slate-900">${q.q}</h3>
+            <div class="grid grid-cols-1 gap-2">${optionsHtml}</div>
+            ${explainHtml}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function submitExam() {
+      if (examSubmitted) return;
+      examSubmitted = true;
+      if (examTimerInterval) clearInterval(examTimerInterval);
+
+      let correctCount = 0;
+      examQuestions.forEach((q, idx) => {
+        const chosen = examUserAnswers[idx];
+        const isRight = chosen !== undefined && q.examOptions[chosen]?.isCorrect;
+        if (isRight) {
+          correctCount++;
+          masteredIds.add(q.id);
+        } else {
+          wrongIds.add(q.id);
+        }
+      });
+      saveProgress();
+
+      const score10 = ((correctCount / examQuestions.length) * 10).toFixed(1);
+      const banner = document.getElementById('exam-result-banner');
+      const headline = document.getElementById('exam-score-headline');
+      const detail = document.getElementById('exam-score-detail');
+
+      banner.classList.remove('hidden');
+      document.getElementById('btn-submit-exam').classList.add('hidden');
+      headline.textContent = `Điểm: ${score10} / 10 (${correctCount}/30 câu đúng)`;
+      detail.textContent = correctCount === 30
+        ? "Xuất sắc! Em đã nắm vững toàn bộ đề thi thử này."
+        : `Có ${30 - correctCount} câu sai hoặc chưa làm đã được tự động lưu vào mục '🔥 Câu hay sai'. Bấm nút bên phải để cày thuộc lòng ngay!`;
+
+      renderExamQuestions();
+    }
+
+    function drillExamWrongAnswers() {
+      setFilter('wrong');
+      switchMode('drill');
+    }
+
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', () => {
+      loadProgress();
+      buildDrillQueue();
+      renderCurrentDrill();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="HUONG_DAN_HOC_CODE.md" />
+  </Folder>
+  <Project Path="Buoi05_TH1_BanVe2D/Lab05_TH1_BanVe2D.csproj" />
+  <Project Path="ltinh/ltinh.csproj" Id="e57312a7-a1e3-4732-b81a-cf65daaee5b6" />
+  <Project Path="OnTap2D_Bai1_MSSV/OnTap2D_Bai1_MSSV.csproj" />
+  <Project Path="ontap_bai2/ontap_bai2.csproj" Id="e0b4bfd3-7a05-412e-9264-7c73cdb25147" />
+  <Project Path="ontap_bai3/ontap_bai3.csproj" Id="607c7423-b2ee-4182-920e-884f8b98ea53" />
+  <Project Path="tonghop/tonghop.csproj" Id="80dcfa67-d127-4cc1-b540-bc59837e9a7b" />
+</Solution>

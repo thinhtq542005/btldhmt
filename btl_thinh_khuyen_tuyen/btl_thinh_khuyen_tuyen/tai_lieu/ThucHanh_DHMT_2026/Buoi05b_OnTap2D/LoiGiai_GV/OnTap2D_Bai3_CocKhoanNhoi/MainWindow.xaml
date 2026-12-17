@@ -1,0 +1,96 @@
+﻿<Window x:Class="OnTap2D_Bai3_CocKhoanNhoi.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:OnTap2D_Bai3_CocKhoanNhoi"
+        Title="Ôn tập 2D – Bài 3: Mặt cắt ngang cọc khoan nhồi tiết diện tròn" Height="760" Width="1240" MinHeight="560" MinWidth="900"
+        WindowStartupLocation="CenterScreen" Loaded="Window_Loaded">
+
+    <Window.Resources>
+        <Style x:Key="PanelTitle" TargetType="TextBlock">
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Margin" Value="0,8,0,4" />
+        </Style>
+        <Style x:Key="Field" TargetType="TextBox">
+            <Setter Property="Margin" Value="0,2,0,4" />
+        </Style>
+        <Style x:Key="LogBox" TargetType="TextBox">
+            <Setter Property="IsReadOnly" Value="True" />
+            <Setter Property="FontFamily" Value="Consolas" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="VerticalScrollBarVisibility" Value="Auto" />
+        </Style>
+    </Window.Resources>
+
+    <DockPanel>
+        <!-- ===== Bảng nhập liệu bên trái ===== -->
+        <DockPanel DockPanel.Dock="Left" Width="340" Margin="8">
+            <StackPanel DockPanel.Dock="Bottom">
+                <CheckBox x:Name="ChkSymbols" Content="Hiện ký hiệu tham số thay cho con số" Margin="0,8,0,0" Click="BtnDraw_Click" />
+                <UniformGrid Columns="2" Margin="0,8,0,0">
+                    <Button Content="Zoom Extents" Margin="0,0,4,0" Click="BtnZoomExtents_Click" />
+                    <Button Content="Xuất ảnh PNG…" Click="BtnExport_Click" />
+                </UniformGrid>
+                <TextBlock Style="{StaticResource PanelTitle}" Text="Trạng thái" />
+                <TextBlock x:Name="TxtCursor" FontFamily="Consolas" Text="–" />
+                <TextBlock x:Name="TxtScale" FontFamily="Consolas" Text="–" />
+            </StackPanel>
+
+            <TabControl x:Name="TabInput">
+                <TabItem Header="Cọc khoan nhồi">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <Grid Margin="6">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="190" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <TextBlock Grid.Row="0" Text="Đường kính cọc D (mm)" VerticalAlignment="Center" />
+                            <TextBox Grid.Row="0" Grid.Column="1" x:Name="TxtD" Style="{StaticResource Field}" Text="1000" />
+                            <TextBlock Grid.Row="1" Text="Lớp bảo vệ c (mm)" VerticalAlignment="Center" />
+                            <TextBox Grid.Row="1" Grid.Column="1" x:Name="TxtCover" Style="{StaticResource Field}" Text="75" />
+                            <TextBlock Grid.Row="2" Text="Số thanh thép chủ n" VerticalAlignment="Center" />
+                            <TextBox Grid.Row="2" Grid.Column="1" x:Name="TxtN" Style="{StaticResource Field}" Text="16" />
+                            <TextBlock Grid.Row="3" Text="Ø thép chủ (mm)" VerticalAlignment="Center" />
+                            <TextBox Grid.Row="3" Grid.Column="1" x:Name="TxtMainD" Style="{StaticResource Field}" Text="22" />
+                            <TextBlock Grid.Row="4" Text="Ø đai xoắn (mm)" VerticalAlignment="Center" />
+                            <TextBox Grid.Row="4" Grid.Column="1" x:Name="TxtSpiralD" Style="{StaticResource Field}" Text="10" />
+                            <TextBlock Grid.Row="5" Text="Bước đai xoắn (mm)" VerticalAlignment="Center" />
+                            <TextBox Grid.Row="5" Grid.Column="1" x:Name="TxtSpiralS" Style="{StaticResource Field}" Text="200" />
+                            <TextBlock Grid.Row="6" Text="Ø đai gia cường (mm)" VerticalAlignment="Center" />
+                            <TextBox Grid.Row="6" Grid.Column="1" x:Name="TxtRingD" Style="{StaticResource Field}" Text="16" />
+                            <TextBlock Grid.Row="7" Text="Bước đai gia cường (mm)" VerticalAlignment="Center" />
+                            <TextBox Grid.Row="7" Grid.Column="1" x:Name="TxtRingS" Style="{StaticResource Field}" Text="2000" />
+                            <TextBlock Grid.Row="8" Text="Số ống siêu âm" VerticalAlignment="Center" />
+                            <TextBox Grid.Row="8" Grid.Column="1" x:Name="TxtTubeN" Style="{StaticResource Field}" Text="3" />
+                            <TextBlock Grid.Row="9" Text="Đường kính ngoài ống (mm)" VerticalAlignment="Center" />
+                            <TextBox Grid.Row="9" Grid.Column="1" x:Name="TxtTubeD" Style="{StaticResource Field}" Text="60" />
+                            <Button Grid.Row="10" Grid.ColumnSpan="2" Content="Vẽ mặt cắt cọc" Margin="0,8,0,0" Click="BtnDraw_Click" />
+                            <TextBlock Grid.Row="11" Grid.ColumnSpan="2" Style="{StaticResource PanelTitle}" Text="Tọa độ và kiểm tra" />
+                            <TextBox Grid.Row="12" Grid.ColumnSpan="2" x:Name="TxtLog" Style="{StaticResource LogBox}" Height="250" />
+                        </Grid>
+                    </ScrollViewer>
+                </TabItem>
+            </TabControl>
+        </DockPanel>
+
+        <!-- ===== Vùng vẽ: lăn chuột = zoom tại con trỏ; giữ chuột phải / chuột giữa = pan ===== -->
+        <Border BorderBrush="Gray" BorderThickness="1" Margin="0,8,8,8">
+            <local:DrawingView x:Name="View" />
+        </Border>
+    </DockPanel>
+</Window>

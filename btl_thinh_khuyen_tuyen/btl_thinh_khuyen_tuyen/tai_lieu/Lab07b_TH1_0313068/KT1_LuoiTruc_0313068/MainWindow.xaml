@@ -1,0 +1,88 @@
+﻿<Window x:Class="KT1_LuoiTruc_0313068.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:KT1_LuoiTruc_0313068"
+        Title="Bài 1 – Lưới trục &amp; chọn cột – Từ Quang Thịnh – 0313068"
+        Width="1360" Height="980" WindowStartupLocation="CenterScreen" FontSize="14"
+        Loaded="Window_Loaded">
+
+    <Window.Resources>
+        <Style x:Key="PanelTitle" TargetType="TextBlock">
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Margin" Value="0,10,0,4" />
+        </Style>
+        <Style x:Key="Field" TargetType="TextBox">
+            <Setter Property="Margin" Value="0,2,0,4" />
+            <Setter Property="Padding" Value="3" />
+        </Style>
+        <Style x:Key="Hint" TargetType="TextBlock">
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="Foreground" Value="DimGray" />
+            <Setter Property="Margin" Value="0,0,0,6" />
+        </Style>
+        <Style x:Key="LogBox" TargetType="TextBox">
+            <Setter Property="IsReadOnly" Value="True" />
+            <Setter Property="FontFamily" Value="Consolas" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="Background" Value="#F7F7F7" />
+            <Setter Property="BorderThickness" Value="1" />
+        </Style>
+    </Window.Resources>
+
+    <DockPanel>
+        <!-- ===== Bảng nhập liệu bên trái ===== -->
+        <DockPanel DockPanel.Dock="Left" Width="350" Margin="8">
+            <StackPanel DockPanel.Dock="Bottom">
+                <UniformGrid Columns="2" Margin="0,8,0,0">
+                    <Button Content="Zoom Extents" Margin="0,0,4,0" Click="BtnZoomExtents_Click" />
+                    <Button Content="Xuất ảnh PNG…" Click="BtnExport_Click" />
+                </UniformGrid>
+                <TextBlock Style="{StaticResource PanelTitle}" Text="Trạng thái" />
+                <TextBlock x:Name="TxtCursor" FontFamily="Consolas" Text="–" />
+                <TextBlock x:Name="TxtScale" FontFamily="Consolas" Text="–" />
+            </StackPanel>
+
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel Margin="2">
+                    <TextBlock Text="Từ Quang Thịnh – 0313068 – 68TH2" FontSize="15" FontWeight="Bold" />
+                    <TextBlock Text="Dữ liệu cá nhân: k = 0, m = 3" Foreground="DimGray" Margin="0,2,0,0" />
+
+                    <TextBlock Style="{StaticResource PanelTitle}" Text="Khoảng cách trục theo X (mm)" />
+                    <TextBox x:Name="TxtGridX" Style="{StaticResource Field}" Text="3x6300" />
+                    <TextBlock Style="{StaticResource PanelTitle}" Text="Khoảng cách trục theo Y (mm)" />
+                    <TextBox x:Name="TxtGridY" Style="{StaticResource Field}" Text="4500, 3600" />
+                    <TextBlock Style="{StaticResource Hint}"
+                               Text="Phân cách bằng dấu phẩy hoặc khoảng trắng; viết lặp dạng 3x6300." />
+
+                    <TextBlock Style="{StaticResource PanelTitle}" Text="Kích thước cột vuông a (mm)" />
+                    <TextBox x:Name="TxtColumn" Style="{StaticResource Field}" Text="300" TextChanged="ColumnSize_TextChanged" />
+
+                    <Button Content="Vẽ lưới trục" Margin="0,8,0,0" Click="BtnDraw_Click" />
+                    <TextBlock x:Name="TxtError" Foreground="#C62828" TextWrapping="Wrap" Margin="0,4,0,0" />
+
+                    <TextBlock Style="{StaticResource PanelTitle}" Text="Cột đã chọn" />
+                    <TextBlock x:Name="TxtCount" FontWeight="Bold" Text="0 cột" />
+                    <TextBlock x:Name="TxtCols" TextWrapping="Wrap" Text="–" Margin="0,2,0,0" />
+                    <TextBlock x:Name="TxtAction" Foreground="#2E7D32" TextWrapping="Wrap" Margin="0,4,0,0" />
+                    <Button Content="Xóa tất cả cột" Margin="0,8,0,0" Click="BtnClearColumns_Click" />
+
+                    <TextBlock Style="{StaticResource PanelTitle}" Text="Tọa độ các trục (mm)" />
+                    <TextBlock Text="Phương X" Foreground="DimGray" />
+                    <TextBox x:Name="TxtAxisX" Style="{StaticResource LogBox}" Text="–" />
+                    <TextBlock Text="Phương Y" Foreground="DimGray" Margin="0,4,0,0" />
+                    <TextBox x:Name="TxtAxisY" Style="{StaticResource LogBox}" Text="–" />
+
+                    <TextBlock Style="{StaticResource PanelTitle}" Text="Cách dùng" />
+                    <TextBlock Style="{StaticResource Hint}"
+                               Text="• Lăn chuột: zoom tại con trỏ; giữ chuột phải/giữa: pan.&#x0a;• Rê chuột tới giao điểm trục (≤ 10 DIP): vòng tròn đánh dấu; nhấp trái để vẽ/xóa cột a×a." />
+                </StackPanel>
+            </ScrollViewer>
+        </DockPanel>
+
+        <!-- ===== Vùng vẽ ===== -->
+        <Border BorderBrush="Gray" BorderThickness="1" Margin="0,8,8,8">
+            <local:DrawingView x:Name="View" />
+        </Border>
+    </DockPanel>
+</Window>

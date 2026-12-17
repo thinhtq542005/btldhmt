@@ -1,0 +1,156 @@
+<Window x:Class="Lab10_LightingLab.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Lab 10 – LightingLab (Đồ họa máy tính, HUCE)" Width="1280" Height="760">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="430" />
+        </Grid.ColumnDefinitions>
+        <!-- Border bắt chuột; Viewport3D đặt sát góc (không lề) để tọa độ chuột trùng tọa độ pixel khi chụp ảnh -->
+        <Border x:Name="ViewHost" Background="#20242B" ClipToBounds="True"
+                MouseDown="View_MouseDown" MouseMove="View_MouseMove" MouseWheel="View_MouseWheel">
+            <Viewport3D x:Name="Viewport" />
+        </Border>
+        <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="10">
+                <TextBlock Text="1. Thành phần ánh sáng" FontWeight="Bold" />
+                <WrapPanel Margin="0,2,0,6">
+                    <CheckBox x:Name="ChkAmbient" Content="Môi trường" IsChecked="True" Margin="0,0,10,0" Click="Param_Click" />
+                    <CheckBox x:Name="ChkDiffuse" Content="Khuếch tán" IsChecked="True" Margin="0,0,10,0" Click="Param_Click" />
+                    <CheckBox x:Name="ChkSpecular" Content="Gương" IsChecked="True" Click="Param_Click" />
+                </WrapPanel>
+                <TextBlock Text="2. Vật liệu" FontWeight="Bold" />
+                <DockPanel Margin="0,1">
+                    <TextBlock Text="k_d đỏ" Width="62" VerticalAlignment="Center" />
+                    <TextBlock Text="{Binding Value, ElementName=KdR, StringFormat=0.##}" Width="40" DockPanel.Dock="Right" TextAlignment="Right" />
+                    <Slider x:Name="KdR" Minimum="0" Maximum="1" Value="0.8" TickFrequency="0.01" IsSnapToTickEnabled="True" ValueChanged="Param_Changed" />
+                </DockPanel>
+                <DockPanel Margin="0,1">
+                    <TextBlock Text="k_d lục" Width="62" VerticalAlignment="Center" />
+                    <TextBlock Text="{Binding Value, ElementName=KdG, StringFormat=0.##}" Width="40" DockPanel.Dock="Right" TextAlignment="Right" />
+                    <Slider x:Name="KdG" Minimum="0" Maximum="1" Value="0.6" TickFrequency="0.01" IsSnapToTickEnabled="True" ValueChanged="Param_Changed" />
+                </DockPanel>
+                <DockPanel Margin="0,1">
+                    <TextBlock Text="k_d lam" Width="62" VerticalAlignment="Center" />
+                    <TextBlock Text="{Binding Value, ElementName=KdB, StringFormat=0.##}" Width="40" DockPanel.Dock="Right" TextAlignment="Right" />
+                    <Slider x:Name="KdB" Minimum="0" Maximum="1" Value="0.4" TickFrequency="0.01" IsSnapToTickEnabled="True" ValueChanged="Param_Changed" />
+                </DockPanel>
+                <DockPanel Margin="0,1">
+                    <TextBlock Text="k_s" Width="62" VerticalAlignment="Center" />
+                    <TextBlock Text="{Binding Value, ElementName=Ks, StringFormat=0.##}" Width="40" DockPanel.Dock="Right" TextAlignment="Right" />
+                    <Slider x:Name="Ks" Minimum="0" Maximum="1" Value="0.5" TickFrequency="0.01" IsSnapToTickEnabled="True" ValueChanged="Param_Changed" />
+                </DockPanel>
+                <DockPanel Margin="0,1">
+                    <TextBlock Text="n" Width="62" VerticalAlignment="Center" />
+                    <TextBlock Text="{Binding Value, ElementName=Shin, StringFormat=0.##}" Width="40" DockPanel.Dock="Right" TextAlignment="Right" />
+                    <Slider x:Name="Shin" Minimum="1" Maximum="256" Value="16" TickFrequency="1" IsSnapToTickEnabled="True" ValueChanged="Param_Changed" />
+                </DockPanel>
+                <TextBlock Text="3. Đèn điểm và ánh sáng môi trường" FontWeight="Bold" Margin="0,6,0,0" />
+                <DockPanel Margin="0,1">
+                    <TextBlock Text="L.x" Width="62" VerticalAlignment="Center" />
+                    <TextBlock Text="{Binding Value, ElementName=Lx, StringFormat=0.##}" Width="40" DockPanel.Dock="Right" TextAlignment="Right" />
+                    <Slider x:Name="Lx" Minimum="-6" Maximum="6" Value="0" TickFrequency="0.5" IsSnapToTickEnabled="True" ValueChanged="Param_Changed" />
+                </DockPanel>
+                <DockPanel Margin="0,1">
+                    <TextBlock Text="L.y" Width="62" VerticalAlignment="Center" />
+                    <TextBlock Text="{Binding Value, ElementName=Ly, StringFormat=0.##}" Width="40" DockPanel.Dock="Right" TextAlignment="Right" />
+                    <Slider x:Name="Ly" Minimum="-6" Maximum="6" Value="-3" TickFrequency="0.5" IsSnapToTickEnabled="True" ValueChanged="Param_Changed" />
+                </DockPanel>
+                <DockPanel Margin="0,1">
+                    <TextBlock Text="L.z" Width="62" VerticalAlignment="Center" />
+                    <TextBlock Text="{Binding Value, ElementName=Lz, StringFormat=0.##}" Width="40" DockPanel.Dock="Right" TextAlignment="Right" />
+                    <Slider x:Name="Lz" Minimum="0" Maximum="8" Value="4" TickFrequency="0.5" IsSnapToTickEnabled="True" ValueChanged="Param_Changed" />
+                </DockPanel>
+                <DockPanel Margin="0,1">
+                    <TextBlock Text="K_c" Width="62" VerticalAlignment="Center" />
+                    <TextBlock Text="{Binding Value, ElementName=Kc, StringFormat=0.##}" Width="40" DockPanel.Dock="Right" TextAlignment="Right" />
+                    <Slider x:Name="Kc" Minimum="0" Maximum="2" Value="1" TickFrequency="0.01" IsSnapToTickEnabled="True" ValueChanged="Param_Changed" />
+                </DockPanel>
+                <DockPanel Margin="0,1">
+                    <TextBlock Text="K_l" Width="62" VerticalAlignment="Center" />
+                    <TextBlock Text="{Binding Value, ElementName=Kl, StringFormat=0.##}" Width="40" DockPanel.Dock="Right" TextAlignment="Right" />
+                    <Slider x:Name="Kl" Minimum="0" Maximum="1" Value="0.1" TickFrequency="0.01" IsSnapToTickEnabled="True" ValueChanged="Param_Changed" />
+                </DockPanel>
+                <DockPanel Margin="0,1">
+                    <TextBlock Text="K_q" Width="62" VerticalAlignment="Center" />
+                    <TextBlock Text="{Binding Value, ElementName=Kq, StringFormat=0.##}" Width="40" DockPanel.Dock="Right" TextAlignment="Right" />
+                    <Slider x:Name="Kq" Minimum="0" Maximum="1" Value="0.02" TickFrequency="0.01" IsSnapToTickEnabled="True" ValueChanged="Param_Changed" />
+                </DockPanel>
+                <DockPanel Margin="0,1">
+                    <TextBlock Text="I_A" Width="62" VerticalAlignment="Center" />
+                    <TextBlock Text="{Binding Value, ElementName=Ia, StringFormat=0.##}" Width="40" DockPanel.Dock="Right" TextAlignment="Right" />
+                    <Slider x:Name="Ia" Minimum="0" Maximum="1" Value="0.2" TickFrequency="0.01" IsSnapToTickEnabled="True" ValueChanged="Param_Changed" />
+                </DockPanel>
+                <TextBlock Text="3b. Minh họa động (bám theo hình trong slide)" FontWeight="Bold" Margin="0,6,0,0" />
+                <WrapPanel Margin="0,2">
+                    <TextBlock Text="Loại đèn:" VerticalAlignment="Center" Margin="0,0,6,0" />
+                    <RadioButton x:Name="RbPoint" Content="Điểm" IsChecked="True" Margin="0,0,10,0" Click="Param_Click" />
+                    <RadioButton x:Name="RbDir" Content="Định hướng" Margin="0,0,10,0" Click="Param_Click" />
+                    <RadioButton x:Name="RbSpot" Content="Chiếu (spot)" Click="Param_Click" />
+                </WrapPanel>
+                <DockPanel Margin="0,1">
+                    <TextBlock Text="Nón trong" Width="62" VerticalAlignment="Center" />
+                    <TextBlock Text="{Binding Value, ElementName=SpotIn, StringFormat=0°}" Width="40" DockPanel.Dock="Right" TextAlignment="Right" />
+                    <Slider x:Name="SpotIn" Minimum="1" Maximum="60" Value="15" TickFrequency="1" IsSnapToTickEnabled="True" ValueChanged="Param_Changed" />
+                </DockPanel>
+                <DockPanel Margin="0,1">
+                    <TextBlock Text="Nón ngoài" Width="62" VerticalAlignment="Center" />
+                    <TextBlock Text="{Binding Value, ElementName=SpotOut, StringFormat=0°}" Width="40" DockPanel.Dock="Right" TextAlignment="Right" />
+                    <Slider x:Name="SpotOut" Minimum="2" Maximum="80" Value="25" TickFrequency="1" IsSnapToTickEnabled="True" ValueChanged="Param_Changed" />
+                </DockPanel>
+                <WrapPanel Margin="0,3">
+                    <CheckBox x:Name="ChkOrbit" Content="Đèn chạy quanh vật" Margin="0,0,10,0" Click="Orbit_Click" />
+                    <CheckBox x:Name="ChkVectors" Content="Vẽ n, l, v, r, h tại P" IsChecked="True" Margin="0,0,10,0" Click="Param_Click" />
+                    <CheckBox x:Name="ChkSolids" Content="Hiện hộp, trụ" Click="Param_Click" />
+                </WrapPanel>
+                <DockPanel Margin="0,1">
+                    <TextBlock Text="Bán kính" Width="62" VerticalAlignment="Center" />
+                    <TextBlock Text="{Binding Value, ElementName=OrbitR, StringFormat=0.#}" Width="40" DockPanel.Dock="Right" TextAlignment="Right" />
+                    <Slider x:Name="OrbitR" Minimum="1" Maximum="6" Value="3.5" TickFrequency="0.5" IsSnapToTickEnabled="True" />
+                </DockPanel>
+                <DockPanel Margin="0,1">
+                    <TextBlock Text="Tốc độ" Width="62" VerticalAlignment="Center" />
+                    <TextBlock Text="{Binding Value, ElementName=OrbitSpeed, StringFormat=0 °/s}" Width="40" DockPanel.Dock="Right" TextAlignment="Right" />
+                    <Slider x:Name="OrbitSpeed" Minimum="5" Maximum="180" Value="40" TickFrequency="5" IsSnapToTickEnabled="True" />
+                </DockPanel>
+                <WrapPanel Margin="0,3">
+                    <Button Content="Ba thành phần" Click="Preset_Click" Tag="1" Padding="6,2" Margin="0,0,4,4" />
+                    <Button Content="Độ bóng n" Click="Preset_Click" Tag="2" Padding="6,2" Margin="0,0,4,4" />
+                    <Button Content="Đèn chiếu" Click="Preset_Click" Tag="3" Padding="6,2" Margin="0,0,4,4" />
+                    <Button Content="Flat / Gouraud" Click="Preset_Click" Tag="4" Padding="6,2" Margin="0,0,4,4" />
+                </WrapPanel>
+                <TextBlock x:Name="LegendText" TextWrapping="Wrap" Foreground="#404040"
+                           Text="Vector tại P: n lam đậm, l cam, v lục, r xám, h đỏ; tia sáng tới: vàng." />
+                <TextBlock Text="4. Lưới và camera" FontWeight="Bold" Margin="0,6,0,0" />
+                <DockPanel Margin="0,1">
+                    <TextBlock Text="Số ô sàn" Width="62" VerticalAlignment="Center" />
+                    <TextBlock Text="{Binding Value, ElementName=Seg, StringFormat=0.##}" Width="40" DockPanel.Dock="Right" TextAlignment="Right" />
+                    <Slider x:Name="Seg" Minimum="1" Maximum="64" Value="1" TickFrequency="1" IsSnapToTickEnabled="True" ValueChanged="Param_Changed" />
+                </DockPanel>
+                <WrapPanel Margin="0,2,0,6">
+                    <CheckBox x:Name="ChkSphere" Content="Hiện quả cầu" IsChecked="False" Margin="0,0,10,0" Click="Param_Click" />
+                    <Button Content="Camera từ trên E (0; 0; 5)" Click="CameraTop_Click" Padding="8,2" Margin="0,0,6,0" />
+                    <Button Content="Camera xiên" Click="CameraIso_Click" Padding="8,2" />
+                </WrapPanel>
+                <TextBlock Text="5. Tính tay tại điểm P (click chuột trái lên sàn hoặc quả cầu)" FontWeight="Bold" TextWrapping="Wrap" />
+                <WrapPanel Margin="0,2">
+                    <RadioButton x:Name="RbBlinn" Content="Blinn-Phong (n·h)" IsChecked="True" Margin="0,0,12,0" Click="Param_Click" />
+                    <RadioButton x:Name="RbPhong" Content="Phong (r·v)" Click="Param_Click" />
+                </WrapPanel>
+                <TextBox x:Name="StepsBox" IsReadOnly="True" FontFamily="Consolas" FontSize="12.5" Height="232" TextWrapping="NoWrap"
+                         HorizontalScrollBarVisibility="Auto" Background="#F4F6F9" />
+                <DockPanel Margin="0,6,0,0">
+                    <Border x:Name="SwatchCalc" Width="46" Height="26" BorderBrush="Gray" BorderThickness="1" />
+                    <TextBlock x:Name="CalcText" Margin="8,0" VerticalAlignment="Center" Text="Tính tay" />
+                </DockPanel>
+                <DockPanel Margin="0,4,0,0">
+                    <Border x:Name="SwatchWpf" Width="46" Height="26" BorderBrush="Gray" BorderThickness="1" />
+                    <TextBlock x:Name="WpfText" Margin="8,0" VerticalAlignment="Center" Text="Pixel của WPF" />
+                </DockPanel>
+                <TextBlock Margin="0,8,0,0" TextWrapping="Wrap" Foreground="#595959"
+                           Text="Chuột phải kéo: xoay camera; lăn chuột: zoom. WPF tính chiếu sáng tại ĐỈNH rồi nội suy: tăng số ô sàn để màu pixel tiến gần giá trị tính tay." />
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Window>

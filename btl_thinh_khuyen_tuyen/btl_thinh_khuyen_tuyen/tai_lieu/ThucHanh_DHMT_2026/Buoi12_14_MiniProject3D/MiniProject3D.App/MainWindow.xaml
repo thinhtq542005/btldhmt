@@ -1,0 +1,93 @@
+<Window x:Class="MiniProject3D.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="MiniProject3D – bản mẫu Lab 12–14 (Đồ họa máy tính, HUCE)" Width="1280" Height="760"
+        KeyDown="Window_KeyDown">
+    <DockPanel>
+        <Menu DockPanel.Dock="Top">
+            <MenuItem Header="_Tệp">
+                <MenuItem Header="Khung mẫu 3 × 2 trục, 2 tầng" Click="NewFrame_Click" />
+                <MenuItem Header="_Mở…" Click="Open_Click" />
+                <MenuItem Header="_Lưu…" Click="Save_Click" />
+                <Separator />
+                <MenuItem Header="Xuất glTF…" Click="ExportGltf_Click" />
+            </MenuItem>
+        </Menu>
+        <ToolBar DockPanel.Dock="Top">
+            <RadioButton x:Name="ToolSelect" Content="Chọn" IsChecked="True" Checked="Tool_Checked" Style="{StaticResource {x:Type ToggleButton}}" />
+            <RadioButton x:Name="ToolColumn" Content="Cột" Checked="Tool_Checked" Style="{StaticResource {x:Type ToggleButton}}" />
+            <RadioButton x:Name="ToolBeam" Content="Dầm" Checked="Tool_Checked" Style="{StaticResource {x:Type ToggleButton}}" />
+            <RadioButton x:Name="ToolSlab" Content="Sàn" Checked="Tool_Checked" Style="{StaticResource {x:Type ToggleButton}}" />
+            <Separator />
+            <TextBlock Text="Tầng làm việc:" VerticalAlignment="Center" Margin="6,0" />
+            <ComboBox x:Name="StoryBox" Width="110" DisplayMemberPath="Name" SelectionChanged="StoryBox_SelectionChanged" />
+            <Separator />
+            <Button Content="Plan" Tag="Plan" Click="View_Click" />
+            <Button Content="Elevation" Tag="Elevation" Click="View_Click" />
+            <Button Content="3D" Tag="3D" Click="View_Click" />
+            <Button Content="Zoom extents" Click="ZoomExtents_Click" />
+            <Separator />
+            <Button Content="Undo" Click="Undo_Click" />
+            <Button Content="Redo" Click="Redo_Click" />
+            <Button Content="Xóa" Click="Delete_Click" />
+        </ToolBar>
+        <StatusBar DockPanel.Dock="Bottom">
+            <StatusBarItem><TextBlock x:Name="StatusText" Text="Sẵn sàng" /></StatusBarItem>
+            <Separator />
+            <StatusBarItem><TextBlock x:Name="CoordText" Text="" FontFamily="Consolas" /></StatusBarItem>
+        </StatusBar>
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="220" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="260" />
+            </Grid.ColumnDefinitions>
+            <!-- Cây mô hình -->
+            <DockPanel Grid.Column="0" Background="{StaticResource Brush.Surface}">
+                <TextBlock DockPanel.Dock="Top" Text="Mô hình" FontWeight="Bold" Margin="8,6" />
+                <TextBlock DockPanel.Dock="Bottom" x:Name="SummaryText" Margin="8,6" TextWrapping="Wrap" />
+                <ListBox x:Name="ElementList" Margin="6" SelectionMode="Extended" SelectionChanged="ElementList_SelectionChanged" />
+            </DockPanel>
+            <!-- Viewport: Border bắt chuột, Canvas vẽ khung chọn -->
+            <Border x:Name="ViewHost" Grid.Column="1" Background="#FFFDFDFE" ClipToBounds="True"
+                    MouseDown="View_MouseDown" MouseMove="View_MouseMove" MouseUp="View_MouseUp" MouseWheel="View_MouseWheel">
+                <Grid>
+                    <Viewport3D x:Name="Viewport" IsHitTestVisible="False" />
+                    <Canvas IsHitTestVisible="False">
+                        <Rectangle x:Name="SelRect" Visibility="Collapsed" StrokeThickness="1.5" />
+                    </Canvas>
+                </Grid>
+            </Border>
+            <!-- Bảng thuộc tính -->
+            <StackPanel Grid.Column="2" Background="{StaticResource Brush.Surface}">
+                <TextBlock Text="Thuộc tính" FontWeight="Bold" Margin="8,6" />
+                <Grid Margin="8,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="90" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="28" /><RowDefinition Height="28" /><RowDefinition Height="28" />
+                        <RowDefinition Height="28" /><RowDefinition Height="28" /><RowDefinition Height="28" /><RowDefinition Height="28" />
+                    </Grid.RowDefinitions>
+                    <TextBlock Grid.Row="0" Text="Tên" VerticalAlignment="Center" />
+                    <TextBox Grid.Row="0" Grid.Column="1" x:Name="PropName" Margin="0,2" LostFocus="PropName_LostFocus" />
+                    <TextBlock Grid.Row="1" Text="Loại" VerticalAlignment="Center" />
+                    <TextBlock Grid.Row="1" Grid.Column="1" x:Name="PropType" VerticalAlignment="Center" />
+                    <TextBlock Grid.Row="2" Text="Tiết diện" VerticalAlignment="Center" />
+                    <TextBox Grid.Row="2" Grid.Column="1" x:Name="PropSection" Margin="0,2" ToolTip="vd 300x500 hoặc I400x200x8x13 (mm); Enter để áp dụng" KeyDown="PropSection_KeyDown" />
+                    <TextBlock Grid.Row="3" Text="Vật liệu" VerticalAlignment="Center" />
+                    <TextBlock Grid.Row="3" Grid.Column="1" x:Name="PropMaterial" VerticalAlignment="Center" />
+                    <TextBlock Grid.Row="4" Text="Chiều dài" VerticalAlignment="Center" />
+                    <TextBlock Grid.Row="4" Grid.Column="1" x:Name="PropLength" VerticalAlignment="Center" />
+                    <TextBlock Grid.Row="5" Text="Thể tích" VerticalAlignment="Center" />
+                    <TextBlock Grid.Row="5" Grid.Column="1" x:Name="PropVolume" VerticalAlignment="Center" />
+                    <TextBlock Grid.Row="6" Text="Khối lượng" VerticalAlignment="Center" />
+                    <TextBlock Grid.Row="6" Grid.Column="1" x:Name="PropWeight" VerticalAlignment="Center" />
+                </Grid>
+                <TextBlock Margin="8,14,8,4" TextWrapping="Wrap" Foreground="#595959"
+                           Text="Chuột giữa: xoay; Shift + chuột giữa: dời; lăn chuột: zoom về con trỏ. Chuột trái: theo công cụ. Kéo trái → phải: window; phải → trái: crossing. Esc: hủy; Enter: kết thúc sàn." />
+            </StackPanel>
+        </Grid>
+    </DockPanel>
+</Window>

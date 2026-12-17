@@ -1,0 +1,48 @@
+<!--
+    Học phần  : Đồ họa máy tính (Computer Graphics)
+    Bài       : Lab 06 (Buổi 6) – Thiết kế giao diện người dùng và hoạt ảnh
+    Tệp       : Views/ContrastWindow.xaml
+    Giảng viên: ThS. Nguyễn Văn Hải – hainv1@huce.edu.vn
+    Đơn vị    : NCM Tin học Xây dựng – Trường Đại học Xây dựng Hà Nội (HUCE)
+-->
+<Window x:Class="Lab06_MiniProject3D_UI.Views.ContrastWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Kiểm tra tương phản màu (WCAG 2.2)" Width="720" Height="560"
+        WindowStartupLocation="CenterOwner" Style="{StaticResource AppWindow}">
+    <Grid Margin="16">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="248" />
+            <ColumnDefinition Width="16" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <StackPanel Grid.Column="0">
+            <TextBlock Text="MÀU CHỮ (#RRGGBB)" Style="{StaticResource PanelHeader}" Margin="0,0,0,8" />
+            <TextBox x:Name="FgBox" Style="{StaticResource PropertyBox}" Text="#1F1F1F" TextChanged="Color_Changed" />
+            <TextBlock Text="MÀU NỀN (#RRGGBB)" Style="{StaticResource PanelHeader}" Margin="0,8,0,8" />
+            <TextBox x:Name="BgBox" Style="{StaticResource PropertyBox}" Text="#FFFFFF" TextChanged="Color_Changed" />
+            <Button Content="⇅  Đổi chỗ chữ – nền" Height="32" Margin="0,8,0,16" Click="Swap_Click" />
+
+            <TextBlock Text="VÍ DỤ TRÊN SLIDE" Style="{StaticResource PanelHeader}" Margin="0,0,0,8" />
+            <Button Content="#003366 trên trắng (xanh HUCE)" Height="28" Margin="0,0,0,4" Tag="#003366|#FFFFFF" Click="Preset_Click" />
+            <Button Content="#E07A1F trên trắng (cam)" Height="28" Margin="0,0,0,4" Tag="#E07A1F|#FFFFFF" Click="Preset_Click" />
+            <Button Content="#999999 trên trắng (xám nhạt)" Height="28" Margin="0,0,0,4" Tag="#999999|#FFFFFF" Click="Preset_Click" />
+            <Button Content="#767676 trên trắng (xám tối thiểu)" Height="28" Margin="0,0,0,4" Tag="#767676|#FFFFFF" Click="Preset_Click" />
+            <Button Content="#FFFFFF trên #1565C0 (nút chính)" Height="28" Tag="#FFFFFF|#1565C0" Click="Preset_Click" />
+        </StackPanel>
+
+        <StackPanel Grid.Column="2">
+            <Border x:Name="Preview" Height="150" CornerRadius="4" Padding="16" BorderThickness="1"
+                    BorderBrush="{StaticResource Brush.Border}">
+                <StackPanel>
+                    <TextBlock x:Name="SampleSmall" FontSize="13" TextWrapping="Wrap"
+                               Text="Chữ thường 13 px: Dầm D1 300×600, bê tông B25, nhịp 6000 mm." />
+                    <TextBlock x:Name="SampleLarge" FontSize="24" Margin="0,12,0,0" Text="Chữ lớn 24 px" />
+                </StackPanel>
+            </Border>
+            <TextBlock x:Name="RatioText" FontSize="{StaticResource Font.Display}" FontWeight="SemiBold" Margin="0,16,0,8" />
+            <TextBlock x:Name="DetailText" FontFamily="{StaticResource Font.Mono}" TextWrapping="Wrap" />
+        </StackPanel>
+    </Grid>
+</Window>

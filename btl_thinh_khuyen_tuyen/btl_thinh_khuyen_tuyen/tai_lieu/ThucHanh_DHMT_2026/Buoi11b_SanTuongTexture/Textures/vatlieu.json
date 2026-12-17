@@ -1,0 +1,19 @@
+// THƯ VIỆN VẬT LIỆU – Lab 11b (Đồ họa máy tính, HUCE)
+// Sửa tệp này hoặc chép thêm ảnh vào thư mục, rồi bấm "Tải lại" trong chương trình.
+//   ten    : tên hiển thị
+//   tep    : tên tệp ảnh nằm trong CÙNG thư mục (png, jpg, bmp)
+//   rongO  : một ảnh phủ bao nhiêu mét theo chiều ngang của mặt (u)
+//   caoO   : một ảnh phủ bao nhiêu mét theo chiều đứng / chiều sâu (v)
+//   ks     : hệ số phản xạ gương 0…1 (0 = mờ hoàn toàn)
+//   doBong : số mũ độ bóng n (càng lớn đốm sáng càng nhỏ, gắt)
+{
+  "vatLieu": [
+    { "ten": "Gạch xây đỏ 220×105×60", "tep": "gach_xay.jpg",   "rongO": 0.46, "caoO": 0.56, "ks": 0.03, "doBong": 8 },
+    { "ten": "Bê tông trần",           "tep": "be_tong.jpg",    "rongO": 1.20, "caoO": 1.20, "ks": 0.05, "doBong": 8 },
+    { "ten": "Gạch lát ceramic 600×600", "tep": "gach_lat.jpg", "rongO": 1.20, "caoO": 1.20, "ks": 0.35, "doBong": 48 },
+    { "ten": "Sàn gỗ thanh 150 mm",    "tep": "san_go.jpg",     "rongO": 1.20, "caoO": 0.90, "ks": 0.25, "doBong": 32 },
+    { "ten": "Sơn tường màu kem",      "tep": "son_tuong.jpg",  "rongO": 1.00, "caoO": 1.00, "ks": 0.00, "doBong": 4 },
+    { "ten": "Đá granite muối tiêu",   "tep": "da_granite.jpg", "rongO": 0.60, "caoO": 0.60, "ks": 0.50, "doBong": 64 },
+    { "ten": "Caro kiểm tra UV (1 m)", "tep": "caro_uv.png",    "rongO": 1.00, "caoO": 1.00, "ks": 0.00, "doBong": 1 }
+  ]
+}

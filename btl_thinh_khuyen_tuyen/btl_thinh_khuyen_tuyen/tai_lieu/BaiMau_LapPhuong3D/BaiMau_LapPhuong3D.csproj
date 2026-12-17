@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>BaiMau_LapPhuong3D</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Chép thư mục Textures (ảnh PNG) sang thư mục chạy bin\...\Textures -->
+    <None Include="Textures\**\*" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

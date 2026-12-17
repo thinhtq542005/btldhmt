@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Học phần  : Đồ họa máy tính (Computer Graphics)
+    Bài       : Lab 07 (Buổi 7 – Thực hành 2) – Công cụ chuyển design token Figma sang XAML
+    Giảng viên: ThS. Nguyễn Văn Hải – hainv1@huce.edu.vn
+    Đơn vị    : NCM Tin học Xây dựng – Trường Đại học Xây dựng Hà Nội (HUCE)
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <!-- Ứng dụng console thuần .NET: chạy được trên Windows, macOS, Linux; không cần gói NuGet -->
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>FigmaTokens2Xaml</RootNamespace>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <Authors>ThS. Nguyễn Văn Hải (hainv1@huce.edu.vn)</Authors>
+    <Company>NCM Tin học Xây dựng – Trường Đại học Xây dựng Hà Nội</Company>
+    <Product>Đồ họa máy tính – Thực hành</Product>
+    <Description>Lab 07 (Buổi 7) – FigmaTokens2Xaml: Figma Variables (DTCG JSON) → ResourceDictionary XAML</Description>
+    <Copyright>© 2026 ThS. Nguyễn Văn Hải – HUCE</Copyright>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Update="Samples\**\*" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

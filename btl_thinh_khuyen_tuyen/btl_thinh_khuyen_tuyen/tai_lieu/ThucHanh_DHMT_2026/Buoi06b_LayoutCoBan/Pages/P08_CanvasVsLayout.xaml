@@ -1,0 +1,63 @@
+<!--
+    Học phần  : Đồ họa máy tính (Computer Graphics)
+    Bài       : Lab 06b (Buổi 6) – Ví dụ layout cơ bản của WPF
+    Tệp       : Pages/P08_CanvasVsLayout.xaml
+    Giảng viên: ThS. Nguyễn Văn Hải – hainv1@huce.edu.vn
+    Đơn vị    : NCM Tin học Xây dựng – Trường Đại học Xây dựng Hà Nội (HUCE)
+-->
+<!-- Ví dụ 8. Cùng một bảng thuộc tính: trái dựng bằng Canvas (tọa độ tuyệt đối), phải dựng bằng Grid.
+     Kéo hẹp cửa sổ: bản Canvas bị cắt / chồng chữ, bản Grid tự co giãn. -->
+<Page xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Canvas và layout panel">
+    <DockPanel>
+        <StackPanel DockPanel.Dock="Top">
+            <TextBlock Text="Canvas và layout panel" Style="{StaticResource PageTitle}" />
+            <TextBlock Style="{StaticResource Note}"
+                       Text="Canvas đặt mỗi phần tử ở tọa độ cố định (Canvas.Left, Canvas.Top) – đúng cho bản vẽ (Buổi 1 – 5) nhưng không hợp cho giao diện: không co giãn theo cửa sổ, nhãn dài hơn dự kiến sẽ đè lên ô nhập. Grid tính vị trí từ quy tắc hàng – cột." />
+        </StackPanel>
+
+        <UniformGrid Columns="2">
+            <!-- 8a. Canvas: mọi con số tọa độ đều phải tự tính -->
+            <DockPanel Margin="0,0,8,0">
+                <TextBlock DockPanel.Dock="Top" Text="8a. Canvas (tọa độ tuyệt đối)" Style="{StaticResource Caption}" />
+                <Border Style="{StaticResource Container}" ClipToBounds="True">
+                    <Canvas>
+                        <TextBlock Canvas.Left="8" Canvas.Top="12" Text="Tên" />
+                        <TextBox Canvas.Left="80" Canvas.Top="8" Width="240" Text="D1" />
+                        <TextBlock Canvas.Left="8" Canvas.Top="48" Text="Tiết diện" />
+                        <TextBox Canvas.Left="80" Canvas.Top="44" Width="240" Text="300×600" />
+                        <!-- Nhãn dài hơn 72 DIP → đè lên ô nhập -->
+                        <TextBlock Canvas.Left="8" Canvas.Top="84" Text="Chiều dài nhịp (mm)" />
+                        <TextBox Canvas.Left="80" Canvas.Top="80" Width="240" Text="6000" />
+                        <Button Canvas.Left="240" Canvas.Top="124" Width="80" Content="Áp dụng" />
+                    </Canvas>
+                </Border>
+            </DockPanel>
+
+            <!-- 8b. Grid: cột nhãn Auto theo nhãn dài nhất, cột ô nhập * -->
+            <DockPanel Margin="8,0,0,0">
+                <TextBlock DockPanel.Dock="Top" Text="8b. Grid (Auto | *)" Style="{StaticResource Caption}" />
+                <Border Style="{StaticResource Container}" Padding="8">
+                    <Grid VerticalAlignment="Top">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <TextBlock Text="Tên" Margin="0,0,8,8" VerticalAlignment="Center" />
+                        <TextBox Grid.Column="1" Text="D1" Margin="0,0,0,8" />
+                        <TextBlock Grid.Row="1" Text="Tiết diện" Margin="0,0,8,8" VerticalAlignment="Center" />
+                        <TextBox Grid.Row="1" Grid.Column="1" Text="300×600" Margin="0,0,0,8" />
+                        <TextBlock Grid.Row="2" Text="Chiều dài nhịp (mm)" Margin="0,0,8,8" VerticalAlignment="Center" />
+                        <TextBox Grid.Row="2" Grid.Column="1" Text="6000" Margin="0,0,0,8" />
+                        <Button Grid.Row="3" Grid.Column="1" Content="Áp dụng" HorizontalAlignment="Right" Padding="16,2" />
+                    </Grid>
+                </Border>
+            </DockPanel>
+        </UniformGrid>
+    </DockPanel>
+</Page>

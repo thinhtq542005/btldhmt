@@ -1,0 +1,36 @@
+<!--
+    Học phần  : Đồ họa máy tính (Computer Graphics)
+    Bài       : Lab 06b (Buổi 6) – Ví dụ layout cơ bản của WPF
+    Tệp       : MainWindow.xaml
+    Giảng viên: ThS. Nguyễn Văn Hải – hainv1@huce.edu.vn
+    Đơn vị    : NCM Tin học Xây dựng – Trường Đại học Xây dựng Hà Nội (HUCE)
+-->
+<Window x:Class="Lab06b_LayoutCoBan.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Layout cơ bản và bảng màu WPF – 11 ví dụ (Lab 06b)" Width="1200" Height="760"
+        FontFamily="Segoe UI" FontSize="13" WindowStartupLocation="CenterScreen">
+    <!-- Bản thân cửa sổ này cũng là một ví dụ: Grid 2 cột, cột trái cố định 260, cột phải * -->
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="260" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <Border Background="#F3F4F6" BorderBrush="{StaticResource Line}" BorderThickness="0,0,1,0">
+            <DockPanel>
+                <TextBlock  DockPanel.Dock="Top" Text="VÍ DỤ LAYOUT" Margin="12,12,12,8"
+                           FontWeight="SemiBold" Foreground="{StaticResource Muted}" />
+                <TextBlock DockPanel.Dock="Bottom" Margin="12" TextWrapping="Wrap" Foreground="{StaticResource Muted}"
+                           Text="Mở tệp Pages/*.xaml tương ứng để đọc mã. Kéo giãn cửa sổ để thấy panel sắp xếp lại." />
+                <ListBox x:Name="PageList" BorderThickness="0" Background="Transparent" Padding="4,0"
+                         SelectionChanged="PageList_SelectionChanged" />
+            </DockPanel>
+        </Border>
+
+        <!-- Frame hiển thị Page; tắt thanh điều hướng Back/Forward -->
+        <Frame x:Name="PageFrame" Grid.Column="1" NavigationUIVisibility="Hidden" Padding="16" />
+        
+
+    </Grid>
+</Window>

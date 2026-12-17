@@ -1,0 +1,110 @@
+<!--
+    Học phần  : Đồ họa máy tính (Computer Graphics)
+    Bài       : Lab 06b (Buổi 6) – Ví dụ layout cơ bản của WPF
+    Tệp       : Pages/P11_ColorStyles.xaml
+    Giảng viên: ThS. Nguyễn Văn Hải – hainv1@huce.edu.vn
+    Đơn vị    : NCM Tin học Xây dựng – Trường Đại học Xây dựng Hà Nội (HUCE)
+-->
+<!-- Ví dụ 11. Khai báo màu chính – phụ theo 3 tầng:
+     Palette (Themes/Palette.xaml) → Semantic brush (Themes/Theme.Light.xaml, Theme.Dark.xaml) → Style (Themes/ColorStyles.xaml).
+     Trang này chỉ dùng tầng 2 và 3; nút Sáng / Tối thay tầng 2 lúc chạy. -->
+<Page x:Class="Lab06b_LayoutCoBan.Pages.P11_ColorStyles"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Màu chính – phụ" Background="{DynamicResource Brush.Background}">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="4">
+            <TextBlock Text="Khai báo màu chính – phụ (3 tầng)" FontSize="20" FontWeight="SemiBold"
+                       Foreground="{DynamicResource Brush.Primary}" Margin="0,0,0,4" />
+            <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource Brush.TextMuted}" Margin="0,0,0,12"
+                       Text="Tầng 1 Palette: mã màu theo tên màu + bậc (Blue600). Tầng 2 Semantic brush: tên theo VAI TRÒ (Brush.Primary, Brush.Surface…). Tầng 3 Style: nút, thẻ dùng Brush.* qua DynamicResource. Bấm Tối: chỉ tầng 2 được thay, mọi thứ đổi theo." />
+
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+                <TextBlock Text="Theme:" VerticalAlignment="Center" Margin="0,0,8,0" Foreground="{DynamicResource Brush.Text}" />
+                <RadioButton x:Name="LightRadio" Content="Sáng" IsChecked="True" Margin="0,0,16,0"
+                             Foreground="{DynamicResource Brush.Text}" Checked="Theme_Checked" />
+                <RadioButton x:Name="DarkRadio" Content="Tối" Foreground="{DynamicResource Brush.Text}" Checked="Theme_Checked" />
+            </StackPanel>
+
+            <!-- ============ TẦNG 1: Palette (tạo bằng code-behind từ các khóa Blue50 … Gray900) ============ -->
+            <TextBlock Text="Tầng 1 – Palette (Color, Themes/Palette.xaml)" FontWeight="SemiBold" Foreground="{DynamicResource Brush.Text}" Margin="0,0,0,4" />
+            <StackPanel x:Name="PalettePanel" Margin="0,0,0,16" />
+
+            <!-- ============ TẦNG 2: Semantic brush – mỗi ô là một vai trò ============ -->
+            <TextBlock Text="Tầng 2 – Semantic brush (Themes/Theme.Light.xaml | Theme.Dark.xaml)" FontWeight="SemiBold" Foreground="{DynamicResource Brush.Text}" Margin="0,0,0,4" />
+            <WrapPanel Margin="0,0,0,16">
+                <Border Width="150" Height="64" Margin="0,0,8,8" CornerRadius="4" Padding="8" Background="{DynamicResource Brush.Primary}">
+                    <TextBlock Text="Brush.Primary&#x0a;chữ: OnPrimary" Foreground="{DynamicResource Brush.OnPrimary}" />
+                </Border>
+                <Border Width="150" Height="64" Margin="0,0,8,8" CornerRadius="4" Padding="8" Background="{DynamicResource Brush.PrimarySoft}">
+                    <TextBlock Text="Brush.PrimarySoft&#x0a;chữ: Text" Foreground="{DynamicResource Brush.Text}" />
+                </Border>
+                <Border Width="150" Height="64" Margin="0,0,8,8" CornerRadius="4" Padding="8" Background="{DynamicResource Brush.Accent}">
+                    <TextBlock Text="Brush.Accent&#x0a;chữ: OnAccent" Foreground="{DynamicResource Brush.OnAccent}" />
+                </Border>
+                <Border Width="150" Height="64" Margin="0,0,8,8" CornerRadius="4" Padding="8" Background="{DynamicResource Brush.Surface}"
+                        BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1">
+                    <TextBlock Text="Brush.Surface&#x0a;chữ: Text" Foreground="{DynamicResource Brush.Text}" />
+                </Border>
+                <Border Width="150" Height="64" Margin="0,0,8,8" CornerRadius="4" Padding="8" Background="{DynamicResource Brush.Surface}"
+                        BorderBrush="{DynamicResource Brush.Border}" BorderThickness="1">
+                    <TextBlock Text="Brush.TextMuted&#x0a;chữ phụ, nhãn" Foreground="{DynamicResource Brush.TextMuted}" />
+                </Border>
+                <Border Width="150" Height="64" Margin="0,0,8,8" CornerRadius="4" Padding="8" Background="{DynamicResource Brush.Success}">
+                    <TextBlock Text="Brush.Success" Foreground="{DynamicResource Brush.OnSemantic}" />
+                </Border>
+                <Border Width="150" Height="64" Margin="0,0,8,8" CornerRadius="4" Padding="8" Background="{DynamicResource Brush.Warning}">
+                    <TextBlock Text="Brush.Warning" Foreground="{DynamicResource Brush.OnSemantic}" />
+                </Border>
+                <Border Width="150" Height="64" Margin="0,0,8,8" CornerRadius="4" Padding="8" Background="{DynamicResource Brush.Error}">
+                    <TextBlock Text="Brush.Error" Foreground="{DynamicResource Brush.OnSemantic}" />
+                </Border>
+            </WrapPanel>
+
+            <!-- ============ TẦNG 3: Style – dùng như trong chương trình thật ============ -->
+            <TextBlock Text="Tầng 3 – Style (Themes/ColorStyles.xaml)" FontWeight="SemiBold" Foreground="{DynamicResource Brush.Text}" Margin="0,0,0,4" />
+            <WrapPanel Margin="0,0,0,8">
+                <Button Style="{StaticResource PrimaryButton}" Content="Primary: Áp dụng" />
+                <Button Style="{StaticResource SecondaryButton}" Content="Secondary: Hủy" />
+                <Button Style="{StaticResource AccentButton}" Content="Accent: Xuất báo cáo" />
+                <Button Style="{StaticResource TextButton}" Content="Text: Chi tiết…" />
+                <Button Style="{StaticResource DangerButton}" Content="Danger: Xóa" />
+                <Button Style="{StaticResource PrimaryButton}" Content="Primary (IsEnabled = False)" IsEnabled="False" />
+            </WrapPanel>
+
+            <WrapPanel>
+                <!-- Thẻ thuộc tính: Surface + Text + TextMuted + BorderInput + 2 nút -->
+                <Border Style="{StaticResource Card}" Width="340">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource CardTitle}" Text="Dầm D1 – 300×600" />
+                        <TextBlock Style="{StaticResource CardText}" Text="Nhịp (mm)" Margin="0,0,0,2" />
+                        <TextBox Style="{StaticResource ThemedTextBox}" Text="6000" Margin="0,0,0,12" />
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                            <Button Style="{StaticResource SecondaryButton}" Content="Hủy" />
+                            <Button Style="{StaticResource PrimaryButton}" Content="Áp dụng" Margin="0,0,0,8" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Thẻ trạng thái kiểm tra: huy hiệu ngữ nghĩa kèm chữ -->
+                <Border Style="{StaticResource Card}" Width="340">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource CardTitle}" Text="Kiểm tra mô hình" />
+                        <TextBlock Style="{StaticResource CardText}" Text="Màu ngữ nghĩa luôn đi kèm chữ hoặc biểu tượng." Margin="0,0,0,12" />
+                        <WrapPanel>
+                            <Border Style="{StaticResource Badge}" Background="{DynamicResource Brush.Success}">
+                                <TextBlock Text="✓ 42 đạt" Foreground="{DynamicResource Brush.OnSemantic}" />
+                            </Border>
+                            <Border Style="{StaticResource Badge}" Background="{DynamicResource Brush.Warning}">
+                                <TextBlock Text="! 3 cảnh báo" Foreground="{DynamicResource Brush.OnSemantic}" />
+                            </Border>
+                            <Border Style="{StaticResource Badge}" Background="{DynamicResource Brush.Error}">
+                                <TextBlock Text="✕ 1 lỗi" Foreground="{DynamicResource Brush.OnSemantic}" />
+                            </Border>
+                        </WrapPanel>
+                    </StackPanel>
+                </Border>
+            </WrapPanel>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

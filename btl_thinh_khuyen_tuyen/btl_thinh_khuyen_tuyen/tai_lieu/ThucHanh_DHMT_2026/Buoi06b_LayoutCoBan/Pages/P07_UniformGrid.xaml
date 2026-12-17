@@ -1,0 +1,42 @@
+<!--
+    Học phần  : Đồ họa máy tính (Computer Graphics)
+    Bài       : Lab 06b (Buổi 6) – Ví dụ layout cơ bản của WPF
+    Tệp       : Pages/P07_UniformGrid.xaml
+    Giảng viên: ThS. Nguyễn Văn Hải – hainv1@huce.edu.vn
+    Đơn vị    : NCM Tin học Xây dựng – Trường Đại học Xây dựng Hà Nội (HUCE)
+-->
+<!-- Ví dụ 7. UniformGrid: mọi ô bằng nhau; chỉ cần Rows hoặc Columns. -->
+<Page xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="UniformGrid">
+    <StackPanel>
+        <TextBlock Text="UniformGrid" Style="{StaticResource PageTitle}" />
+        <TextBlock Style="{StaticResource Note}"
+                   Text="Chia vùng chứa thành các ô bằng nhau theo số cột (Columns) hoặc số hàng (Rows). Phù hợp với lưới nút chọn view, bảng màu cố định. Kéo thanh trượt để đổi số cột." />
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+            <TextBlock Text="Columns:" VerticalAlignment="Center" Margin="0,0,8,0" />
+            <Slider x:Name="ColSlider" Width="200" Minimum="1" Maximum="6" Value="3" TickFrequency="1" IsSnapToTickEnabled="True" VerticalAlignment="Center" />
+            <TextBlock Text="{Binding Value, ElementName=ColSlider}" VerticalAlignment="Center" Margin="8,0,0,0" />
+        </StackPanel>
+
+        <TextBlock Text="7a. Nút chọn view" Style="{StaticResource Caption}" />
+        <Border Style="{StaticResource Container}" Width="480" HorizontalAlignment="Left">
+            <UniformGrid Columns="{Binding Value, ElementName=ColSlider}">
+                <Button Content="Mặt bằng" Margin="4" Height="48" />
+                <Button Content="Mặt đứng trục A" Margin="4" Height="48" />
+                <Button Content="Mặt đứng trục 1" Margin="4" Height="48" />
+                <Button Content="3D" Margin="4" Height="48" />
+                <Button Content="3D – chỉ cột" Margin="4" Height="48" />
+                <Button Content="3D – chỉ dầm" Margin="4" Height="48" />
+            </UniformGrid>
+        </Border>
+
+        <TextBlock Text="7b. Rows = 1: các nút luôn chia đều chiều ngang" Style="{StaticResource Caption}" />
+        <Border Style="{StaticResource Container}">
+            <UniformGrid Rows="1">
+                <Border Style="{StaticResource Block}"><TextBlock Text="Tầng 1" HorizontalAlignment="Center" /></Border>
+                <Border Style="{StaticResource Block}"><TextBlock Text="Tầng 2" HorizontalAlignment="Center" /></Border>
+                <Border Style="{StaticResource Block}"><TextBlock Text="Tầng 3" HorizontalAlignment="Center" /></Border>
+                <Border Style="{StaticResource Block}"><TextBlock Text="Mái" HorizontalAlignment="Center" /></Border>
+            </UniformGrid>
+        </Border>
+    </StackPanel>
+</Page>

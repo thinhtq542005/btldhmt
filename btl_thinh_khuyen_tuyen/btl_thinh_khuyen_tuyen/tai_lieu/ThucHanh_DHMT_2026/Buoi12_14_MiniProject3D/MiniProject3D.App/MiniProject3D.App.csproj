@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Ứng dụng WPF: tầng hiển thị và tương tác. Tham chiếu Core; Core không biết gì về WPF. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>MiniProject3D.App</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup><ProjectReference Include="..\MiniProject3D.Core\MiniProject3D.Core.csproj" /></ItemGroup>
+  <ItemGroup><None Include="..\Samples\*.json" Link="Samples\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
+</Project>

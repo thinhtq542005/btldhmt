@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Học phần  : Đồ họa máy tính (Computer Graphics)
+    Bài       : Lab 06 (Buổi 6) – Thiết kế giao diện người dùng và hoạt ảnh
+    Giảng viên: ThS. Nguyễn Văn Hải – hainv1@huce.edu.vn
+    Đơn vị    : NCM Tin học Xây dựng – Trường Đại học Xây dựng Hà Nội (HUCE)
+  -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>Lab06_MiniProject3D_UI</RootNamespace>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <Authors>ThS. Nguyễn Văn Hải (hainv1@huce.edu.vn)</Authors>
+    <Company>NCM Tin học Xây dựng – Trường Đại học Xây dựng Hà Nội</Company>
+    <Product>Đồ họa máy tính – Thực hành</Product>
+    <Description>Lab 06 (Buổi 6) – Thiết kế giao diện người dùng và hoạt ảnh</Description>
+    <Copyright>© 2026 ThS. Nguyễn Văn Hải – HUCE</Copyright>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- MVVM: [ObservableProperty], [RelayCommand] sinh mã tự động (source generator) -->
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.3.2" />
+  </ItemGroup>
+
+</Project>

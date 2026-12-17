@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>Lab 15.2 – ShaderBlinnPhong</title>
+<link rel="stylesheet" href="../common.css">
+<!-- importmap: ánh xạ tên "three" tới bản sao cục bộ của thư viện (thay cho CDN) -->
+<script type="importmap">
+{ "imports": {
+    "three": "../lib/three/build/three.module.js",
+    "three/addons/": "../lib/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<div id="view"></div>
+<div id="panel">
+  <h1>Lab 15.2 – ShaderBlinnPhong</h1>
+  <h2>Bước viết shader</h2>
+  <label><span>Chế độ</span>
+    <select id="mode">
+      <option value="1">1. Màu đỏ (shader chạy được)</option>
+      <option value="2">2. Màu = pháp tuyến</option>
+      <option value="3">3. Khuếch tán</option>
+      <option value="4" selected>4. Blinn-Phong</option>
+      <option value="5">5. Phong (r·v)</option>
+    </select></label>
+  <h2>Vật liệu</h2>
+  <label><span>k_d đỏ</span><input type="range" id="kdr" min="0" max="1" step="0.01" value="0.8"><output></output></label>
+  <label><span>k_d lục</span><input type="range" id="kdg" min="0" max="1" step="0.01" value="0.6"><output></output></label>
+  <label><span>k_d lam</span><input type="range" id="kdb" min="0" max="1" step="0.01" value="0.4"><output></output></label>
+  <label><span>k_s</span><input type="range" id="ks" min="0" max="1" step="0.01" value="0.5"><output></output></label>
+  <label><span>n (độ bóng)</span><input type="range" id="shin" min="1" max="256" step="1" value="16"><output></output></label>
+  <h2>Ánh sáng</h2>
+  <label><span>I_A</span><input type="range" id="amb" min="0" max="1" step="0.01" value="0.2"><output></output></label>
+  <label><span>Cường độ đèn</span><input type="range" id="inten" min="0" max="2" step="0.01" value="0.5"><output></output></label>
+  <label><span>Góc đèn (°)</span><input type="range" id="lang" min="0" max="85" step="0.01" value="36.87"><output></output></label>
+  <h2>Đối chiếu Buổi 10</h2>
+  <button id="b10">Đặt cảnh như ví dụ tính tay</button>
+  <pre id="info"></pre>
+  <p class="note">Ô vuông nhỏ giữa màn hình là pixel được đo. Shader ghi thẳng giá trị ra màn hình (không hiệu chỉnh gamma) nên so được với bài tính tay.</p>
+  <p><a href="../">← Danh sách lab</a></p>
+</div>
+<script type="module" src="./main.js"></script>
+</body></html>

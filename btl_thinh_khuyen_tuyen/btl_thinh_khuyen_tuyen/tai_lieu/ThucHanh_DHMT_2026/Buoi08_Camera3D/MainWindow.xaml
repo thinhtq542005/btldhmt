@@ -1,0 +1,135 @@
+<!--
+    Học phần  : Đồ họa máy tính (Computer Graphics)
+    Bài       : Lab 08 (Buổi 8) – Toán học 3D, pipeline và camera
+    Tệp       : MainWindow.xaml
+    Giảng viên: ThS. Nguyễn Văn Hải – hainv1@huce.edu.vn
+    Đơn vị    : NCM Tin học Xây dựng – Trường Đại học Xây dựng Hà Nội (HUCE)
+-->
+<Window x:Class="Lab08_Camera3D.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Lab 08 – Toán học 3D, pipeline và camera" Width="1320" Height="820"
+        FontFamily="Segoe UI" FontSize="13" WindowStartupLocation="CenterScreen">
+    <TabControl Margin="6">
+
+        <!-- =========================================================== TAB 1: TRANSFORM3D -->
+        <TabItem Header="1. Transform3D – Euler, quaternion">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="300" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="380" />
+                </Grid.ColumnDefinitions>
+
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="8">
+                        <TextBlock Text="TỊNH TIẾN (m)" Style="{StaticResource Head}" />
+                        <TextBlock Text="{Binding Value, ElementName=TxS, StringFormat='tx = {0:0.0}'}" />
+                        <Slider x:Name="TxS" Minimum="-3" Maximum="3" ValueChanged="Transform_Changed" />
+                        <TextBlock Text="{Binding Value, ElementName=TyS, StringFormat='ty = {0:0.0}'}" />
+                        <Slider x:Name="TyS" Minimum="-3" Maximum="3" ValueChanged="Transform_Changed" />
+                        <TextBlock Text="{Binding Value, ElementName=TzS, StringFormat='tz = {0:0.0}'}" />
+                        <Slider x:Name="TzS" Minimum="-3" Maximum="3" ValueChanged="Transform_Changed" />
+
+                        <TextBlock Text="TỶ LỆ ĐỀU" Style="{StaticResource Head}" />
+                        <TextBlock Text="{Binding Value, ElementName=SS, StringFormat='s = {0:0.00}'}" />
+                        <Slider x:Name="SS" Minimum="0.5" Maximum="2" Value="1" ValueChanged="Transform_Changed" />
+
+                        <TextBlock Text="GÓC EULER Z-Y-X (độ)" Style="{StaticResource Head}" />
+                        <TextBlock Text="{Binding Value, ElementName=YawS, StringFormat='yaw ψ quanh Z = {0:0}°'}" />
+                        <Slider x:Name="YawS" Minimum="-180" Maximum="180" TickFrequency="5" IsSnapToTickEnabled="True" ValueChanged="Transform_Changed" />
+                        <TextBlock Text="{Binding Value, ElementName=PitchS, StringFormat='pitch θ quanh Y = {0:0}°'}" />
+                        <Slider x:Name="PitchS" Minimum="-90" Maximum="90" TickFrequency="5" IsSnapToTickEnabled="True" ValueChanged="Transform_Changed" />
+                        <TextBlock Text="{Binding Value, ElementName=RollS, StringFormat='roll φ quanh X = {0:0}°'}" />
+                        <Slider x:Name="RollS" Minimum="-180" Maximum="180" TickFrequency="5" IsSnapToTickEnabled="True" ValueChanged="Transform_Changed" />
+
+                        <Button Content="Đặt về 0" Margin="0,12,0,4" Height="28" Click="ResetTransform_Click" />
+                        <Button Content="Thử gimbal lock (pitch = 90°)" Margin="0,0,0,4" Height="28" Click="Gimbal_Click" />
+                        <Button Content="▶ So sánh nội suy Euler và Slerp" Height="28" Click="Slerp_Click" />
+                        <TextBlock Margin="0,8,0,0" TextWrapping="Wrap" Foreground="#5F6368"
+                                   Text="Kéo chuột trái trong khung 3D để xoay khung nhìn, con lăn để zoom (điều khiển camera đơn giản, Buổi 14 làm đầy đủ)." />
+                    </StackPanel>
+                </ScrollViewer>
+
+                <Border Grid.Column="1" Margin="6" BorderBrush="#D0D5DD" BorderThickness="1" Background="White">
+                    <Grid>
+                        <Viewport3D x:Name="View1" ClipToBounds="True" />
+                        <!-- Lớp trong suốt nhận chuột cho cả Viewport3D -->
+                        <Border Background="Transparent" MouseLeftButtonDown="Orbit_Down" MouseMove="Orbit_Move"
+                                MouseLeftButtonUp="Orbit_Up" MouseWheel="Orbit_Wheel" Tag="1" />
+                        <TextBlock x:Name="Hud1" Margin="10,6" VerticalAlignment="Top" IsHitTestVisible="False" Foreground="#5F6368" />
+                    </Grid>
+                </Border>
+
+                <TextBox x:Name="TxtTransformLog" Grid.Column="2" Margin="6" Style="{StaticResource Log}" />
+            </Grid>
+        </TabItem>
+
+        <!-- =========================================================== TAB 2: CAMERA LAB -->
+        <TabItem Header="2. CameraLab – chiếu, FOV, near/far, MVP">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="300" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="400" />
+                </Grid.ColumnDefinitions>
+
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="8">
+                        <TextBlock Text="KIỂU CHIẾU" Style="{StaticResource Head}" />
+                        <RadioButton x:Name="RbPersp" Content="Phối cảnh – PerspectiveCamera" IsChecked="True" Checked="Camera_Changed" />
+                        <RadioButton x:Name="RbOrtho" Content="Trực giao – OrthographicCamera" Checked="Camera_Changed" />
+
+                        <TextBlock Text="{Binding Value, ElementName=FovS, StringFormat='FieldOfView (ngang) = {0:0}°'}" Margin="0,8,0,0" />
+                        <Slider x:Name="FovS" Minimum="10" Maximum="120" Value="45" ValueChanged="Camera_Changed" />
+                        <TextBlock Text="{Binding Value, ElementName=OrthoS, StringFormat='Width (trực giao) = {0:0.0} m'}" />
+                        <Slider x:Name="OrthoS" Minimum="5" Maximum="60" Value="25" ValueChanged="Camera_Changed" />
+
+                        <TextBlock Text="MẶT CẮT GẦN / XA (thang log)" Style="{StaticResource Head}" />
+                        <TextBlock x:Name="TxtNear" />
+                        <Slider x:Name="NearS" Minimum="-3" Maximum="1" Value="-1" ValueChanged="Camera_Changed" />
+                        <TextBlock x:Name="TxtFar" />
+                        <Slider x:Name="FarS" Minimum="1" Maximum="4" Value="2.3" ValueChanged="Camera_Changed" />
+
+                        <TextBlock Text="VỊ TRÍ CAMERA (quỹ đạo quanh tâm mô hình)" Style="{StaticResource Head}" />
+                        <TextBlock Text="{Binding Value, ElementName=AzS, StringFormat='Góc phương vị = {0:0}°'}" />
+                        <Slider x:Name="AzS" Minimum="0" Maximum="360" Value="235" ValueChanged="Camera_Changed" />
+                        <TextBlock Text="{Binding Value, ElementName=ElS, StringFormat='Góc nâng = {0:0}°'}" />
+                        <Slider x:Name="ElS" Minimum="-85" Maximum="85" Value="28" ValueChanged="Camera_Changed" />
+                        <TextBlock Text="{Binding Value, ElementName=DistS, StringFormat='Khoảng cách = {0:0.0} m'}" />
+                        <Slider x:Name="DistS" Minimum="5" Maximum="120" Value="32" ValueChanged="Camera_Changed" />
+
+                        <TextBlock Text="Z-FIGHTING" Style="{StaticResource Head}" />
+                        <CheckBox x:Name="ChkFinish" Content="Lớp hoàn thiện trên sàn mái" Checked="Camera_Changed" Unchecked="Camera_Changed" />
+                        <TextBlock Text="{Binding Value, ElementName=OffsetS, StringFormat='Cao hơn mặt sàn = {0:0.0} mm'}" />
+                        <Slider x:Name="OffsetS" Minimum="0" Maximum="20" Value="2" ValueChanged="Camera_Changed" />
+
+                        <TextBlock Text="ĐIỂM THEO DÕI QUA MVP" Style="{StaticResource Head}" />
+                        <ComboBox x:Name="ProbeBox" SelectedIndex="0" SelectionChanged="Camera_Changed">
+                            <ComboBoxItem Content="Góc sàn mái (12; 9; 7,2)" />
+                            <ComboBoxItem Content="Chân cột A-1 (0; 0; 0)" />
+                            <ComboBoxItem Content="Đỉnh cột giữa (6; 4,5; 7,2)" />
+                        </ComboBox>
+                        <TextBlock Margin="0,8,0,0" TextWrapping="Wrap" Foreground="#5F6368"
+                                   Text="Vòng tròn cam: tọa độ màn hình TÍNH TAY bằng ma trận P·V. Dấu + xanh: vị trí WPF trả về. Hai dấu trùng nhau → tính đúng." />
+                    </StackPanel>
+                </ScrollViewer>
+
+                <Border Grid.Column="1" Margin="6" BorderBrush="#D0D5DD" BorderThickness="1" Background="White">
+                    <Grid x:Name="View2Host" SizeChanged="View2Host_SizeChanged">
+                        <Viewport3D x:Name="View2" ClipToBounds="True" />
+                        <Canvas x:Name="Overlay2" IsHitTestVisible="False">
+                            <Ellipse x:Name="MarkHand" Width="18" Height="18" Stroke="#E07A1F" StrokeThickness="2.5" />
+                            <Path x:Name="MarkWpf" Stroke="#1565C0" StrokeThickness="2" Data="M -8,0 L 8,0 M 0,-8 L 0,8" />
+                        </Canvas>
+                        <Border Background="Transparent" MouseLeftButtonDown="Orbit_Down" MouseMove="Orbit_Move"
+                                MouseLeftButtonUp="Orbit_Up" MouseWheel="Orbit_Wheel" Tag="2" />
+                        <TextBlock x:Name="Hud2" Margin="10,6" VerticalAlignment="Top" IsHitTestVisible="False" Foreground="#5F6368" />
+                    </Grid>
+                </Border>
+
+                <TextBox x:Name="TxtCameraLog" Grid.Column="2" Margin="6" Style="{StaticResource Log}" />
+            </Grid>
+        </TabItem>
+    </TabControl>
+</Window>

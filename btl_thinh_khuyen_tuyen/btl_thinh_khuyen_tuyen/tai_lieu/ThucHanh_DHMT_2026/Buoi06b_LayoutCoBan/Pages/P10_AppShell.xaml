@@ -1,0 +1,111 @@
+<!--
+    Học phần  : Đồ họa máy tính (Computer Graphics)
+    Bài       : Lab 06b (Buổi 6) – Ví dụ layout cơ bản của WPF
+    Tệp       : Pages/P10_AppShell.xaml
+    Giảng viên: ThS. Nguyễn Văn Hải – hainv1@huce.edu.vn
+    Đơn vị    : NCM Tin học Xây dựng – Trường Đại học Xây dựng Hà Nội (HUCE)
+-->
+<!-- Ví dụ 10. Kết hợp các panel thành khung ứng dụng kiểu phần mềm kết cấu:
+     DockPanel (khung ngoài) → StackPanel (thanh công cụ) → Grid (vùng làm việc, GridSplitter)
+     → Grid 2 cột (bảng thuộc tính) → WrapPanel (thư viện vật liệu) → UniformGrid (nút chọn view). -->
+<Page xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Khung ứng dụng">
+    <DockPanel>
+        <TextBlock DockPanel.Dock="Top" Text="Kết hợp: khung ứng dụng" Style="{StaticResource PageTitle}" />
+        <TextBlock DockPanel.Dock="Top" Style="{StaticResource Note}"
+                   Text="Mỗi vùng ghi tên panel đang dùng. Kéo giãn cửa sổ và vạch GridSplitter để quan sát. So sánh với MainWindow.xaml của Lab 06 (dùng Grid 4 hàng thay cho DockPanel)." />
+
+        <Border Style="{StaticResource Container}">
+            <!-- KHUNG NGOÀI: DockPanel -->
+            <DockPanel LastChildFill="True">
+                <Menu DockPanel.Dock="Top">
+                    <MenuItem Header="Tệp" /><MenuItem Header="Hiển thị" /><MenuItem Header="Công cụ" />
+                </Menu>
+
+                <!-- THANH CÔNG CỤ: StackPanel ngang -->
+                <Border DockPanel.Dock="Top" BorderBrush="{StaticResource Line}" BorderThickness="0,1" Padding="4">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="StackPanel ngang:" VerticalAlignment="Center" Foreground="{StaticResource Muted}" Margin="4,0,8,0" />
+                        <Button Content="Chọn" Width="56" Height="40" Margin="0,0,4,0" />
+                        <Button Content="Cột" Width="56" Height="40" Margin="0,0,4,0" />
+                        <Button Content="Dầm" Width="56" Height="40" Margin="0,0,4,0" />
+                        <Button Content="Sàn" Width="56" Height="40" />
+                    </StackPanel>
+                </Border>
+
+                <!-- THANH TRẠNG THÁI: StatusBar (bên trong là DockPanel) -->
+                <StatusBar DockPanel.Dock="Bottom">
+                    <StatusBarItem Content="DockPanel.Dock = Bottom" />
+                    <Separator />
+                    <StatusBarItem Content="x = 6000 mm   y = 0 mm" />
+                </StatusBar>
+
+                <!-- VÙNG LÀM VIỆC: Grid 4 cột (con cuối của DockPanel → lấp đầy) -->
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="200" MinWidth="120" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="280" />
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Cây mô hình -->
+                    <DockPanel>
+                        <TextBlock DockPanel.Dock="Top" Text="CÂY MÔ HÌNH (Grid cột 200)" Margin="8" FontWeight="SemiBold" Foreground="{StaticResource Muted}" />
+                        <TreeView BorderThickness="0">
+                            <TreeViewItem Header="Tầng 1" IsExpanded="True">
+                                <TreeViewItem Header="C1  400×400" /><TreeViewItem Header="C2  400×400" /><TreeViewItem Header="D1  300×600" />
+                            </TreeViewItem>
+                            <TreeViewItem Header="Tầng 2" />
+                        </TreeView>
+                    </DockPanel>
+
+                    <GridSplitter Grid.Column="1" Width="4" HorizontalAlignment="Stretch" Background="{StaticResource Line}" ResizeBehavior="PreviousAndNext" />
+
+                    <!-- Viewport + nút chọn view (UniformGrid) -->
+                    <DockPanel Grid.Column="2">
+                        <UniformGrid DockPanel.Dock="Top" Rows="1" Margin="8,8,8,0">
+                            <Button Content="Mặt bằng" Margin="0,0,4,0" />
+                            <Button Content="Mặt đứng" Margin="0,0,4,0" />
+                            <Button Content="3D" />
+                        </UniformGrid>
+                        <Border Margin="8" Background="White" BorderBrush="{StaticResource Line}" BorderThickness="1">
+                            <TextBlock Text="VIEWPORT (Grid cột *)" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{StaticResource Muted}" />
+                        </Border>
+                    </DockPanel>
+
+                    <!-- Bảng thuộc tính: Grid 2 cột + WrapPanel -->
+                    <Border Grid.Column="3" BorderBrush="{StaticResource Line}" BorderThickness="1,0,0,0">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                            <StackPanel Margin="8">
+                                <TextBlock Text="THUỘC TÍNH (Grid 2 cột)" FontWeight="SemiBold" Foreground="{StaticResource Muted}" Margin="0,0,0,8" />
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="96" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+                                    <TextBlock Text="Tên" VerticalAlignment="Center" Margin="0,0,0,8" />
+                                    <TextBox Grid.Column="1" Text="D1" Margin="0,0,0,8" />
+                                    <TextBlock Grid.Row="1" Text="Tiết diện" VerticalAlignment="Center" Margin="0,0,0,8" />
+                                    <TextBox Grid.Row="1" Grid.Column="1" Text="300×600" Margin="0,0,0,8" />
+                                    <TextBlock Grid.Row="2" Text="Nhịp (mm)" VerticalAlignment="Center" Margin="0,0,0,8" />
+                                    <TextBox Grid.Row="2" Grid.Column="1" Text="6000" Margin="0,0,0,8" />
+                                </Grid>
+                                <TextBlock Text="VẬT LIỆU (WrapPanel)" FontWeight="SemiBold" Foreground="{StaticResource Muted}" Margin="0,8,0,4" />
+                                <WrapPanel>
+                                    <Border Style="{StaticResource Block}"><TextBlock Text="B20" /></Border>
+                                    <Border Style="{StaticResource Block}"><TextBlock Text="B25" /></Border>
+                                    <Border Style="{StaticResource Block}"><TextBlock Text="B30" /></Border>
+                                    <Border Style="{StaticResource Block}"><TextBlock Text="CB400-V" /></Border>
+                                    <Border Style="{StaticResource Block}"><TextBlock Text="SS400" /></Border>
+                                </WrapPanel>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </Border>
+                </Grid>
+            </DockPanel>
+        </Border>
+    </DockPanel>
+</Page>

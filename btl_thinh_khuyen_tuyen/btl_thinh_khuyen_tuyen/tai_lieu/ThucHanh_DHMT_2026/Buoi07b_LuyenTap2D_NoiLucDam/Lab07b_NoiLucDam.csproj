@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Học phần  : Đồ họa máy tính (Computer Graphics)
+    Bài       : Lab 07b (Buổi 7) – Luyện tập 2D: biểu đồ nội lực dầm đơn giản (làm offline, không cần Internet)
+    Giảng viên: ThS. Nguyễn Văn Hải – hainv1@huce.edu.vn
+    Đơn vị    : NCM Tin học Xây dựng – Trường Đại học Xây dựng Hà Nội (HUCE)
+  -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>Lab07b_NoiLucDam</RootNamespace>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <Authors>ThS. Nguyễn Văn Hải (hainv1@huce.edu.vn)</Authors>
+    <Company>NCM Tin học Xây dựng – Trường Đại học Xây dựng Hà Nội</Company>
+    <Product>Đồ họa máy tính – Thực hành</Product>
+    <Description>Lab 07b (Buổi 7) – Luyện tập 2D: biểu đồ lực cắt, mômen của dầm đơn giản</Description>
+    <Copyright>© 2026 ThS. Nguyễn Văn Hải – HUCE</Copyright>
+  </PropertyGroup>
+
+</Project>

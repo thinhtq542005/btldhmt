@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Thư viện lõi: KHÔNG tham chiếu WPF (không có UseWPF) – kiểm thử được không cần giao diện -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>MiniProject3D.Core</RootNamespace>
+  </PropertyGroup>
+</Project>

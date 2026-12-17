@@ -1,0 +1,11 @@
+{
+  "$description": "Tệp có lỗi cố ý để thử thông báo của công cụ (Nhiệm vụ 2 phiếu TH2).",
+  "color": {
+    "$type": "color",
+    "primary": { "$value": "{color.brand}" },
+    "a":       { "$value": "{color.b}" },
+    "b":       { "$value": "{color.a}" },
+    "bad":     { "$value": "#12345" }
+  },
+  "space": { "$type": "dimension", "x": { "$value": "2em" } }
+}

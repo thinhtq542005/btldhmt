@@ -1,0 +1,67 @@
+<!--
+    Học phần  : Đồ họa máy tính (Computer Graphics)
+    Bài       : Lab 06b (Buổi 6) – Ví dụ layout cơ bản của WPF
+    Tệp       : Pages/P06_GridForm.xaml
+    Giảng viên: ThS. Nguyễn Văn Hải – hainv1@huce.edu.vn
+    Đơn vị    : NCM Tin học Xây dựng – Trường Đại học Xây dựng Hà Nội (HUCE)
+-->
+<!-- Ví dụ 6. Biểu mẫu thuộc tính bằng Grid 2 cột; SharedSizeGroup giữ cột nhãn của nhiều nhóm bằng nhau. -->
+<Page xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Grid – biểu mẫu">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+            <TextBlock Text="Grid: biểu mẫu thuộc tính" Style="{StaticResource PageTitle}" />
+            <TextBlock Style="{StaticResource Note}"
+                       Text="Bảng thuộc tính = Grid 2 cột: nhãn | ô nhập (*). Khi có nhiều nhóm (Grid riêng), đặt Grid.IsSharedSizeScope=True ở cha và SharedSizeGroup cùng tên cho cột nhãn → các cột nhãn tự bằng nhau theo nhãn dài nhất." />
+
+            <!-- 6a. Không dùng SharedSizeGroup: mỗi nhóm có cột nhãn rộng khác nhau -->
+            <TextBlock Text="6a. Hai nhóm, cột nhãn Auto riêng → ô nhập không thẳng hàng" Style="{StaticResource Caption}" />
+            <Border Style="{StaticResource Container}" Width="420" HorizontalAlignment="Left" Padding="8">
+                <StackPanel>
+                    <Grid Margin="0,0,0,8">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+                        <TextBlock Text="Tên" Margin="0,0,8,4" VerticalAlignment="Center" />
+                        <TextBox Grid.Column="1" Text="D1" Margin="0,0,0,4" />
+                        <TextBlock Grid.Row="1" Text="Tiết diện" Margin="0,0,8,4" VerticalAlignment="Center" />
+                        <TextBox Grid.Row="1" Grid.Column="1" Text="300×600" Margin="0,0,0,4" />
+                    </Grid>
+                    <Grid>
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+                        <TextBlock Text="Chiều dài nhịp (mm)" Margin="0,0,8,4" VerticalAlignment="Center" />
+                        <TextBox Grid.Column="1" Text="6000" Margin="0,0,0,4" />
+                        <TextBlock Grid.Row="1" Text="Vật liệu" Margin="0,0,8,4" VerticalAlignment="Center" />
+                        <TextBox Grid.Row="1" Grid.Column="1" Text="B25" Margin="0,0,0,4" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- 6b. SharedSizeGroup="Label": hai Grid dùng chung độ rộng cột nhãn -->
+            <TextBlock Text="6b. Grid.IsSharedSizeScope + SharedSizeGroup → thẳng hàng" Style="{StaticResource Caption}" />
+            <Border Style="{StaticResource Container}" Width="420" HorizontalAlignment="Left" Padding="8">
+                <StackPanel Grid.IsSharedSizeScope="True">
+                    <TextBlock Text="HÌNH HỌC" FontWeight="SemiBold" Foreground="{StaticResource Muted}" Margin="0,0,0,4" />
+                    <Grid Margin="0,0,0,8">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" SharedSizeGroup="Label" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+                        <TextBlock Text="Tên" Margin="0,0,8,4" VerticalAlignment="Center" />
+                        <TextBox Grid.Column="1" Text="D1" Margin="0,0,0,4" />
+                        <TextBlock Grid.Row="1" Text="Tiết diện" Margin="0,0,8,4" VerticalAlignment="Center" />
+                        <TextBox Grid.Row="1" Grid.Column="1" Text="300×600" Margin="0,0,0,4" />
+                    </Grid>
+                    <TextBlock Text="VẬT LIỆU, KÍCH THƯỚC" FontWeight="SemiBold" Foreground="{StaticResource Muted}" Margin="0,0,0,4" />
+                    <Grid>
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" SharedSizeGroup="Label" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+                        <TextBlock Text="Chiều dài nhịp (mm)" Margin="0,0,8,4" VerticalAlignment="Center" />
+                        <TextBox Grid.Column="1" Text="6000" Margin="0,0,0,4" />
+                        <TextBlock Grid.Row="1" Text="Vật liệu" Margin="0,0,8,4" VerticalAlignment="Center" />
+                        <ComboBox Grid.Row="1" Grid.Column="1" SelectedIndex="0" Margin="0,0,0,4">
+                            <ComboBoxItem Content="B25" /><ComboBoxItem Content="B30" />
+                        </ComboBox>
+                    </Grid>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

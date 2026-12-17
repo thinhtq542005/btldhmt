@@ -1,0 +1,242 @@
+<Window x:Class="tonghop.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:tonghop"
+        mc:Ignorable="d"
+        Title="Tổng hợp ôn tập 2D – Dầm BTCT, Móng đơn, Cọc khoan nhồi" Height="780" Width="1260">
+
+    <Window.Resources>
+        <Style x:Key="PanelTitle" TargetType="TextBlock">
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Margin" Value="0,8,0,4" />
+        </Style>
+        <Style x:Key="Field" TargetType="TextBox">
+            <Setter Property="Margin" Value="0,2,0,4" />
+        </Style>
+        <Style x:Key="LogBox" TargetType="TextBox">
+            <Setter Property="IsReadOnly" Value="True" />
+            <Setter Property="FontFamily" Value="Consolas" />
+            <Setter Property="FontSize" Value="12.5" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="VerticalScrollBarVisibility" Value="Auto" />
+        </Style>
+    </Window.Resources>
+
+    <DockPanel>
+        <!-- ===== Bảng nhập liệu bên trái với TabControl ở góc trên trái ===== -->
+        <DockPanel DockPanel.Dock="Left" Width="345" Margin="8">
+            <StackPanel DockPanel.Dock="Bottom">
+                <CheckBox x:Name="ChkSymbols" Content="Hiện ký hiệu tham số thay cho con số" Margin="0,8,0,0"
+                          Checked="btnDraw_Click" Unchecked="btnDraw_Click" />
+                <UniformGrid Columns="2" Margin="0,8,0,0">
+                    <Button Content="Zoom Extents" Margin="0,0,4,0" Click="btnZoomExtents_Click" />
+                    <Button Content="Xuất ảnh PNG…" Click="btnExportPng_Click" />
+                </UniformGrid>
+                <TextBlock Style="{StaticResource PanelTitle}" Text="Trạng thái" />
+                <TextBlock x:Name="TxtCursor" FontFamily="Consolas" Text="–" />
+                <TextBlock x:Name="TxtScale" FontFamily="Consolas" Text="–" />
+            </StackPanel>
+
+            <TabControl x:Name="TabInput" SelectionChanged="TabInput_SelectionChanged">
+                <!-- TAB 1: Dầm BTCT (Bài 1) -->
+                <TabItem Header="Dầm BTCT">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <Grid Margin="6">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="195" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Grid.Row="0" Text="Bề rộng sườn b (mm)" VerticalAlignment="Center" />
+                            <TextBox Grid.Row="0" Grid.Column="1" x:Name="BeamTxtB" Style="{StaticResource Field}" Text="220" />
+                            <TextBlock Grid.Row="1" Text="Chiều cao dầm h (mm)" VerticalAlignment="Center" />
+                            <TextBox Grid.Row="1" Grid.Column="1" x:Name="BeamTxtH" Style="{StaticResource Field}" Text="400" />
+                            <TextBlock Grid.Row="2" Text="Chiều dày sàn h_f (mm)" VerticalAlignment="Center" />
+                            <TextBox Grid.Row="2" Grid.Column="1" x:Name="BeamTxtHf" Style="{StaticResource Field}" Text="100" />
+                            <TextBlock Grid.Row="3" Text="Đoạn sàn thể hiện e (mm)" VerticalAlignment="Center" />
+                            <TextBox Grid.Row="3" Grid.Column="1" x:Name="BeamTxtExt" Style="{StaticResource Field}" Text="250" />
+                            <TextBlock Grid.Row="4" Text="Lớp bảo vệ c (mm)" VerticalAlignment="Center" />
+                            <TextBox Grid.Row="4" Grid.Column="1" x:Name="BeamTxtCover" Style="{StaticResource Field}" Text="25" />
+                            <TextBlock Grid.Row="5" Text="Ø cốt đai (mm)" VerticalAlignment="Center" />
+                            <TextBox Grid.Row="5" Grid.Column="1" x:Name="BeamTxtStirrup" Style="{StaticResource Field}" Text="6" />
+                            <TextBlock Grid.Row="6" Text="Bước đai (mm)" VerticalAlignment="Center" />
+                            <TextBox Grid.Row="6" Grid.Column="1" x:Name="BeamTxtStirrupS" Style="{StaticResource Field}" Text="200" />
+                            <TextBlock Grid.Row="7" Text="Số thanh trên" VerticalAlignment="Center" />
+                            <TextBox Grid.Row="7" Grid.Column="1" x:Name="BeamTxtTopN" Style="{StaticResource Field}" Text="2" />
+                            <TextBlock Grid.Row="8" Text="Ø thép trên (mm)" VerticalAlignment="Center" />
+                            <TextBox Grid.Row="8" Grid.Column="1" x:Name="BeamTxtTopD" Style="{StaticResource Field}" Text="16" />
+                            <TextBlock Grid.Row="9" Text="Số thanh dưới chạy suốt" VerticalAlignment="Center" />
+                            <TextBox Grid.Row="9" Grid.Column="1" x:Name="BeamTxtBotN" Style="{StaticResource Field}" Text="2" />
+                            <TextBlock Grid.Row="10" Text="Số thanh dưới gia cường" VerticalAlignment="Center" />
+                            <TextBox Grid.Row="10" Grid.Column="1" x:Name="BeamTxtExtraN" Style="{StaticResource Field}" Text="1" />
+                            <TextBlock Grid.Row="11" Text="Ø thép dưới (mm)" VerticalAlignment="Center" />
+                            <TextBox Grid.Row="11" Grid.Column="1" x:Name="BeamTxtBotD" Style="{StaticResource Field}" Text="18" />
+
+                            <Button Grid.Row="12" Grid.ColumnSpan="2" Content="Vẽ mặt cắt dầm – sàn" Margin="0,8,0,0" Click="btnDraw_Click" />
+                            <TextBlock Grid.Row="13" Grid.ColumnSpan="2" Style="{StaticResource PanelTitle}" Text="Kiểm tra cấu tạo" />
+                            <TextBox Grid.Row="14" Grid.ColumnSpan="2" x:Name="BeamTxtLog" Style="{StaticResource LogBox}" Height="190" />
+                        </Grid>
+                    </ScrollViewer>
+                </TabItem>
+
+                <!-- TAB 2: Móng đơn (Bài 2) -->
+                <TabItem Header="Móng đơn">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <Grid Margin="6">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="195" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Grid.Row="0" Text="Cạnh đáy A (mm)" VerticalAlignment="Center" />
+                            <TextBox Grid.Row="0" Grid.Column="1" x:Name="FootTxtA" Style="{StaticResource Field}" Text="2000" />
+                            <TextBlock Grid.Row="1" Text="Cạnh đáy B (mm)" VerticalAlignment="Center" />
+                            <TextBox Grid.Row="1" Grid.Column="1" x:Name="FootTxtB" Style="{StaticResource Field}" Text="1600" />
+                            <TextBlock Grid.Row="2" Text="Chiều cao móng H (mm)" VerticalAlignment="Center" />
+                            <TextBox Grid.Row="2" Grid.Column="1" x:Name="FootTxtH" Style="{StaticResource Field}" Text="500" />
+                            <TextBlock Grid.Row="3" Text="Chiều cao mép h1 (mm)" VerticalAlignment="Center" />
+                            <TextBox Grid.Row="3" Grid.Column="1" x:Name="FootTxtH1" Style="{StaticResource Field}" Text="250" />
+                            <TextBlock Grid.Row="4" Text="Cạnh cột bc (mm)" VerticalAlignment="Center" />
+                            <TextBox Grid.Row="4" Grid.Column="1" x:Name="FootTxtBc" Style="{StaticResource Field}" Text="300" />
+                            <TextBlock Grid.Row="5" Text="Cạnh cột hc (mm)" VerticalAlignment="Center" />
+                            <TextBox Grid.Row="5" Grid.Column="1" x:Name="FootTxtHc" Style="{StaticResource Field}" Text="220" />
+                            <TextBlock Grid.Row="6" Text="Đỉnh móng mở rộng (mm)" VerticalAlignment="Center" />
+                            <TextBox Grid.Row="6" Grid.Column="1" x:Name="FootTxtNeck" Style="{StaticResource Field}" Text="50" />
+                            <TextBlock Grid.Row="7" Text="Đoạn cổ cột hs (mm)" VerticalAlignment="Center" />
+                            <TextBox Grid.Row="7" Grid.Column="1" x:Name="FootTxtStub" Style="{StaticResource Field}" Text="500" />
+                            <TextBlock Grid.Row="8" Text="Dày bê tông lót t (mm)" VerticalAlignment="Center" />
+                            <TextBox Grid.Row="8" Grid.Column="1" x:Name="FootTxtLeanT" Style="{StaticResource Field}" Text="100" />
+                            <TextBlock Grid.Row="9" Text="Lót mở rộng e_l (mm)" VerticalAlignment="Center" />
+                            <TextBox Grid.Row="9" Grid.Column="1" x:Name="FootTxtLeanExt" Style="{StaticResource Field}" Text="100" />
+                            <TextBlock Grid.Row="10" Text="Lớp bảo vệ c (mm)" VerticalAlignment="Center" />
+                            <TextBox Grid.Row="10" Grid.Column="1" x:Name="FootTxtCover" Style="{StaticResource Field}" Text="50" />
+                            <TextBlock Grid.Row="11" Text="Ø thép phương X (mm)" VerticalAlignment="Center" />
+                            <TextBox Grid.Row="11" Grid.Column="1" x:Name="FootTxtDiaX" Style="{StaticResource Field}" Text="12" />
+                            <TextBlock Grid.Row="12" Text="Bước thép X (mm)" VerticalAlignment="Center" />
+                            <TextBox Grid.Row="12" Grid.Column="1" x:Name="FootTxtSpX" Style="{StaticResource Field}" Text="150" />
+                            <TextBlock Grid.Row="13" Text="Ø thép phương Y (mm)" VerticalAlignment="Center" />
+                            <TextBox Grid.Row="13" Grid.Column="1" x:Name="FootTxtDiaY" Style="{StaticResource Field}" Text="12" />
+                            <TextBlock Grid.Row="14" Text="Bước thép Y (mm)" VerticalAlignment="Center" />
+                            <TextBox Grid.Row="14" Grid.Column="1" x:Name="FootTxtSpY" Style="{StaticResource Field}" Text="200" />
+                            <TextBlock Grid.Row="15" Text="Số thanh chờ cột" VerticalAlignment="Center" />
+                            <TextBox Grid.Row="15" Grid.Column="1" x:Name="FootTxtColN" Style="{StaticResource Field}" Text="4" />
+                            <TextBlock Grid.Row="16" Text="Ø thép chờ cột (mm)" VerticalAlignment="Center" />
+                            <TextBox Grid.Row="16" Grid.Column="1" x:Name="FootTxtColD" Style="{StaticResource Field}" Text="18" />
+                            <TextBlock Grid.Row="17" Text="Ø đai cột (mm)" VerticalAlignment="Center" />
+                            <TextBox Grid.Row="17" Grid.Column="1" x:Name="FootTxtTieD" Style="{StaticResource Field}" Text="6" />
+                            <TextBlock Grid.Row="18" Text="Bước đai cột (mm)" VerticalAlignment="Center" />
+                            <TextBox Grid.Row="18" Grid.Column="1" x:Name="FootTxtTieS" Style="{StaticResource Field}" Text="150" />
+
+                            <Button Grid.Row="19" Grid.ColumnSpan="2" Content="Vẽ mặt cắt và mặt bằng móng" Margin="0,8,0,0" Click="btnDraw_Click" />
+                            <TextBlock Grid.Row="20" Grid.ColumnSpan="2" Style="{StaticResource PanelTitle}" Text="Thống kê và kiểm tra" />
+                            <TextBox Grid.Row="21" Grid.ColumnSpan="2" x:Name="FootTxtLog" Style="{StaticResource LogBox}" Height="185" />
+                        </Grid>
+                    </ScrollViewer>
+                </TabItem>
+
+                <!-- TAB 3: Cọc khoan nhồi (Bài 3) -->
+                <TabItem Header="Cọc khoan nhồi">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <Grid Margin="6">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="195" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Grid.Row="0" Text="Đường kính cọc D (mm)" VerticalAlignment="Center" />
+                            <TextBox Grid.Row="0" Grid.Column="1" x:Name="PileTxtD" Style="{StaticResource Field}" Text="1000" />
+                            <TextBlock Grid.Row="1" Text="Lớp bảo vệ c (mm)" VerticalAlignment="Center" />
+                            <TextBox Grid.Row="1" Grid.Column="1" x:Name="PileTxtCover" Style="{StaticResource Field}" Text="75" />
+                            <TextBlock Grid.Row="2" Text="Số thanh thép chủ n" VerticalAlignment="Center" />
+                            <TextBox Grid.Row="2" Grid.Column="1" x:Name="PileTxtMainN" Style="{StaticResource Field}" Text="16" />
+                            <TextBlock Grid.Row="3" Text="Ø thép chủ (mm)" VerticalAlignment="Center" />
+                            <TextBox Grid.Row="3" Grid.Column="1" x:Name="PileTxtMainD" Style="{StaticResource Field}" Text="22" />
+                            <TextBlock Grid.Row="4" Text="Ø đai xoắn (mm)" VerticalAlignment="Center" />
+                            <TextBox Grid.Row="4" Grid.Column="1" x:Name="PileTxtSpiralD" Style="{StaticResource Field}" Text="10" />
+                            <TextBlock Grid.Row="5" Text="Bước đai xoắn (mm)" VerticalAlignment="Center" />
+                            <TextBox Grid.Row="5" Grid.Column="1" x:Name="PileTxtSpiralS" Style="{StaticResource Field}" Text="200" />
+                            <TextBlock Grid.Row="6" Text="Ø đai gia cường (mm)" VerticalAlignment="Center" />
+                            <TextBox Grid.Row="6" Grid.Column="1" x:Name="PileTxtRingD" Style="{StaticResource Field}" Text="16" />
+                            <TextBlock Grid.Row="7" Text="Bước đai gia cường (mm)" VerticalAlignment="Center" />
+                            <TextBox Grid.Row="7" Grid.Column="1" x:Name="PileTxtRingS" Style="{StaticResource Field}" Text="2000" />
+                            <TextBlock Grid.Row="8" Text="Số ống siêu âm" VerticalAlignment="Center" />
+                            <TextBox Grid.Row="8" Grid.Column="1" x:Name="PileTxtTubeN" Style="{StaticResource Field}" Text="3" />
+                            <TextBlock Grid.Row="9" Text="Đường kính ống Do (mm)" VerticalAlignment="Center" />
+                            <TextBox Grid.Row="9" Grid.Column="1" x:Name="PileTxtTubeD" Style="{StaticResource Field}" Text="60" />
+                            <TextBlock Grid.Row="10" Text="Chiều dày thành ống (mm)" VerticalAlignment="Center" />
+                            <TextBox Grid.Row="10" Grid.Column="1" x:Name="PileTxtTubeW" Style="{StaticResource Field}" Text="3" />
+
+                            <Button Grid.Row="11" Grid.ColumnSpan="2" Content="Vẽ mặt cắt cọc khoan nhồi" Margin="0,8,0,0" Click="btnDraw_Click" />
+                            <TextBlock Grid.Row="12" Grid.ColumnSpan="2" Style="{StaticResource PanelTitle}" Text="Tọa độ và kiểm tra" />
+                            <TextBox Grid.Row="13" Grid.ColumnSpan="2" x:Name="PileTxtLog" Style="{StaticResource LogBox}" Height="230" />
+                        </Grid>
+                    </ScrollViewer>
+                </TabItem>
+            </TabControl>
+        </DockPanel>
+
+        <!-- ===== Vùng vẽ DrawingView nằm bên phải ===== -->
+        <Border BorderBrush="Gray" BorderThickness="1" Margin="0,8,8,8">
+            <local:DrawingView x:Name="View" />
+        </Border>
+    </DockPanel>
+</Window>

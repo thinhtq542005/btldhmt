@@ -1,0 +1,29 @@
+using System.Collections.Generic;
+
+namespace Lab05_TH1_BanVe2D
+{
+    /// <summary>
+    /// Nét cắt lìa (break line): đoạn thẳng A–B có một "tia chớp" ở giữa, báo rằng cấu kiện còn kéo dài
+    /// nhưng bản vẽ không thể hiện tiếp (mô hình thuần, KHÔNG phụ thuộc WPF).
+    /// </summary>
+    public static class BreakLine
+    {
+        public static List<P2> Points(P2 a, P2 b, double overshoot, double zig)
+        {
+            double len = (b - a).Length;
+            P2 u = len == 0 ? new P2(0, 1) : (1 / len) * (b - a);
+            P2 n = new(-u.Y, u.X);
+            P2 m = P2.Lerp(a, b, 0.5);
+            double w = zig / 2;
+            return new List<P2>
+            {
+                a - overshoot * u,
+                m - w * u,
+                m - (w / 2) * u + zig * n,
+                m + (w / 2) * u - zig * n,
+                m + w * u,
+                b + overshoot * u
+            };
+        }
+    }
+}

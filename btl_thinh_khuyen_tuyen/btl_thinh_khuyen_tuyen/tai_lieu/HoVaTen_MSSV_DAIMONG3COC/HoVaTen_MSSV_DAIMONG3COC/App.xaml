@@ -1,0 +1,9 @@
+﻿<Application x:Class="HoVaTen_MSSV_DAIMONG3COC.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:HoVaTen_MSSV_DAIMONG3COC"
+             StartupUri="MainWindow.xaml">
+    <Application.Resources>
+         
+    </Application.Resources>
+</Application>

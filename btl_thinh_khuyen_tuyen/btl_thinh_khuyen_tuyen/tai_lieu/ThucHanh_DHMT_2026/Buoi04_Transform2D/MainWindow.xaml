@@ -1,0 +1,207 @@
+<!--
+    Học phần  : Đồ họa máy tính (Computer Graphics)
+    Bài       : Lab 04 (Buổi 4) – Phép biến đổi 2D
+    Tệp       : MainWindow.xaml
+    Giảng viên: ThS. Nguyễn Văn Hải – hainv1@huce.edu.vn
+    Đơn vị    : NCM Tin học Xây dựng – Trường Đại học Xây dựng Hà Nội (HUCE)
+-->
+<Window x:Class="Lab04_Transform2D.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Lab 04 – Phép biến đổi 2D: tọa độ đồng nhất, kết hợp biến đổi, Transform trong WPF"
+        Width="1250" Height="820" WindowStartupLocation="CenterScreen" FontSize="14"
+        Loaded="Window_Loaded">
+
+    <Window.Resources>
+        <Style x:Key="PanelTitle" TargetType="TextBlock">
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Margin" Value="0,8,0,4" />
+        </Style>
+        <Style x:Key="Hint" TargetType="TextBlock">
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="Foreground" Value="DimGray" />
+            <Setter Property="Margin" Value="0,0,0,8" />
+        </Style>
+        <Style x:Key="LogBox" TargetType="TextBox">
+            <Setter Property="IsReadOnly" Value="True" />
+            <Setter Property="FontFamily" Value="Consolas" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="TextWrapping" Value="NoWrap" />
+            <Setter Property="VerticalScrollBarVisibility" Value="Auto" />
+            <Setter Property="HorizontalScrollBarVisibility" Value="Auto" />
+        </Style>
+    </Window.Resources>
+
+    <TabControl Margin="6">
+
+        <!-- =============================================================== -->
+        <!-- TAB 1. CHUỖI BIẾN ĐỔI VÀ MA TRẬN GHÉP                            -->
+        <!-- =============================================================== -->
+        <TabItem Header="1. Ma trận biến đổi kết hợp">
+            <DockPanel>
+                <ScrollViewer DockPanel.Dock="Left" Width="340" VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="10">
+                        <TextBlock Style="{StaticResource PanelTitle}" Text="Hình gốc" />
+                        <ComboBox x:Name="CboShape" SelectedIndex="0" SelectionChanged="CboShape_SelectionChanged">
+                            <ComboBoxItem Content="Chữ F (không đối xứng)" />
+                            <ComboBoxItem Content="Tiết diện chữ L" />
+                            <ComboBoxItem Content="Hình vuông (1;1) – (2;2)" />
+                        </ComboBox>
+
+                        <TextBlock Style="{StaticResource PanelTitle}" Text="Thêm phép biến đổi" />
+                        <ComboBox x:Name="CboKind" SelectedIndex="0" SelectionChanged="CboKind_SelectionChanged">
+                            <ComboBoxItem Content="Tịnh tiến T(tx; ty)" />
+                            <ComboBoxItem Content="Tỷ lệ S(sx; sy)" />
+                            <ComboBoxItem Content="Quay R(θ°) quanh gốc" />
+                            <ComboBoxItem Content="Đối xứng qua Ox" />
+                            <ComboBoxItem Content="Đối xứng qua Oy" />
+                            <ComboBoxItem Content="Đối xứng qua gốc O" />
+                            <ComboBoxItem Content="Đối xứng qua y = x" />
+                            <ComboBoxItem Content="Trượt (shx; shy)" />
+                        </ComboBox>
+                        <Grid Margin="0,6,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="60" /><ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="60" /><ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock x:Name="LblA" Text="tx =" VerticalAlignment="Center" />
+                            <TextBox x:Name="TxtA" Grid.Column="1" Text="3" Margin="0,0,8,0" />
+                            <TextBlock x:Name="LblB" Grid.Column="2" Text="ty =" VerticalAlignment="Center" />
+                            <TextBox x:Name="TxtB" Grid.Column="3" Text="0" />
+                        </Grid>
+                        <Button Content="Thêm vào cuối chuỗi" Margin="0,6,0,0" Click="BtnAddStep_Click" />
+
+                        <TextBlock Style="{StaticResource PanelTitle}" Text="Chuỗi biến đổi (thực hiện từ trên xuống)" />
+                        <ListBox x:Name="LstSteps" Height="130" FontFamily="Consolas" />
+                        <UniformGrid Columns="4" Margin="0,4,0,0">
+                            <Button Content="Lên" Click="BtnUp_Click" Margin="0,0,4,0" />
+                            <Button Content="Xuống" Click="BtnDown_Click" Margin="0,0,4,0" />
+                            <Button Content="Xóa" Click="BtnRemove_Click" Margin="0,0,4,0" />
+                            <Button Content="Xóa hết" Click="BtnClear_Click" />
+                        </UniformGrid>
+
+                        <TextBlock Style="{StaticResource PanelTitle}" Text="Ví dụ trên slide" />
+                        <Button Content="Quay 90° quanh C(2; 1)" Margin="0,0,0,4" Click="BtnPresetPivot_Click" />
+                        <Button Content="Thứ tự: R(90°) rồi T(3; 0)" Margin="0,0,0,4" Click="BtnPresetRT_Click" />
+                        <Button Content="Thứ tự: T(3; 0) rồi R(90°)" Margin="0,0,0,4" Click="BtnPresetTR_Click" />
+                        <Button Content="Tỷ lệ 2 quanh C(1; 1) – hình vuông" Margin="0,0,0,4" Click="BtnPresetScaleAbout_Click" />
+
+                        <CheckBox x:Name="ChkWpf" Content="Vẽ đối chiếu bằng TransformGroup của WPF" IsChecked="True"
+                                  Margin="0,8,0,0" Click="Option1_Click" />
+                        <CheckBox x:Name="ChkSteps" Content="Hiện hình sau từng bước" IsChecked="False"
+                                  Margin="0,4,0,0" Click="Option1_Click" />
+                    </StackPanel>
+                </ScrollViewer>
+
+                <TextBox x:Name="TxtMatrixLog" DockPanel.Dock="Right" Width="330" Margin="0,10,10,10"
+                         Style="{StaticResource LogBox}" />
+
+                <Border BorderBrush="Gray" BorderThickness="1" Margin="0,10,10,10">
+                    <Canvas x:Name="Canvas1" Background="White" />
+                </Border>
+            </DockPanel>
+        </TabItem>
+
+        <!-- =============================================================== -->
+        <!-- TAB 2. QUAY / TỶ LỆ QUANH ĐIỂM BẤT KỲ                             -->
+        <!-- =============================================================== -->
+        <TabItem Header="2. Quay quanh điểm bất kỳ">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Left" Width="320" Margin="10">
+                    <TextBlock Style="{StaticResource Hint}"
+                               Text="Nhấp chuột trái lên vùng vẽ để chọn tâm quay C. Kéo thanh trượt để đổi góc quay θ. Ba bước: T(−C) đưa C về gốc → R(θ) → T(C) đưa về chỗ cũ." />
+                    <TextBlock Style="{StaticResource PanelTitle}" x:Name="TxtAngle" Text="Góc quay θ = 90°" />
+                    <Slider x:Name="SldAngle" Minimum="-180" Maximum="180" Value="90" TickFrequency="15"
+                            IsSnapToTickEnabled="True" ValueChanged="Pivot_Changed" />
+                    <TextBlock Style="{StaticResource PanelTitle}" x:Name="TxtPivotScale" Text="Hệ số tỷ lệ k = 1,0" />
+                    <Slider x:Name="SldPivotScale" Minimum="0.5" Maximum="2" Value="1" TickFrequency="0.25"
+                            IsSnapToTickEnabled="True" ValueChanged="Pivot_Changed" />
+                    <CheckBox x:Name="ChkPivotSteps" Content="Hiện hình sau từng bước" IsChecked="True"
+                              Margin="0,8,0,4" Click="Pivot_Click" />
+                    <CheckBox x:Name="ChkPivotWpf" Content="Đối chiếu RotateTransform(θ, Cx, Cy)" IsChecked="True"
+                              Margin="0,0,0,8" Click="Pivot_Click" />
+                    <TextBlock Style="{StaticResource PanelTitle}" Text="Ma trận" />
+                    <TextBox x:Name="TxtPivotLog" Style="{StaticResource LogBox}" Height="400" />
+                </StackPanel>
+                <Border BorderBrush="Gray" BorderThickness="1" Margin="0,10,10,10">
+                    <Canvas x:Name="Canvas2" Background="White" MouseLeftButtonDown="Canvas2_MouseLeftButtonDown" />
+                </Border>
+            </DockPanel>
+        </TabItem>
+
+        <!-- =============================================================== -->
+        <!-- TAB 3. RENDERTRANSFORM VÀ LAYOUTTRANSFORM                         -->
+        <!-- =============================================================== -->
+        <TabItem Header="3. RenderTransform / LayoutTransform">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Left" Width="320" Margin="10">
+                    <TextBlock Style="{StaticResource PanelTitle}" Text="Gắn biến đổi vào" />
+                    <RadioButton x:Name="RdoRender" Content="RenderTransform (sau bố cục)" IsChecked="True"
+                                 Margin="0,0,0,4" Click="Layout_Click" />
+                    <RadioButton x:Name="RdoLayout" Content="LayoutTransform (trước bố cục)" Margin="0,0,0,8" Click="Layout_Click" />
+                    <TextBlock Style="{StaticResource PanelTitle}" x:Name="TxtLayoutAngle" Text="Góc quay = 30°" />
+                    <Slider x:Name="SldLayoutAngle" Minimum="0" Maximum="90" Value="30" TickFrequency="5"
+                            IsSnapToTickEnabled="True" ValueChanged="Layout_Changed" />
+                    <TextBlock Style="{StaticResource PanelTitle}" x:Name="TxtLayoutScale" Text="Tỷ lệ = 1,0" />
+                    <Slider x:Name="SldLayoutScale" Minimum="0.5" Maximum="2" Value="1" TickFrequency="0.1"
+                            IsSnapToTickEnabled="True" ValueChanged="Layout_Changed" />
+                    <CheckBox x:Name="ChkOriginCenter" Content="RenderTransformOrigin = (0,5; 0,5)" IsChecked="False"
+                              Margin="0,8,0,8" Click="Layout_Click" />
+                    <TextBlock Style="{StaticResource Hint}"
+                               Text="Quan sát hai phần tử bên cạnh: với RenderTransform chúng đứng yên (bố cục không đổi, hình có thể chồng lên nhau); với LayoutTransform chúng bị đẩy ra để nhường chỗ." />
+                    <TextBlock Style="{StaticResource PanelTitle}" Text="Kích thước của phần tử giữa" />
+                    <TextBox x:Name="TxtLayoutLog" Style="{StaticResource LogBox}" Height="200" />
+                </StackPanel>
+                <Border BorderBrush="Gray" BorderThickness="1" Margin="0,10,10,10" Background="White">
+                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                        <StackPanel Orientation="Horizontal">
+                            <Border Width="140" Height="90" Background="#E8EEF6" BorderBrush="#003366" BorderThickness="2">
+                                <TextBlock Text="Cột C1" FontSize="20" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                            <Border x:Name="LayoutTarget" Width="200" Height="90" Background="#F5B041" BorderBrush="#E07A1F"
+                                    BorderThickness="2" Opacity="0.9">
+                                <TextBlock Text="Dầm D1 (được biến đổi)" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                            <Border Width="140" Height="90" Background="#E8EEF6" BorderBrush="#003366" BorderThickness="2">
+                                <TextBlock Text="Cột C2" FontSize="20" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                        </StackPanel>
+                        <Border Width="480" Height="60" Background="#E3F1E4" BorderBrush="#2E7D32" BorderThickness="2">
+                            <TextBlock Text="Sàn S1 (phần tử bên dưới)" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                    </StackPanel>
+                </Border>
+            </DockPanel>
+        </TabItem>
+
+        <!-- =============================================================== -->
+        <!-- TAB 4. ZOOM / PAN BẰNG MATRIXTRANSFORM                           -->
+        <!-- =============================================================== -->
+        <TabItem Header="4. Zoom/Pan bằng MatrixTransform">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Left" Width="320" Margin="10">
+                    <TextBlock Style="{StaticResource Hint}"
+                               Text="Biểu đồ mômen dầm đơn giản L = 10 m, tải phân bố đều q = 8 kN/m. Lăn chuột: zoom tại con trỏ (Matrix.ScaleAt). Giữ chuột phải và kéo: pan (Matrix.Translate)." />
+                    <TextBlock Style="{StaticResource PanelTitle}" Text="Gắn ma trận nhìn vào" />
+                    <RadioButton x:Name="RdoRenderZoom" Content="Path.RenderTransform (nét bị phóng theo)" IsChecked="True"
+                                 Margin="0,0,0,4" Click="ZoomMode_Click" />
+                    <RadioButton x:Name="RdoGeometryZoom" Content="Geometry.Transform (nét không đổi)" Margin="0,0,0,8"
+                                 Click="ZoomMode_Click" />
+                    <Button Content="Đặt lại (vừa khung nhìn)" Margin="0,0,0,8" Click="BtnZoomReset_Click" />
+                    <TextBlock Style="{StaticResource PanelTitle}" Text="Con trỏ" />
+                    <TextBlock x:Name="TxtZoomCursor" FontFamily="Consolas" Text="–" TextWrapping="Wrap" />
+                    <TextBlock Style="{StaticResource PanelTitle}" Text="Ma trận nhìn (WPF Matrix)" />
+                    <TextBox x:Name="TxtZoomLog" Style="{StaticResource LogBox}" Height="260" />
+                </StackPanel>
+                <Border BorderBrush="Gray" BorderThickness="1" Margin="0,10,10,10">
+                    <Canvas x:Name="Canvas4" Background="White" ClipToBounds="True"
+                            SizeChanged="Canvas4_SizeChanged"
+                            MouseWheel="Canvas4_MouseWheel"
+                            MouseDown="Canvas4_MouseDown"
+                            MouseMove="Canvas4_MouseMove"
+                            MouseUp="Canvas4_MouseUp" />
+                </Border>
+            </DockPanel>
+        </TabItem>
+    </TabControl>
+</Window>

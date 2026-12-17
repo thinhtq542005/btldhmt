@@ -1,0 +1,51 @@
+<!--
+    Học phần  : Đồ họa máy tính (Computer Graphics)
+    Bài       : Lab 06b (Buổi 6) – Ví dụ layout cơ bản của WPF
+    Tệp       : Pages/P04_DockPanel.xaml
+    Giảng viên: ThS. Nguyễn Văn Hải – hainv1@huce.edu.vn
+    Đơn vị    : NCM Tin học Xây dựng – Trường Đại học Xây dựng Hà Nội (HUCE)
+-->
+<!-- Ví dụ 4. DockPanel: mỗi con bám một cạnh THEO THỨ TỰ khai báo; con cuối lấp đầy (LastChildFill). -->
+<Page xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="DockPanel">
+    <DockPanel>
+        <StackPanel DockPanel.Dock="Top">
+            <TextBlock Text="DockPanel" Style="{StaticResource PageTitle}" />
+            <TextBlock Style="{StaticResource Note}"
+                       Text="DockPanel.Dock = Top | Bottom | Left | Right. Con khai báo trước chiếm trọn chiều dài cạnh của nó trong phần còn lại; con cuối lấp đầy phần còn lại. So sánh hai khung: chỉ khác thứ tự khai báo Top và Left." />
+        </StackPanel>
+
+        <UniformGrid Columns="2">
+            <!-- 4a. Top khai báo trước Left -->
+            <DockPanel Margin="0,0,8,0">
+                <TextBlock DockPanel.Dock="Top" Text="4a. Top → Bottom → Left → Right → (con cuối)" Style="{StaticResource Caption}" />
+                <Border Style="{StaticResource Container}">
+                    <DockPanel LastChildFill="True">
+                        <Border DockPanel.Dock="Top" Style="{StaticResource Block}"><TextBlock Text="Top: menu, thanh công cụ" /></Border>
+                        <Border DockPanel.Dock="Bottom" Style="{StaticResource Block}"><TextBlock Text="Bottom: thanh trạng thái" /></Border>
+                        <Border DockPanel.Dock="Left" Width="120" Style="{StaticResource Block}"><TextBlock Text="Left: cây mô hình" TextWrapping="Wrap" /></Border>
+                        <Border DockPanel.Dock="Right" Width="120" Style="{StaticResource Block}"><TextBlock Text="Right: thuộc tính" TextWrapping="Wrap" /></Border>
+                        <Border Style="{StaticResource Block}" Background="White">
+                            <TextBlock Text="Con cuối: viewport" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                    </DockPanel>
+                </Border>
+            </DockPanel>
+
+            <!-- 4b. Left khai báo trước Top -->
+            <DockPanel Margin="8,0,0,0">
+                <TextBlock DockPanel.Dock="Top" Text="4b. Left → Top → Bottom → Right → (con cuối)" Style="{StaticResource Caption}" />
+                <Border Style="{StaticResource Container}">
+                    <DockPanel LastChildFill="True">
+                        <Border DockPanel.Dock="Left" Width="120" Style="{StaticResource Block}"><TextBlock Text="Left: cây mô hình – cao hết cửa sổ" TextWrapping="Wrap" /></Border>
+                        <Border DockPanel.Dock="Top" Style="{StaticResource Block}"><TextBlock Text="Top: chỉ rộng phần còn lại" /></Border>
+                        <Border DockPanel.Dock="Bottom" Style="{StaticResource Block}"><TextBlock Text="Bottom" /></Border>
+                        <Border DockPanel.Dock="Right" Width="120" Style="{StaticResource Block}"><TextBlock Text="Right" /></Border>
+                        <Border Style="{StaticResource Block}" Background="White">
+                            <TextBlock Text="Con cuối: viewport" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                    </DockPanel>
+                </Border>
+            </DockPanel>
+        </UniformGrid>
+    </DockPanel>
+</Page>

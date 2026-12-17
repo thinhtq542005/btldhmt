@@ -1,0 +1,371 @@
+<!--
+    Học phần  : Đồ họa máy tính (Computer Graphics)
+    Bài       : Lab 03 (Buổi 3) – Đồ họa vector 2D, màu sắc và Brush
+    Tệp       : MainWindow.xaml
+    Giảng viên: ThS. Nguyễn Văn Hải – hainv1@huce.edu.vn
+    Đơn vị    : NCM Tin học Xây dựng – Trường Đại học Xây dựng Hà Nội (HUCE)
+-->
+<Window x:Class="Lab03_Vector2D.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Lab 03 – Đồ họa vector 2D: Window–Viewport, Shape/Geometry, Bézier, Hit testing, Màu và Brush"
+        Width="1250" Height="800" WindowStartupLocation="CenterScreen" FontSize="14"
+        Loaded="Window_Loaded">
+
+    <Window.Resources>
+        <Style x:Key="PanelTitle" TargetType="TextBlock">
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Margin" Value="0,8,0,4" />
+        </Style>
+        <Style x:Key="Hint" TargetType="TextBlock">
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="Foreground" Value="DimGray" />
+            <Setter Property="Margin" Value="0,0,0,8" />
+        </Style>
+        <Style x:Key="LogBox" TargetType="TextBox">
+            <Setter Property="IsReadOnly" Value="True" />
+            <Setter Property="FontFamily" Value="Consolas" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="VerticalScrollBarVisibility" Value="Auto" />
+        </Style>
+    </Window.Resources>
+
+    <TabControl Margin="6">
+
+        <!-- =============================================================== -->
+        <!-- TAB 1. HỆ TỌA ĐỘ 2D – WINDOW–VIEWPORT, ZOOM/PAN                 -->
+        <!-- =============================================================== -->
+        <TabItem Header="1. Window–Viewport">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Left" Width="300" Margin="10">
+                    <TextBlock Style="{StaticResource PanelTitle}" Text="Mặt bằng lưới trục (đơn vị mm)" />
+                    <TextBlock Style="{StaticResource Hint}"
+                               Text="Lăn chuột: zoom tại vị trí con trỏ. Giữ chuột phải (hoặc chuột giữa) và kéo: pan. Nét vẽ và cỡ chữ không đổi khi zoom vì tọa độ được tính lại bằng ViewportMapper." />
+                    <Button Content="Zoom Extents (vừa khung nhìn)" Margin="0,0,0,6" Click="BtnZoomExtents_Click" />
+                    <TextBlock Style="{StaticResource PanelTitle}" Text="Tọa độ con trỏ" />
+                    <TextBlock x:Name="TxtCursor" FontFamily="Consolas" Text="–" />
+                    <TextBlock Style="{StaticResource PanelTitle}" Text="Thông số ánh xạ" />
+                    <TextBox x:Name="TxtViewportInfo" Style="{StaticResource LogBox}" Height="300" />
+                </StackPanel>
+                <Border BorderBrush="Gray" BorderThickness="1" Margin="0,10,10,10">
+                    <Canvas x:Name="PlanCanvas" Background="White" ClipToBounds="True"
+                            SizeChanged="PlanCanvas_SizeChanged"
+                            MouseWheel="PlanCanvas_MouseWheel"
+                            MouseDown="PlanCanvas_MouseDown"
+                            MouseMove="PlanCanvas_MouseMove"
+                            MouseUp="PlanCanvas_MouseUp" />
+                </Border>
+            </DockPanel>
+        </TabItem>
+
+        <!-- =============================================================== -->
+        <!-- TAB 2. SHAPE, PATH, GEOMETRY, FILLRULE VÀ HIT TESTING           -->
+        <!-- =============================================================== -->
+        <TabItem Header="2. Shape, Geometry, Hit testing">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Left" Width="300" Margin="10">
+                    <TextBlock Style="{StaticResource PanelTitle}" Text="Quy tắc tô (FillRule)" />
+                    <ComboBox x:Name="CboFillRule" SelectedIndex="0" SelectionChanged="CboFillRule_SelectionChanged">
+                        <ComboBoxItem Content="EvenOdd – chẵn lẻ (mặc định)" />
+                        <ComboBoxItem Content="Nonzero – khác không" />
+                    </ComboBox>
+                    <TextBlock Style="{StaticResource Hint}" Margin="0,4,0,8"
+                               Text="Áp dụng cho Polygon ngôi sao và GeometryGroup hai đường tròn." />
+                    <CheckBox x:Name="ChkTolerance" Content="Dung sai chọn đường mảnh 6 px" IsChecked="True" Margin="0,0,0,8" />
+                    <TextBlock Style="{StaticResource PanelTitle}" Text="Hướng dẫn" />
+                    <TextBlock Style="{StaticResource Hint}"
+                               Text="Nhấp chuột lên một hình: chương trình gọi VisualTreeHelper.HitTest, tô đỏ hình được chọn và in thông tin. Nhấp vào tâm ngôi sao để so sánh số lần cắt (EvenOdd) và chỉ số cuốn (Nonzero)." />
+                    <TextBlock Style="{StaticResource PanelTitle}" Text="Kết quả hit testing" />
+                    <TextBox x:Name="TxtHitLog" Style="{StaticResource LogBox}" Height="330" />
+                </StackPanel>
+
+                <Border BorderBrush="Gray" BorderThickness="1" Margin="0,10,10,10" Background="White">
+                    <Viewbox Stretch="Uniform">
+                        <!-- Các Shape khai báo bằng XAML: mỗi Shape là một UIElement có Fill, Stroke, sự kiện chuột -->
+                        <Canvas x:Name="ShapesCanvas" Width="820" Height="470" Background="White"
+                                MouseLeftButtonDown="ShapesCanvas_MouseLeftButtonDown">
+
+                            <!-- Line: hai điểm đầu – cuối -->
+                            <Line x:Name="ShpLine" Tag="Line – đoạn thẳng (X1, Y1, X2, Y2)"
+                                  X1="30" Y1="40" X2="300" Y2="60" Stroke="Black" StrokeThickness="1.5" />
+
+                            <!-- Rectangle: vị trí đặt bằng Canvas.Left / Canvas.Top -->
+                            <Rectangle x:Name="ShpRect" Tag="Rectangle – tiết diện cột 400×400"
+                                       Canvas.Left="30" Canvas.Top="90" Width="120" Height="120"
+                                       Fill="#BDBDBD" Stroke="Black" StrokeThickness="2" />
+
+                            <!-- Ellipse: Width = Height → đường tròn -->
+                            <Ellipse x:Name="ShpEllipse" Tag="Ellipse – cột tròn D600"
+                                     Canvas.Left="180" Canvas.Top="90" Width="120" Height="120"
+                                     Fill="#90CAF9" Stroke="#003366" StrokeThickness="2" />
+
+                            <!-- Polyline: đường gấp khúc hở, không tô -->
+                            <Polyline x:Name="ShpPolyline" Tag="Polyline – đường gấp khúc hở"
+                                      Points="30,300 90,240 150,300 210,240 270,300"
+                                      Stroke="#2E7D32" StrokeThickness="3" StrokeLineJoin="Round" />
+
+                            <!-- Polygon: đa giác kín; ngôi sao 5 cánh tự cắt → thấy rõ khác biệt FillRule -->
+                            <Polygon x:Name="ShpStar" Tag="Polygon – ngôi sao 5 cánh (tự cắt)"
+                                     Points="480,40 544.7,239 375.4,116 584.6,116 415.3,239"
+                                     Fill="#F5B041" Stroke="#E07A1F" StrokeThickness="2" FillRule="EvenOdd" />
+
+                            <!-- Path + GeometryGroup: hai đường tròn đồng tâm cùng chiều -->
+                            <Path x:Name="ShpRing" Tag="Path + GeometryGroup – hai đường tròn đồng tâm"
+                                  Fill="#A5D6A7" Stroke="#2E7D32" StrokeThickness="2">
+                                <Path.Data>
+                                    <GeometryGroup x:Name="RingGroup" FillRule="EvenOdd">
+                                        <EllipseGeometry Center="710,140" RadiusX="85" RadiusY="85" />
+                                        <EllipseGeometry Center="710,140" RadiusX="45" RadiusY="45" />
+                                    </GeometryGroup>
+                                </Path.Data>
+                            </Path>
+
+                            <!-- Path + PathGeometry tường minh: tiết diện thép chữ I -->
+                            <Path x:Name="ShpISection" Tag="Path + PathGeometry – tiết diện thép chữ I"
+                                  Fill="#B0BEC5" Stroke="Black" StrokeThickness="2">
+                                <Path.Data>
+                                    <PathGeometry>
+                                        <PathFigure StartPoint="590,270" IsClosed="True" IsFilled="True">
+                                            <PolyLineSegment Points="710,270 710,286 656,286 656,414 710,414 710,430
+                                                                     590,430 590,414 644,414 644,286 590,286" />
+                                        </PathFigure>
+                                    </PathGeometry>
+                                </Path.Data>
+                            </Path>
+
+                            <!-- Path markup syntax (mini-language): Q = Bézier bậc 2, A = cung elip -->
+                            <Path x:Name="ShpCurves" Tag="Path (mini-language) – Q: Bézier bậc 2, A: cung"
+                                  Data="M 30,440 Q 150,330 270,440 M 330,440 A 90,70 0 0 1 510,440"
+                                  Stroke="#6A1B9A" StrokeThickness="3" />
+
+                            <!-- Nhãn: IsHitTestVisible="False" để không cản hit testing -->
+                            <TextBlock Canvas.Left="310" Canvas.Top="45" Text="Line" IsHitTestVisible="False" />
+                            <TextBlock Canvas.Left="30" Canvas.Top="215" Text="Rectangle" IsHitTestVisible="False" />
+                            <TextBlock Canvas.Left="180" Canvas.Top="215" Text="Ellipse" IsHitTestVisible="False" />
+                            <TextBlock Canvas.Left="30" Canvas.Top="305" Text="Polyline" IsHitTestVisible="False" />
+                            <TextBlock Canvas.Left="440" Canvas.Top="250" Text="Polygon" IsHitTestVisible="False" />
+                            <TextBlock Canvas.Left="640" Canvas.Top="232" Text="GeometryGroup" IsHitTestVisible="False" />
+                            <TextBlock Canvas.Left="720" Canvas.Top="340" Text="PathGeometry" IsHitTestVisible="False" />
+                            <TextBlock Canvas.Left="200" Canvas.Top="345" Text="Q (Bézier)" IsHitTestVisible="False" />
+                            <TextBlock Canvas.Left="390" Canvas.Top="345" Text="A (cung)" IsHitTestVisible="False" />
+                        </Canvas>
+                    </Viewbox>
+                </Border>
+            </DockPanel>
+        </TabItem>
+
+        <!-- =============================================================== -->
+        <!-- TAB 3. ĐƯỜNG CONG BÉZIER – THUẬT TOÁN DE CASTELJAU               -->
+        <!-- =============================================================== -->
+        <TabItem Header="3. Bézier – de Casteljau">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Left" Width="300" Margin="10">
+                    <TextBlock Style="{StaticResource PanelTitle}" Text="Bậc đường cong" />
+                    <ComboBox x:Name="CboDegree" SelectedIndex="1" SelectionChanged="CboDegree_SelectionChanged">
+                        <ComboBoxItem Content="Bậc 2 – 3 điểm điều khiển" />
+                        <ComboBoxItem Content="Bậc 3 – 4 điểm điều khiển" />
+                    </ComboBox>
+
+                    <TextBlock Style="{StaticResource PanelTitle}" x:Name="TxtT" Text="Tham số t = 0,50" />
+                    <Slider x:Name="SldT" Minimum="0" Maximum="1" Value="0.5" TickFrequency="0.05"
+                            IsSnapToTickEnabled="False" ValueChanged="BezierOption_Changed" />
+
+                    <TextBlock Style="{StaticResource PanelTitle}" x:Name="TxtSegments" Text="Số đoạn xấp xỉ: 32" />
+                    <Slider x:Name="SldSegments" Minimum="2" Maximum="64" Value="32" TickFrequency="1"
+                            IsSnapToTickEnabled="True" ValueChanged="BezierOption_Changed" />
+
+                    <CheckBox x:Name="ChkConstruction" Content="Hiện các bước de Casteljau" IsChecked="True"
+                              Margin="0,8,0,4" Click="BezierOption_Click" />
+                    <CheckBox x:Name="ChkWpfBezier" Content="So sánh với BezierSegment của WPF" IsChecked="False"
+                              Margin="0,0,0,4" Click="BezierOption_Click" />
+                    <CheckBox x:Name="ChkSubdivide" Content="Chia đôi đường cong tại t" IsChecked="False"
+                              Margin="0,0,0,8" Click="BezierOption_Click" />
+
+                    <Button Content="Chạy t từ 0 đến 1" Margin="0,0,0,6" Click="BtnAnimate_Click" />
+                    <Button Content="Đặt lại điểm điều khiển" Margin="0,0,0,6" Click="BtnResetBezier_Click" />
+                    <Button Content="Ví dụ trên slide: P0(0;0) P1(2;4) P2(6;4) P3(8;0)" Margin="0,0,0,6" Click="BtnSlideExample_Click" />
+
+                    <TextBlock Style="{StaticResource Hint}"
+                               Text="Kéo các điểm P0, P1, ... bằng chuột trái để thay đổi hình dạng đường cong." />
+                    <TextBlock Style="{StaticResource PanelTitle}" Text="Các mức trung gian" />
+                    <TextBox x:Name="TxtBezierLog" Style="{StaticResource LogBox}" Height="230" />
+                </StackPanel>
+
+                <Border BorderBrush="Gray" BorderThickness="1" Margin="0,10,10,10">
+                    <Canvas x:Name="BezierCanvas" Background="White" ClipToBounds="True"
+                            SizeChanged="BezierCanvas_SizeChanged"
+                            MouseLeftButtonDown="BezierCanvas_MouseLeftButtonDown"
+                            MouseMove="BezierCanvas_MouseMove"
+                            MouseLeftButtonUp="BezierCanvas_MouseLeftButtonUp" />
+                </Border>
+            </DockPanel>
+        </TabItem>
+
+        <!-- =============================================================== -->
+        <!-- TAB 4. MÀU SẮC (RGB, HSV, ALPHA) VÀ CÁC LOẠI BRUSH               -->
+        <!-- =============================================================== -->
+        <TabItem Header="4. Màu sắc và Brush">
+            <DockPanel>
+                <ScrollViewer DockPanel.Dock="Left" Width="320" VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="10">
+                        <TextBlock Style="{StaticResource PanelTitle}" Text="RGB và kênh alpha (0–255)" />
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="28" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="44" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition /><RowDefinition /><RowDefinition /><RowDefinition />
+                            </Grid.RowDefinitions>
+                            <TextBlock Grid.Row="0" Text="R" Foreground="#C62828" FontWeight="Bold" VerticalAlignment="Center" />
+                            <Slider Grid.Row="0" Grid.Column="1" x:Name="SldR" Minimum="0" Maximum="255" Value="0"
+                                    IsSnapToTickEnabled="True" TickFrequency="1" ValueChanged="Rgb_Changed" Margin="0,4" />
+                            <TextBlock Grid.Row="0" Grid.Column="2" Text="{Binding Value, ElementName=SldR}" TextAlignment="Right" VerticalAlignment="Center" />
+
+                            <TextBlock Grid.Row="1" Text="G" Foreground="#2E7D32" FontWeight="Bold" VerticalAlignment="Center" />
+                            <Slider Grid.Row="1" Grid.Column="1" x:Name="SldG" Minimum="0" Maximum="255" Value="51"
+                                    IsSnapToTickEnabled="True" TickFrequency="1" ValueChanged="Rgb_Changed" Margin="0,4" />
+                            <TextBlock Grid.Row="1" Grid.Column="2" Text="{Binding Value, ElementName=SldG}" TextAlignment="Right" VerticalAlignment="Center" />
+
+                            <TextBlock Grid.Row="2" Text="B" Foreground="#1565C0" FontWeight="Bold" VerticalAlignment="Center" />
+                            <Slider Grid.Row="2" Grid.Column="1" x:Name="SldB" Minimum="0" Maximum="255" Value="102"
+                                    IsSnapToTickEnabled="True" TickFrequency="1" ValueChanged="Rgb_Changed" Margin="0,4" />
+                            <TextBlock Grid.Row="2" Grid.Column="2" Text="{Binding Value, ElementName=SldB}" TextAlignment="Right" VerticalAlignment="Center" />
+
+                            <TextBlock Grid.Row="3" Text="A" FontWeight="Bold" VerticalAlignment="Center" />
+                            <Slider Grid.Row="3" Grid.Column="1" x:Name="SldA" Minimum="0" Maximum="255" Value="128"
+                                    IsSnapToTickEnabled="True" TickFrequency="1" ValueChanged="Rgb_Changed" Margin="0,4" />
+                            <TextBlock Grid.Row="3" Grid.Column="2" Text="{Binding Value, ElementName=SldA}" TextAlignment="Right" VerticalAlignment="Center" />
+                        </Grid>
+
+                        <TextBlock Style="{StaticResource PanelTitle}" Text="HSV (H: 0–360°, S và V: 0–100 %)" />
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="28" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="44" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition /><RowDefinition /><RowDefinition />
+                            </Grid.RowDefinitions>
+                            <TextBlock Grid.Row="0" Text="H" FontWeight="Bold" VerticalAlignment="Center" />
+                            <Slider Grid.Row="0" Grid.Column="1" x:Name="SldH" Minimum="0" Maximum="360" Value="210"
+                                    IsSnapToTickEnabled="True" TickFrequency="1" ValueChanged="Hsv_Changed" Margin="0,4" />
+                            <TextBlock Grid.Row="0" Grid.Column="2" Text="{Binding Value, ElementName=SldH}" TextAlignment="Right" VerticalAlignment="Center" />
+
+                            <TextBlock Grid.Row="1" Text="S" FontWeight="Bold" VerticalAlignment="Center" />
+                            <Slider Grid.Row="1" Grid.Column="1" x:Name="SldS" Minimum="0" Maximum="100" Value="100"
+                                    IsSnapToTickEnabled="True" TickFrequency="1" ValueChanged="Hsv_Changed" Margin="0,4" />
+                            <TextBlock Grid.Row="1" Grid.Column="2" Text="{Binding Value, ElementName=SldS}" TextAlignment="Right" VerticalAlignment="Center" />
+
+                            <TextBlock Grid.Row="2" Text="V" FontWeight="Bold" VerticalAlignment="Center" />
+                            <Slider Grid.Row="2" Grid.Column="1" x:Name="SldV" Minimum="0" Maximum="100" Value="40"
+                                    IsSnapToTickEnabled="True" TickFrequency="1" ValueChanged="Hsv_Changed" Margin="0,4" />
+                            <TextBlock Grid.Row="2" Grid.Column="2" Text="{Binding Value, ElementName=SldV}" TextAlignment="Right" VerticalAlignment="Center" />
+                        </Grid>
+
+                        <TextBlock Style="{StaticResource PanelTitle}" Text="Màu nền khi trộn" />
+                        <ComboBox x:Name="CboBackground" SelectedIndex="0" SelectionChanged="CboBackground_SelectionChanged">
+                            <ComboBoxItem Content="Trắng (255, 255, 255)" />
+                            <ComboBoxItem Content="Xám bê tông (189, 189, 189)" />
+                            <ComboBoxItem Content="Đen (0, 0, 0)" />
+                        </ComboBox>
+
+                        <TextBlock Style="{StaticResource PanelTitle}" Text="Kết quả tính" />
+                        <TextBox x:Name="TxtColorLog" Style="{StaticResource LogBox}" Height="190" />
+                    </StackPanel>
+                </ScrollViewer>
+
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,10,10,10">
+                    <StackPanel>
+                        <!-- Trộn màu alpha: WPF tự trộn (trái) và kết quả tính bằng công thức (phải) -->
+                        <TextBlock Style="{StaticResource PanelTitle}" Text="Trộn màu alpha: C = α·Cf + (1 − α)·Cb" />
+                        <StackPanel Orientation="Horizontal">
+                            <StackPanel Margin="0,0,24,0">
+                                <Grid Width="220" Height="120">
+                                    <Rectangle x:Name="BlendBackground" Fill="White" Stroke="Gray" />
+                                    <Rectangle x:Name="BlendOverlay" Margin="40,20" Fill="#80003366" />
+                                </Grid>
+                                <TextBlock Text="(a) WPF trộn khi vẽ màu có alpha" Foreground="DimGray" />
+                            </StackPanel>
+                            <StackPanel>
+                                <Grid Width="220" Height="120">
+                                    <Rectangle x:Name="BlendBackground2" Fill="White" Stroke="Gray" />
+                                    <Rectangle x:Name="BlendComputed" Margin="40,20" Fill="#003366" />
+                                </Grid>
+                                <TextBlock Text="(b) Màu đục tính bằng ColorMath.BlendOver" Foreground="DimGray" />
+                            </StackPanel>
+                        </StackPanel>
+
+                        <TextBlock Style="{StaticResource PanelTitle}" Text="Các loại Brush" Margin="0,16,0,6" />
+                        <WrapPanel>
+                            <StackPanel Margin="0,0,16,12">
+                                <Rectangle x:Name="RectSolid" Width="200" Height="130" Stroke="Gray" Fill="#003366" />
+                                <TextBlock Text="SolidColorBrush" FontWeight="Bold" />
+                            </StackPanel>
+
+                            <StackPanel Margin="0,0,16,12">
+                                <Rectangle Width="200" Height="130" Stroke="Gray">
+                                    <Rectangle.Fill>
+                                        <!-- StartPoint/EndPoint tương đối (0–1) theo hộp bao của hình -->
+                                        <LinearGradientBrush x:Name="LinearBrush" StartPoint="0,0" EndPoint="1,1">
+                                            <GradientStop x:Name="LinearStop0" Color="#003366" Offset="0" />
+                                            <GradientStop Color="#90CAF9" Offset="0.5" />
+                                            <GradientStop Color="White" Offset="1" />
+                                        </LinearGradientBrush>
+                                    </Rectangle.Fill>
+                                </Rectangle>
+                                <TextBlock Text="LinearGradientBrush" FontWeight="Bold" />
+                            </StackPanel>
+
+                            <StackPanel Margin="0,0,16,12">
+                                <Rectangle Width="200" Height="130" Stroke="Gray">
+                                    <Rectangle.Fill>
+                                        <RadialGradientBrush GradientOrigin="0.3,0.3" Center="0.5,0.5" RadiusX="0.6" RadiusY="0.6">
+                                            <GradientStop Color="White" Offset="0" />
+                                            <GradientStop x:Name="RadialStop1" Color="#003366" Offset="1" />
+                                        </RadialGradientBrush>
+                                    </Rectangle.Fill>
+                                </Rectangle>
+                                <TextBlock Text="RadialGradientBrush" FontWeight="Bold" />
+                            </StackPanel>
+
+                            <StackPanel Margin="0,0,16,12">
+                                <Rectangle x:Name="RectImage" Width="200" Height="130" Stroke="Gray" />
+                                <TextBlock Text="ImageBrush (TileMode = Tile)" FontWeight="Bold" />
+                            </StackPanel>
+
+                            <StackPanel Margin="0,0,16,12">
+                                <!-- Nguồn của VisualBrush: một phần tử giao diện "sống" -->
+                                <Border x:Name="VisualSource" Width="200" Height="60" BorderBrush="#003366" BorderThickness="2"
+                                        Background="#E8EEF6" Margin="0,0,0,4">
+                                    <TextBlock x:Name="VisualSourceText" Text="C1 – 400×400" FontSize="22" FontWeight="Bold"
+                                               Foreground="#003366" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Border>
+                                <Rectangle Width="200" Height="66" Stroke="Gray">
+                                    <Rectangle.Fill>
+                                        <VisualBrush Visual="{Binding ElementName=VisualSource}" Stretch="Fill">
+                                            <VisualBrush.RelativeTransform>
+                                                <!-- Lật theo trục y quanh tâm hình → hiệu ứng phản chiếu -->
+                                                <ScaleTransform ScaleX="1" ScaleY="-1" CenterX="0.5" CenterY="0.5" />
+                                            </VisualBrush.RelativeTransform>
+                                        </VisualBrush>
+                                    </Rectangle.Fill>
+                                    <Rectangle.OpacityMask>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                            <GradientStop Color="#A0000000" Offset="0" />
+                                            <GradientStop Color="#00000000" Offset="1" />
+                                        </LinearGradientBrush>
+                                    </Rectangle.OpacityMask>
+                                </Rectangle>
+                                <TextBlock Text="VisualBrush (phản chiếu)" FontWeight="Bold" />
+                            </StackPanel>
+                        </WrapPanel>
+                    </StackPanel>
+                </ScrollViewer>
+            </DockPanel>
+        </TabItem>
+    </TabControl>
+</Window>

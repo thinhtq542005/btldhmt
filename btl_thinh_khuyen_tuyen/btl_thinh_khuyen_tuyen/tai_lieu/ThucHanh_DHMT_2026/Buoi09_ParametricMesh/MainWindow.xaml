@@ -1,0 +1,192 @@
+<!--
+    Học phần  : Đồ họa máy tính (Computer Graphics)
+    Bài       : Lab 09 (Buổi 9) – Lưới đa giác và thuộc tính đỉnh
+    Tệp       : MainWindow.xaml
+    Giảng viên: ThS. Nguyễn Văn Hải – hainv1@huce.edu.vn
+    Đơn vị    : NCM Tin học Xây dựng – Trường Đại học Xây dựng Hà Nội (HUCE)
+-->
+<Window x:Class="Lab09_ParametricMesh.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Lab 09 – Lưới đa giác và thuộc tính đỉnh" Width="1320" Height="820"
+        FontFamily="Segoe UI" FontSize="13" WindowStartupLocation="CenterScreen">
+    <Window.Resources>
+        <Style TargetType="CheckBox">
+            <Setter Property="Margin" Value="0,3" />
+        </Style>
+        <Style TargetType="Button">
+            <Setter Property="Height" Value="28" />
+            <Setter Property="Margin" Value="0,3" />
+        </Style>
+        <Style x:Key="Field" TargetType="TextBox">
+            <Setter Property="FontFamily" Value="Consolas" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="AcceptsReturn" Value="True" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="VerticalScrollBarVisibility" Value="Auto" />
+            <Setter Property="Height" Value="58" />
+        </Style>
+    </Window.Resources>
+
+    <TabControl Margin="6">
+
+        <!-- =========================================================== TAB 1: GRAPHICSBASICS3D -->
+        <TabItem Header="1. GraphicsBasics3D – đỉnh, tam giác, winding">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="330" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="360" />
+                </Grid.ColumnDefinitions>
+
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="8">
+                        <TextBlock Text="MẪU" Style="{StaticResource Head}" />
+                        <UniformGrid Columns="3">
+                            <Button Content="1 tam giác" Margin="0,0,3,0" Click="SampleTriangle_Click" />
+                            <Button Content="Hình vuông" Margin="0,0,3,0" Click="SampleQuad_Click" />
+                            <Button Content="Hộp 8 đỉnh" Click="SampleBox8_Click" />
+                        </UniformGrid>
+
+                        <TextBlock Text="Positions (x,y,z cách nhau dấu cách)" Style="{StaticResource Head}" />
+                        <TextBox x:Name="TxtPositions" Style="{StaticResource Field}" />
+                        <TextBlock Text="TriangleIndices (3 số = 1 tam giác)" Style="{StaticResource Head}" />
+                        <TextBox x:Name="TxtIndices" Style="{StaticResource Field}" Height="40" />
+                        <TextBlock Text="Normals (để trống: WPF tự tính)" Style="{StaticResource Head}" />
+                        <TextBox x:Name="TxtNormals" Style="{StaticResource Field}" />
+                        <TextBlock Text="TextureCoordinates (u,v)" Style="{StaticResource Head}" />
+                        <TextBox x:Name="TxtUV" Style="{StaticResource Field}" Height="40" />
+
+                        <Button Content="Áp dụng" FontWeight="SemiBold" Margin="0,8,0,3" Click="ApplyBasics_Click" />
+                        <Button Content="Đảo chiều cuốn (đổi chỗ đỉnh 2 và 3)" Click="FlipWinding_Click" />
+
+                        <TextBlock Text="HIỂN THỊ" Style="{StaticResource Head}" />
+                        <CheckBox x:Name="ChkBack1" Content="BackMaterial màu đỏ (mặt sau)" Checked="Basics_Changed" Unchecked="Basics_Changed" />
+                        <CheckBox x:Name="ChkNormals1" Content="Pháp tuyến đỉnh" IsChecked="True" Checked="Basics_Changed" Unchecked="Basics_Changed" />
+                        <CheckBox x:Name="ChkWire1" Content="Khung dây (wireframe)" IsChecked="True" Checked="Basics_Changed" Unchecked="Basics_Changed" />
+                        <CheckBox x:Name="ChkTex1" Content="Texture caro theo UV" Checked="Basics_Changed" Unchecked="Basics_Changed" />
+                    </StackPanel>
+                </ScrollViewer>
+
+                <Border Grid.Column="1" Margin="6" BorderBrush="#D0D5DD" BorderThickness="1" Background="White">
+                    <Grid>
+                        <Viewport3D x:Name="View1" ClipToBounds="True" />
+                        <Border x:Name="Overlay1" Background="Transparent" />
+                        <TextBlock Margin="10,6" VerticalAlignment="Top" IsHitTestVisible="False" Foreground="#5F6368"
+                                   Text="Kéo chuột trái: xoay · Con lăn: zoom · X đỏ, Y lục, Z lam" />
+                    </Grid>
+                </Border>
+
+                <DockPanel Grid.Column="2" Margin="0,6,6,6">
+                    <TextBlock DockPanel.Dock="Top" Text="KIỂM TRA LƯỚI" Style="{StaticResource Head}" Margin="0,0,0,4" />
+                    <TextBox x:Name="TxtLog1" Style="{StaticResource Log}" />
+                </DockPanel>
+            </Grid>
+        </TabItem>
+
+        <!-- =========================================================== TAB 2: PARAMETRICMESH -->
+        <TabItem Header="2. ParametricMesh – khối tham số">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="300" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="360" />
+                </Grid.ColumnDefinitions>
+
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="8">
+                        <TextBlock Text="KHỐI (lớp con của Shape3D)" Style="{StaticResource Head}" />
+                        <ComboBox x:Name="CmbShape" SelectedIndex="1" SelectionChanged="Shape_Changed">
+                            <ComboBoxItem Content="Hộp – BoxShape" />
+                            <ComboBoxItem Content="Trụ – CylinderShape" />
+                            <ComboBoxItem Content="Nón – ConeShape" />
+                            <ComboBoxItem Content="Cầu – SphereShape" />
+                            <ComboBoxItem Content="Ô sàn – SlabShape" />
+                        </ComboBox>
+
+                        <TextBlock Text="{Binding Value, ElementName=SegS, StringFormat='Segments (chu vi) = {0:0}'}" Style="{StaticResource Head}" />
+                        <Slider x:Name="SegS" Minimum="3" Maximum="64" Value="12" TickFrequency="1" IsSnapToTickEnabled="True" ValueChanged="Shape_Changed" />
+                        <TextBlock Text="{Binding Value, ElementName=StackS, StringFormat='Stacks (vĩ tuyến, cầu) = {0:0}'}" />
+                        <Slider x:Name="StackS" Minimum="2" Maximum="32" Value="8" TickFrequency="1" IsSnapToTickEnabled="True" ValueChanged="Shape_Changed" />
+
+                        <TextBlock Text="PHÁP TUYẾN" Style="{StaticResource Head}" />
+                        <CheckBox x:Name="ChkSmooth" Content="Cạnh mềm (smooth) – đỉnh dùng chung" IsChecked="True" Checked="Shape_Changed" Unchecked="Shape_Changed" />
+
+                        <TextBlock Text="HIỂN THỊ" Style="{StaticResource Head}" />
+                        <CheckBox x:Name="ChkNormals2" Content="Pháp tuyến đỉnh" Checked="Shape_Changed" Unchecked="Shape_Changed" />
+                        <CheckBox x:Name="ChkWire2" Content="Khung dây" IsChecked="True" Checked="Shape_Changed" Unchecked="Shape_Changed" />
+                        <CheckBox x:Name="ChkTex2" Content="Texture caro theo UV" Checked="Shape_Changed" Unchecked="Shape_Changed" />
+                        <CheckBox x:Name="ChkBack2" Content="BackMaterial màu đỏ" Checked="Shape_Changed" Unchecked="Shape_Changed" />
+                        <TextBlock Margin="0,10,0,0" TextWrapping="Wrap" Foreground="#5F6368"
+                                   Text="Thử: hộp bật cạnh mềm (8 đỉnh) – vì sao hộp trông như bị phồng? Trụ tắt cạnh mềm – lăng trụ đa giác." />
+                    </StackPanel>
+                </ScrollViewer>
+
+                <Border Grid.Column="1" Margin="6" BorderBrush="#D0D5DD" BorderThickness="1" Background="White">
+                    <Grid>
+                        <Viewport3D x:Name="View2" ClipToBounds="True" />
+                        <Border x:Name="Overlay2" Background="Transparent" />
+                        <TextBlock x:Name="Hud2" Margin="10,6" VerticalAlignment="Top" IsHitTestVisible="False" Foreground="#5F6368" />
+                    </Grid>
+                </Border>
+
+                <DockPanel Grid.Column="2" Margin="0,6,6,6">
+                    <TextBlock DockPanel.Dock="Top" Text="THỐNG KÊ" Style="{StaticResource Head}" Margin="0,0,0,4" />
+                    <TextBox x:Name="TxtLog2" Style="{StaticResource Log}" />
+                </DockPanel>
+            </Grid>
+        </TabItem>
+
+        <!-- =========================================================== TAB 3: MẶT z = f(x, y) -->
+        <TabItem Header="3. Mặt z = f(x, y) và bản đồ màu">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="300" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="360" />
+                </Grid.ColumnDefinitions>
+
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="8">
+                        <TextBlock Text="HÀM" Style="{StaticResource Head}" />
+                        <ComboBox x:Name="CmbFunc" SelectedIndex="0" SelectionChanged="Surface_Changed">
+                            <ComboBoxItem Content="Độ võng bản sàn (Navier, số hạng đầu)" />
+                            <ComboBoxItem Content="Mái vỏ hypar z = (x² − y²)/c" />
+                            <ComboBoxItem Content="Phễu lún nền (Gauss)" />
+                            <ComboBoxItem Content="Sóng z = 0,5·sin x·cos y" />
+                        </ComboBox>
+                        <TextBlock Text="{Binding Value, ElementName=GridS, StringFormat='Lưới N × N, N = {0:0}'}" Style="{StaticResource Head}" />
+                        <Slider x:Name="GridS" Minimum="4" Maximum="80" Value="24" TickFrequency="1" IsSnapToTickEnabled="True" ValueChanged="Surface_Changed" />
+                        <TextBlock Text="{Binding Value, ElementName=ScaleS, StringFormat='Phóng đại z × {0:0.0}'}" />
+                        <Slider x:Name="ScaleS" Minimum="0.5" Maximum="10" Value="1" ValueChanged="Surface_Changed" />
+
+                        <TextBlock Text="HIỂN THỊ" Style="{StaticResource Head}" />
+                        <CheckBox x:Name="ChkMap" Content="Bản đồ màu theo z (tọa độ u)" IsChecked="True" Checked="Surface_Changed" Unchecked="Surface_Changed" />
+                        <CheckBox x:Name="ChkAnalytic" Content="Pháp tuyến giải tích (bỏ chọn: trung bình mặt kề)" IsChecked="True" Checked="Surface_Changed" Unchecked="Surface_Changed" />
+                        <CheckBox x:Name="ChkWire3" Content="Khung dây" Checked="Surface_Changed" Unchecked="Surface_Changed" />
+                        <CheckBox x:Name="ChkNormals3" Content="Pháp tuyến đỉnh" Checked="Surface_Changed" Unchecked="Surface_Changed" />
+
+                        <TextBlock Text="CHÚ GIẢI" Style="{StaticResource Head}" />
+                        <Border x:Name="Legend" Height="16" CornerRadius="2" />
+                        <Grid>
+                            <TextBlock x:Name="TxtZMin" HorizontalAlignment="Left" Foreground="#5F6368" />
+                            <TextBlock x:Name="TxtZMax" HorizontalAlignment="Right" Foreground="#5F6368" />
+                        </Grid>
+                    </StackPanel>
+                </ScrollViewer>
+
+                <Border Grid.Column="1" Margin="6" BorderBrush="#D0D5DD" BorderThickness="1" Background="White">
+                    <Grid>
+                        <Viewport3D x:Name="View3" ClipToBounds="True" />
+                        <Border x:Name="Overlay3" Background="Transparent" />
+                    </Grid>
+                </Border>
+
+                <DockPanel Grid.Column="2" Margin="0,6,6,6">
+                    <TextBlock DockPanel.Dock="Top" Text="THÔNG TIN" Style="{StaticResource Head}" Margin="0,0,0,4" />
+                    <TextBox x:Name="TxtLog3" Style="{StaticResource Log}" />
+                </DockPanel>
+            </Grid>
+        </TabItem>
+    </TabControl>
+</Window>

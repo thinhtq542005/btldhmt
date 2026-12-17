@@ -1,0 +1,94 @@
+<!--
+    Học phần  : Đồ họa máy tính (Computer Graphics)
+    Bài       : Lab 06b (Buổi 6) – Ví dụ layout cơ bản của WPF
+    Tệp       : Pages/P02_StackPanel.xaml
+    Giảng viên: ThS. Nguyễn Văn Hải – hainv1@huce.edu.vn
+    Đơn vị    : NCM Tin học Xây dựng – Trường Đại học Xây dựng Hà Nội (HUCE)
+-->
+<!-- Ví dụ 2. StackPanel: xếp nối tiếp theo một phương, không xuống dòng. -->
+<Page xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:sys="clr-namespace:System;assembly=mscorlib" Title="StackPanel">
+    <DockPanel>
+        <StackPanel DockPanel.Dock="Top">
+            <TextBlock Text="StackPanel" Style="{StaticResource PageTitle}" />
+            <TextBlock Style="{StaticResource Note}"
+                       Text="Orientation = Vertical (mặc định) hoặc Horizontal. Theo phương xếp: mỗi con nhận đúng kích thước nó cần. Phương còn lại: con giãn đầy (Stretch). StackPanel không tự cuộn – nội dung dài bị cắt, cần bọc ScrollViewer." />
+        </StackPanel>
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="16" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <!-- 2a. Dọc: biểu mẫu nhãn – ô nhập -->
+            <StackPanel>
+                <TextBlock Text="2a. Vertical – biểu mẫu" Style="{StaticResource Caption}" />
+                <Border Style="{StaticResource Container}" Padding="8">
+                    <StackPanel>
+                        <TextBlock Text="Tên cấu kiện" />
+                        <TextBox Text="D1" Margin="0,2,0,8" />
+                        <TextBlock Text="Tiết diện (mm)" />
+                        <TextBox Text="300×600" Margin="0,2,0,8" />
+                        <TextBlock Text="Vật liệu" />
+                        <ComboBox SelectedIndex="1" Margin="0,2,0,8">
+                            <ComboBoxItem Content="B20" />
+                            <ComboBoxItem Content="B25" />
+                            <ComboBoxItem Content="B30" />
+                        </ComboBox>
+                        <Button Content="Áp dụng" HorizontalAlignment="Right" Padding="16,4" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <!-- 2b. Ngang: thanh công cụ -->
+            <StackPanel Grid.Column="2">
+                <TextBlock Text="2b. Horizontal – thanh công cụ" Style="{StaticResource Caption}" />
+                <Border Style="{StaticResource Container}" Padding="4">
+                    <StackPanel Orientation="Horizontal">
+                        <Button Content="Chọn" Width="64" Height="40" Margin="0,0,4,0" />
+                        <Button Content="Cột" Width="64" Height="40" Margin="0,0,4,0" />
+                        <Button Content="Dầm" Width="64" Height="40" Margin="0,0,4,0" />
+                        <Button Content="Sàn" Width="64" Height="40" />
+                    </StackPanel>
+                </Border>
+                <TextBlock Style="{StaticResource Note}" Margin="0,8,0,0"
+                           Text="WPF .NET 8 chưa có thuộc tính Spacing cho StackPanel → khoảng cách giữa nút dùng Margin của từng nút (tương ứng Gap của auto layout trong Figma)." />
+            </StackPanel>
+
+            <!-- 2c. Danh sách dài: phải có ScrollViewer -->
+            <DockPanel Grid.Row="1" Grid.ColumnSpan="3" Margin="0,8,0,0">
+                <TextBlock DockPanel.Dock="Top" Text="2c. 40 dòng trong StackPanel bọc ScrollViewer (kéo hẹp cửa sổ theo chiều cao để thấy thanh cuộn)" Style="{StaticResource Caption}" />
+                <Border Style="{StaticResource Container}">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <ItemsControl>
+                            <!-- ItemsControl mặc định dùng StackPanel dọc làm ItemsPanel -->
+                            <ItemsControl.ItemsSource>
+                                <x:Array Type="{x:Type sys:String}">
+                                    <sys:String>C1 – 400×400</sys:String><sys:String>C2 – 400×400</sys:String><sys:String>C3 – 400×400</sys:String>
+                                    <sys:String>C4 – 400×400</sys:String><sys:String>C5 – 400×400</sys:String><sys:String>C6 – 400×400</sys:String>
+                                    <sys:String>C7 – 400×400</sys:String><sys:String>C8 – 400×400</sys:String><sys:String>C9 – 400×400</sys:String>
+                                    <sys:String>C10 – 400×400</sys:String><sys:String>C11 – 400×400</sys:String><sys:String>C12 – 400×400</sys:String>
+                                    <sys:String>D1 – 300×600</sys:String><sys:String>D2 – 300×600</sys:String><sys:String>D3 – 300×600</sys:String>
+                                    <sys:String>D4 – 300×600</sys:String><sys:String>D5 – 300×600</sys:String><sys:String>D6 – 300×600</sys:String>
+                                    <sys:String>D7 – 300×600</sys:String><sys:String>D8 – 300×600</sys:String><sys:String>D9 – 300×600</sys:String>
+                                    <sys:String>D10 – 300×600</sys:String><sys:String>D11 – 300×600</sys:String><sys:String>D12 – 300×600</sys:String>
+                                    <sys:String>D13 – 300×600</sys:String><sys:String>D14 – 300×600</sys:String><sys:String>D15 – 300×600</sys:String>
+                                    <sys:String>D16 – 300×600</sys:String><sys:String>D17 – 300×600</sys:String><sys:String>S1 – dày 150</sys:String>
+                                    <sys:String>S2 – dày 150</sys:String><sys:String>S3 – dày 150</sys:String><sys:String>S4 – dày 150</sys:String>
+                                    <sys:String>S5 – dày 150</sys:String><sys:String>S6 – dày 150</sys:String><sys:String>V1 – vách 200</sys:String>
+                                    <sys:String>V2 – vách 200</sys:String><sys:String>V3 – vách 200</sys:String><sys:String>V4 – vách 200</sys:String>
+                                    <sys:String>V5 – vách 200</sys:String>
+                                </x:Array>
+                            </ItemsControl.ItemsSource>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </Border>
+            </DockPanel>
+        </Grid>
+    </DockPanel>
+</Page>

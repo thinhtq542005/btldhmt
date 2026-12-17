@@ -1,0 +1,72 @@
+<!--
+    Học phần  : Đồ họa máy tính (Computer Graphics)
+    Bài       : Lab 06b (Buổi 6) – Ví dụ layout cơ bản của WPF
+    Tệp       : Pages/P01_MarginPaddingAlignment.xaml
+    Giảng viên: ThS. Nguyễn Văn Hải – hainv1@huce.edu.vn
+    Đơn vị    : NCM Tin học Xây dựng – Trường Đại học Xây dựng Hà Nội (HUCE)
+-->
+<!-- Ví dụ 1. Margin (ngoài viền), Padding (trong viền), HorizontalAlignment / VerticalAlignment.
+     Trang không có code-behind: toàn bộ là XAML. -->
+<Page xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Margin, Padding, Alignment">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+            <TextBlock Text="Margin, Padding, Alignment" Style="{StaticResource PageTitle}" />
+            <TextBlock Style="{StaticResource Note}"
+                       Text="Margin: khoảng trống BÊN NGOÀI viền phần tử. Padding: khoảng trống BÊN TRONG, giữa viền và nội dung (chỉ có ở Border, Control). Thứ tự 4 giá trị: trái, trên, phải, dưới." />
+
+            <!-- 1a. So sánh Margin và Padding: cùng một Border, đổi từng thuộc tính -->
+            <TextBlock Text="1a. Margin và Padding" Style="{StaticResource Caption}" />
+            <WrapPanel>
+                <Border Style="{StaticResource Container}" Margin="0,0,16,0">
+                    <Border Background="{StaticResource PrimarySoft}" BorderBrush="{StaticResource Primary}" BorderThickness="1">
+                        <TextBlock Text="Margin 0, Padding 0" Background="White" />
+                    </Border>
+                </Border>
+                <Border Style="{StaticResource Container}" Margin="0,0,16,0">
+                    <Border Margin="16" Background="{StaticResource PrimarySoft}" BorderBrush="{StaticResource Primary}" BorderThickness="1">
+                        <TextBlock Text="Margin 16" Background="White" />
+                    </Border>
+                </Border>
+                <Border Style="{StaticResource Container}" Margin="0,0,16,0">
+                    <Border Padding="16" Background="{StaticResource PrimarySoft}" BorderBrush="{StaticResource Primary}" BorderThickness="1">
+                        <TextBlock Text="Padding 16" Background="White" />
+                    </Border>
+                </Border>
+                <Border Style="{StaticResource Container}">
+                    <Border Margin="24,4,8,16" Background="{StaticResource PrimarySoft}" BorderBrush="{StaticResource Primary}" BorderThickness="1">
+                        <TextBlock Text="Margin 24,4,8,16 (trái, trên, phải, dưới)" Background="White" />
+                    </Border>
+                </Border>
+            </WrapPanel>
+
+            <!-- 1b. HorizontalAlignment: phần tử dùng ô được cấp thế nào -->
+            <TextBlock Text="1b. HorizontalAlignment trong một ô rộng 400" Style="{StaticResource Caption}" />
+            <Border Style="{StaticResource Container}" Width="400" HorizontalAlignment="Left">
+                <StackPanel>
+                    <Border Style="{StaticResource Block}" HorizontalAlignment="Stretch"><TextBlock Text="Stretch (mặc định): giãn đầy" /></Border>
+                    <Border Style="{StaticResource Block}" HorizontalAlignment="Left"><TextBlock Text="Left" /></Border>
+                    <Border Style="{StaticResource Block}" HorizontalAlignment="Center"><TextBlock Text="Center" /></Border>
+                    <Border Style="{StaticResource Block}" HorizontalAlignment="Right"><TextBlock Text="Right" /></Border>
+                    <Border Style="{StaticResource Block}" Width="200"><TextBlock Text="Width = 200 → không còn Stretch, tự canh giữa" /></Border>
+                </StackPanel>
+            </Border>
+
+            <!-- 1c. VerticalAlignment trong một hàng cao 120 -->
+            <TextBlock Text="1c. VerticalAlignment trong một hàng cao 120" Style="{StaticResource Caption}" />
+            <Border Style="{StaticResource Container}" Height="120" HorizontalAlignment="Left">
+                <StackPanel Orientation="Horizontal">
+                    <Border Style="{StaticResource Block}" VerticalAlignment="Stretch"><TextBlock Text="Stretch" /></Border>
+                    <Border Style="{StaticResource Block}" VerticalAlignment="Top"><TextBlock Text="Top" /></Border>
+                    <Border Style="{StaticResource Block}" VerticalAlignment="Center"><TextBlock Text="Center" /></Border>
+                    <Border Style="{StaticResource Block}" VerticalAlignment="Bottom"><TextBlock Text="Bottom" /></Border>
+                </StackPanel>
+            </Border>
+
+            <!-- 1d. MinWidth / MaxWidth: giới hạn khi Stretch -->
+            <TextBlock Text="1d. MinWidth, MaxWidth (kéo hẹp / giãn cửa sổ)" Style="{StaticResource Caption}" />
+            <Border Style="{StaticResource Block}" MinWidth="240" MaxWidth="600" HorizontalAlignment="Stretch">
+                <TextBlock Text="Stretch nhưng không nhỏ hơn 240 và không lớn hơn 600" />
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

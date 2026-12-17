@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>Lab11b_SanTuongTexture</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Chép cả thư mục Textures (ảnh + vatlieu.json) sang thư mục chạy bin\...\Textures -->
+    <None Include="Textures\**\*" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
