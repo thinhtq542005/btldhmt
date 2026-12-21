@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Thư viện lõi: KHÔNG tham chiếu WPF (không có UseWPF) – kiểm thử được không cần giao diện.
+       Nguồn: Lab 12–14 của ThS. Nguyễn Văn Hải (MiniProject3D.Core.csproj). -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>EtabsMini.Core</RootNamespace>
+  </PropertyGroup>
+</Project>
