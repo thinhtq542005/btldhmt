@@ -1,7 +1,7 @@
-// Học phần Đồ họa máy tính (HUCE) – Lab 12–14: MiniProject3D
+﻿// Học phần Đồ họa máy tính (HUCE) – Lab 12–14: MiniProject3D
 // Giảng viên: ThS. Nguyễn Văn Hải – hainv1@huce.edu.vn – NCM Tin học Xây dựng
 // Nguồn: Lab 12–14 của ThS. Nguyễn Văn Hải (Buoi12_14_MiniProject3D/MiniProject3D.Core/Commands/Commands.cs); đã chỉnh: đổi namespace MiniProject3D.Core -> EtabsMini.Core.
-// AI-assisted: Claude, 21/12/2026, sao chép từ bộ mẫu và đổi namespace (không sinh logic mới), đã sửa: chỉ namespace.
+// AI-assisted: Claude, 21/12/2026, sao chép từ bộ mẫu và đổi namespace (không sinh logic mới), đã sửa: namespace; 26/12/2026 thêm Last và Clear cho UndoStack (biết mô hình đã lưu hay chưa, xóa lịch sử khi mở tệp).
 namespace EtabsMini.Core;
 
 /// <summary>Command pattern: mỗi thao tác đổi mô hình biết tự thực hiện và tự hoàn tác.</summary>
@@ -44,6 +44,9 @@ public sealed class UndoStack
     private readonly Stack<IUndoableCommand> _undo = new(), _redo = new();
     public bool CanUndo => _undo.Count > 0;
     public bool CanRedo => _redo.Count > 0;
+    /// <summary>Lệnh gần nhất đã thực hiện (null nếu chưa có): so với mốc lúc lưu để biết mô hình có thay đổi chưa lưu.</summary>
+    public IUndoableCommand Last => _undo.Count > 0 ? _undo.Peek() : null;
+    public void Clear() { _undo.Clear(); _redo.Clear(); }
     public void Do(IUndoableCommand c) { c.Execute(); _undo.Push(c); _redo.Clear(); }
     public void Undo() { if (!CanUndo) return; var c = _undo.Pop(); c.Undo(); _redo.Push(c); }
     public void Redo() { if (!CanRedo) return; var c = _redo.Pop(); c.Execute(); _undo.Push(c); }

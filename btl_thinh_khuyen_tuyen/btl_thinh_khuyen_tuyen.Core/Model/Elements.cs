@@ -1,7 +1,7 @@
-// Học phần Đồ họa máy tính (HUCE) – Lab 12–14: MiniProject3D
+﻿// Học phần Đồ họa máy tính (HUCE) – Lab 12–14: MiniProject3D
 // Giảng viên: ThS. Nguyễn Văn Hải – hainv1@huce.edu.vn – NCM Tin học Xây dựng
 // Nguồn: Lab 12–14 của ThS. Nguyễn Văn Hải (Buoi12_14_MiniProject3D/MiniProject3D.Core/Model/Elements.cs); đã chỉnh: đổi namespace MiniProject3D.Core -> EtabsMini.Core.
-// AI-assisted: Claude, 21/12/2026, sao chép từ bộ mẫu và đổi namespace (không sinh logic mới), đã sửa: chỉ namespace.
+// AI-assisted: Claude, 21/12/2026, sao chép từ bộ mẫu và đổi namespace (không sinh logic mới), đã sửa: namespace; 26/12/2026 thêm Nodes/SetNode cho cấu kiện và lỗ mở (Openings) cho sàn.
 namespace EtabsMini.Core;
 
 /// <summary>Nút: điểm trong không gian mà cấu kiện tham chiếu tới. Hai cấu kiện gặp nhau dùng chung một nút.</summary>
@@ -45,6 +45,11 @@ public abstract class StructuralElement
     public abstract double Volume { get; }            // m³
     public abstract MeshData BuildMesh();             // sinh hình
 
+    /// <summary>Các nút mà cấu kiện tham chiếu (sàn không dùng nút nên rỗng). Mô hình dựa vào đây để đếm nút dùng chung.</summary>
+    public virtual IReadOnlyList<Node> Nodes => Array.Empty<Node>();
+    /// <summary>Thay nút thứ k (dùng khi hai nút trùng vị trí được nhập làm một).</summary>
+    public virtual void SetNode(int k, Node n) { }
+
     public double Weight => Volume * Material.Density;   // kg – viết một lần, đúng cho mọi lớp con
 }
 
@@ -57,6 +62,8 @@ public sealed class Column : StructuralElement
     public Column(Node i, Node j, ISection section) { I = i; J = j; Section = section; }
 
     public override string TypeName => "Cột";
+    public override IReadOnlyList<Node> Nodes => new[] { I, J };
+    public override void SetNode(int k, Node n) { if (k == 0) I = n; else J = n; }
     public double Length => (J.Position - I.Position).Length;
     public override double Volume => Section.Area * Length;
     public override MeshData BuildMesh()
@@ -77,15 +84,19 @@ public sealed class Beam : StructuralElement
     public Beam(Node i, Node j, ISection section) { I = i; J = j; Section = section; }
 
     public override string TypeName => "Dầm";
+    public override IReadOnlyList<Node> Nodes => new[] { I, J };
+    public override void SetNode(int k, Node n) { if (k == 0) I = n; else J = n; }
     public double Length => (J.Position - I.Position).Length;
     public override double Volume => Section.Area * Length;
     public override MeshData BuildMesh() => Extruder.Extrude(Section.Outline(), I.Position, J.Position);
 }
 
-/// <summary>Sàn: đường biên đa giác trên mặt bằng, cao độ mặt trên, chiều dày.</summary>
+/// <summary>Sàn: đường biên đa giác trên mặt bằng, cao độ mặt trên, chiều dày và các lỗ mở (thang, giếng trời).</summary>
 public sealed class Slab : StructuralElement
 {
     public List<P2> Boundary { get; }
+    /// <summary>Các lỗ mở: mỗi lỗ là một đa giác đơn nằm trong đường biên, không chồng lên nhau.</summary>
+    public List<List<P2>> Openings { get; } = new();
     public double Elevation { get; set; }
     public double Thickness { get; set; }
     public Slab(IEnumerable<P2> boundary, double elevation, double thickness)
@@ -97,7 +108,8 @@ public sealed class Slab : StructuralElement
     }
 
     public override string TypeName => "Sàn";
-    public double Area => Math.Abs(EarClipper.SignedArea(Boundary));
+    /// <summary>Diện tích đã trừ lỗ.</summary>
+    public double Area => Math.Abs(EarClipper.SignedArea(Boundary)) - Openings.Sum(o => Math.Abs(EarClipper.SignedArea(o)));
     public override double Volume => Area * Thickness;
-    public override MeshData BuildMesh() => Extruder.ExtrudeSlab(Boundary, Elevation, Thickness);
+    public override MeshData BuildMesh() => PolygonRegion.ExtrudeSlab(Boundary, Openings, Elevation, Thickness);
 }

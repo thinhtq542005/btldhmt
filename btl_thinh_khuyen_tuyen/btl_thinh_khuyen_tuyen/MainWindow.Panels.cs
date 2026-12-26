@@ -1,10 +1,11 @@
 ﻿// Học phần Đồ họa máy tính (HUCE) – BTL MiniProject Đề 1: ETABS
 // Sinh viên: [ĐIỀN HỌ TÊN – MSSV]
-// AI-assisted: Claude, 21/12/2026, sinh toàn bộ tệp (bảng điều khiển bên phải: chế độ, kiểu vẽ, Set Limits, thuộc tính, biến dạng), đã sửa/kiểm chứng: biên dịch thử với thư viện WPF tham chiếu; chạy thật do sinh viên kiểm trong Visual Studio.
+// AI-assisted: Claude, 21/12/2026, sinh toàn bộ tệp (bảng điều khiển bên phải: chế độ, kiểu vẽ, Set Limits, thuộc tính, biến dạng), đã sửa/kiểm chứng: biên dịch thử với thư viện WPF tham chiếu; chạy thật do sinh viên kiểm trong Visual Studio. 26/12/2026: thêm nhóm sao chép/di chuyển, chiều dày sàn/tường; danh sách tầng lấy theo mô hình.
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using EtabsMini.Core;
+using EtabsMini.Core.Drawing;
 
 namespace btl_thinh_khuyen_tuyen;
 
@@ -15,7 +16,7 @@ public partial class MainWindow
         var panel = new StackPanel();
 
         _rbModel = new RadioButton { Content = "Mô hình công trình (Extrude / Wireframe)", IsChecked = true, Margin = new Thickness(2) };
-        _rbDeform = new RadioButton { Content = "Biến dạng khung phẳng (DT1) + bản đồ màu (DT2)", Margin = new Thickness(2) };
+        _rbDeform = new RadioButton { Content = "Biến dạng khung phẳng, tô màu chuyển vị", Margin = new Thickness(2) };
         _rbModel.Checked += (_, _) => { if (_scene != null) SetMode(false); };
         _rbDeform.Checked += (_, _) => { if (_scene != null) SetMode(true); };
         panel.Children.Add(Group("Chế độ", _rbModel, _rbDeform));
@@ -28,6 +29,21 @@ public partial class MainWindow
     private StackPanel BuildModelPanel()
     {
         var p = new StackPanel();
+
+        _lblInfo = new TextBlock { TextWrapping = TextWrapping.Wrap, Margin = new Thickness(2), FontSize = 12 };
+        _tbB = Tb("300", 50); _tbH = Tb("300", 50); _tbT = Tb("120", 50);
+        _btnApplySection = Btn("Đổi tiết diện", OnApplySection, "Áp dụng B × H cho mọi cột/dầm đang chọn (một bước Undo)");
+        _btnApplyThickness = Btn("Đổi chiều dày", OnApplyThickness, "Áp dụng cho mọi sàn/tường đang chọn (một bước Undo)");
+        _btnFillHoles = Btn("Lấp lỗ sàn", OnFillHoles, "Bỏ mọi lỗ của các tấm sàn đang chọn");
+        p.Children.Add(Group("Thuộc tính cấu kiện đang chọn", _lblInfo,
+            Row(Lbl("Cột, dầm: B"), _tbB, Lbl("H"), _tbH, Lbl("mm"), _btnApplySection),
+            Row(Lbl("Sàn, tường: dày"), _tbT, Lbl("mm"), _btnApplyThickness, _btnFillHoles)));
+
+        _tbDx = Tb("6", 50); _tbDy = Tb("0", 50); _tbCount = Tb("1", 34);
+        p.Children.Add(Group("Sao chép / di chuyển vùng chọn",
+            Row(Lbl("dx"), _tbDx, Lbl("dy"), _tbDy, Lbl("m"), Btn("Bấm 2 điểm", (_, _) => SetTool(DrawTool.Measure), "Lấy dx, dy bằng cách bấm hai điểm trên mặt bằng")),
+            Row(Btn("Di chuyển", OnMove), Btn("Sao chép", OnCopy), Lbl("số bản"), _tbCount),
+            Row(Btn("Nhân lên mọi tầng", OnCopyToAllStories, "Sao chép vùng chọn sang các tầng còn lại; vị trí đã có cấu kiện giống hệt thì bỏ qua"))));
 
         _rbSolid = new RadioButton { Content = "Extrude (đùn tiết diện)", IsChecked = true, Margin = new Thickness(2), ToolTip = "Cột/dầm/sàn dạng khối đúng kích thước tiết diện" };
         _rbWire = new RadioButton { Content = "Wireframe (khung dây)", Margin = new Thickness(2), ToolTip = "Chỉ vẽ trục thanh và biên sàn" };
@@ -50,16 +66,12 @@ public partial class MainWindow
             var u = Lbl("m"); Grid.SetRow(u, r); Grid.SetColumn(u, 4); g.Children.Add(u);
         }
         FillLimitBoxes();
-        var story = Row(Lbl("Chỉ tầng:"), Btn("T1", (_, _) => OnStoryLimit(0)), Btn("T2", (_, _) => OnStoryLimit(1)), Btn("T3", (_, _) => OnStoryLimit(2)));
+        _cbLimitStory = new ComboBox { Width = 90, Margin = new Thickness(2) };
+        var story = Row(Lbl("Tầng:"), _cbLimitStory, Btn("Chỉ hiện tầng này", (_, _) => OnStoryLimit(_cbLimitStory.SelectedIndex)));
         p.Children.Add(Group("Giới hạn hiển thị (Set Limits)", _chkLimits, g,
             Row(Btn("Áp dụng", OnApplyLimits), Btn("Đặt lại (hiện tất cả)", OnResetLimits)), story,
             Lbl("Lọc đối tượng như ETABS: chỉ hiện cấu kiện nằm TRỌN trong hộp; cấu kiện nằm một phần bị ẩn hẳn, không bị cắt cụt.", false, 11)));
 
-        _lblInfo = new TextBlock { TextWrapping = TextWrapping.Wrap, Margin = new Thickness(2), FontSize = 12 };
-        _tbB = Tb("300", 55); _tbH = Tb("300", 55);
-        _btnApplySection = Btn("Đổi tiết diện", OnApplySection, "Áp dụng B × H cho mọi cột/dầm đang chọn (một bước Undo)");
-        p.Children.Add(Group("Thuộc tính cấu kiện đang chọn", _lblInfo,
-            Row(Lbl("B ="), _tbB, Lbl("mm   H ="), _tbH, Lbl("mm")), _btnApplySection));
         return p;
     }
 
@@ -68,8 +80,6 @@ public partial class MainWindow
         var p = new StackPanel();
 
         _cbFrame = new ComboBox { Margin = new Thickness(2) };
-        foreach (FramePlane f in _planes) _cbFrame.Items.Add(f.Label);
-        _cbFrame.SelectedIndex = Math.Min(1, _planes.Count - 1);
         _cbFrame.SelectionChanged += OnFrameChanged;
         p.Children.Add(Group("Khung phẳng (chọn theo trục lưới)", _cbFrame));
 
@@ -90,6 +100,20 @@ public partial class MainWindow
         _lblStats = new TextBlock { TextWrapping = TextWrapping.Wrap, Margin = new Thickness(2), FontSize = 12 };
         p.Children.Add(Group("Kết quả hiển thị", _lblStats));
         return p;
+    }
+
+    /// <summary>Nạp lại các danh sách chọn theo lưới và tầng hiện tại, giữ vị trí đang chọn nếu còn.</summary>
+    private void FillStructureLists()
+    {
+        static void Fill(ComboBox box, IEnumerable<string> items, int fallback)
+        {
+            int keep = box.SelectedIndex < 0 ? fallback : box.SelectedIndex;
+            box.Items.Clear(); foreach (string s in items) box.Items.Add(s);
+            box.SelectedIndex = Math.Min(keep, box.Items.Count - 1);
+        }
+        Fill(_cbLevel, _model.Stories.Select(s => FormattableString.Invariant($"{s.Name}  (+{s.Elevation:0.00} m)")), 0);
+        Fill(_cbLimitStory, _model.Stories.Select(s => s.Name), 0);
+        Fill(_cbFrame, _planes.Select(f => f.Label), 1);
     }
 
     private void FillLimitBoxes()

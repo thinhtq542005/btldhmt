@@ -17,6 +17,7 @@ public static partial class BtlTests
     {
         RunModel(check);
         RunInteraction(check);
+        RunDrawing(check);
     }
 
     private static void RunModel(CheckFn check)

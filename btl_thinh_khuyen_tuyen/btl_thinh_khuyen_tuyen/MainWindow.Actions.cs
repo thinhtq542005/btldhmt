@@ -1,11 +1,12 @@
 ﻿// Học phần Đồ họa máy tính (HUCE) – BTL MiniProject Đề 1: ETABS
 // Sinh viên: [ĐIỀN HỌ TÊN – MSSV]
-// AI-assisted: Claude, 21/12/2026, sinh toàn bộ tệp (chọn, xóa/hoàn tác, vẽ dầm, đổi tiết diện hàng loạt, Set Limits, bảng thuộc tính), đã sửa/kiểm chứng: lệnh và logic chọn nằm ở Core có kiểm thử; phần giao diện biên dịch thử, chạy thật do sinh viên kiểm.
+// AI-assisted: Claude, 21/12/2026, sinh toàn bộ tệp (chọn, xóa/hoàn tác, vẽ dầm, đổi tiết diện hàng loạt, Set Limits, bảng thuộc tính), đã sửa/kiểm chứng: lệnh và logic chọn nằm ở Core có kiểm thử; phần giao diện biên dịch thử, chạy thật do sinh viên kiểm. 26/12/2026: chuyển phần vẽ sang MainWindow.Draw.cs; thêm đổi chiều dày, lấp lỗ, sao chép, di chuyển.
 using System.Globalization;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using EtabsMini.Core;
+using EtabsMini.Core.Drawing;
 
 namespace btl_thinh_khuyen_tuyen;
 
@@ -49,24 +50,52 @@ public partial class MainWindow
         SetStatus($"Đã xóa {targets.Count} cấu kiện (Ctrl+Z để hoàn tác).");
     }
 
-    private void OnBeamDrawn(Vec3 a, Vec3 b)
+    /// <summary>Thực hiện một thao tác dựng hình qua UndoStack rồi chọn các cấu kiện vừa tạo/sửa; lỗi thì chỉ báo.</summary>
+    private bool Commit(EditOutcome r)
     {
-        if ((b - a).Length < 0.05) { SetStatus("Hai điểm trùng nhau: chưa tạo dầm.", true); return; }
-        var names = new HashSet<string>(_model.Elements.Select(e => e.Name));
-        int k = _model.Elements.OfType<Beam>().Count() + 1;
-        while (names.Contains("D" + k)) k++;
-        var beam = new Beam(_model.NodeAt(a), _model.NodeAt(b), new RectSection(0.22, 0.45)) { Name = "D" + k };
-        _undo.Do(new AddElementCommand(_model, beam));
-        _selected.Clear(); _selected.Add(beam); SyncSectionBoxes();
-        SetStatus($"Đã vẽ dầm {beam.Name}: {beam.Length:0.00} m, tiết diện 220×450 (Ctrl+Z để hoàn tác).");
+        if (!r.Ok) { SetStatus(r.Message, true); return false; }
+        _undo.Do(r.Command);
+        _selected.Clear(); foreach (var e in r.Affected) _selected.Add(e);
+        SyncSectionBoxes();
+        SetStatus(r.Message + (_limits.Enabled && !r.Affected.All(_limits.Allows) ? " Có cấu kiện đang bị ẩn bởi Set Limits." : ""));
+        return true;
     }
 
-    private void OnDrawToggle(object sender, RoutedEventArgs e)
+    // ---------------- sao chép, di chuyển ----------------
+    private bool ReadOffset(out double dx, out double dy)
     {
-        _plan.DrawBeamMode = _btnDraw.IsChecked == true;
-        if (!_plan.DrawBeamMode) _plan.CancelDraw();
-        _plan.InvalidateVisual();
-        SetStatus(_plan.DrawBeamMode ? "Vẽ dầm: bấm điểm đầu và điểm cuối trên mặt bằng 2D (điểm tự bắt vào giao điểm lưới trong 15 px)." : "Đã tắt chế độ vẽ dầm.");
+        dy = 0;
+        if (TryNum(_tbDx.Text, out dx) && TryNum(_tbDy.Text, out dy) && Math.Abs(dx) <= 1000 && Math.Abs(dy) <= 1000) return true;
+        SetStatus("dx, dy phải là số trong khoảng ±1000 (m).", true); return false;
+    }
+
+    private void OnMove(object sender, RoutedEventArgs e) { if (ReadOffset(out double dx, out double dy)) Commit(EditTools.Move(_model, _selected.ToList(), dx, dy)); }
+
+    private void OnCopy(object sender, RoutedEventArgs e)
+    {
+        if (!ReadOffset(out double dx, out double dy)) return;
+        if (!int.TryParse(_tbCount.Text.Trim(), out int n)) { SetStatus("Số bản sao phải là số nguyên.", true); return; }
+        Commit(EditTools.Copy(_model, _selected.ToList(), dx, dy, n));
+    }
+
+    private void OnCopyToAllStories(object sender, RoutedEventArgs e) => Commit(EditTools.CopyToStories(_model, _selected.ToList(), _model.Stories));
+
+    // ---------------- chiều dày, lỗ sàn ----------------
+    private void OnApplyThickness(object sender, RoutedEventArgs e)
+    {
+        var targets = _selected.Where(x => x is Slab or Wall).ToList();
+        if (targets.Count == 0) { SetStatus("Chưa chọn sàn hoặc tường nào.", true); return; }
+        if (!TryNum(_tbT.Text, out double t) || t < 50 || t > 2000) { SetStatus("Chiều dày phải là số trong khoảng 50 … 2000 (mm).", true); return; }
+        _undo.Do(new BatchCommand(targets.Select(x => (IUndoableCommand)new ChangeThicknessCommand(_model, x, t / 1000))));
+        SetStatus(FormattableString.Invariant($"Đã đổi chiều dày {targets.Count} cấu kiện thành {t:0.#} mm."));
+    }
+
+    private void OnFillHoles(object sender, RoutedEventArgs e)
+    {
+        var targets = _selected.OfType<Slab>().Where(s => s.Openings.Count > 0).ToList();
+        if (targets.Count == 0) { SetStatus("Sàn đang chọn không có lỗ.", true); return; }
+        _undo.Do(new BatchCommand(targets.Select(s => (IUndoableCommand)new ChangeOpeningsCommand(_model, s, Array.Empty<P2[]>()))));
+        SetStatus($"Đã lấp hết lỗ của {targets.Count} tấm sàn.");
     }
 
     private void OnLevelChanged(object sender, SelectionChangedEventArgs e)
@@ -80,6 +109,8 @@ public partial class MainWindow
     // ---------------- đổi tiết diện hàng loạt ----------------
     private void SyncSectionBoxes()
     {
+        if (_tbT != null && _selected.FirstOrDefault(x => x is Slab or Wall) is { } shell)
+            _tbT.Text = ((shell is Slab sl ? sl.Thickness : ((Wall)shell).Thickness) * 1000).ToString("0.#", CultureInfo.InvariantCulture);
         var first = _selected.Select(ElementInfo.SectionOf).FirstOrDefault(s => s != null);
         if (first == null || _tbB == null) return;
         var o = first.Outline();
@@ -123,7 +154,8 @@ public partial class MainWindow
 
     private void OnStoryLimit(int i)
     {
-        var (lo, hi) = _model.Bounds();
+        if (i < 0 || i >= _model.Stories.Count) return;
+        var (lo, hi) = _model.FullBounds();
         double z1 = _model.Stories[i].Elevation, z0 = i == 0 ? 0 : _model.Stories[i - 1].Elevation;
         _limits.SetBox(lo.X, hi.X, lo.Y, hi.Y, z0, z1);
         _limits.Enabled = true; _chkLimits.IsChecked = true;
@@ -153,7 +185,8 @@ public partial class MainWindow
             {
                 case Column c: sb.AppendLine($"Chiều dài: {c.Length.ToString("0.###", ic)} m"); break;
                 case Beam b: sb.AppendLine($"Chiều dài: {b.Length.ToString("0.###", ic)} m"); break;
-                case Slab s: sb.AppendLine($"Diện tích: {s.Area.ToString("0.##", ic)} m²"); break;
+                case Slab s: sb.AppendLine($"Diện tích: {s.Area.ToString("0.##", ic)} m²" + (s.Openings.Count > 0 ? $" (đã trừ {s.Openings.Count} lỗ)" : "")); break;
+                case Wall w: sb.AppendLine($"Dài × cao: {w.Length.ToString("0.###", ic)} × {w.Height.ToString("0.###", ic)} m  ·  diện tích {w.Area.ToString("0.##", ic)} m²"); break;
             }
             sb.AppendLine($"Thể tích: {el.Volume.ToString("0.####", ic)} m³  ·  khối lượng: {(el.Weight / 1000).ToString("0.###", ic)} tấn");
             double u = _field.MaxMagnitudeOf(el, _model) * 1000;
@@ -161,10 +194,12 @@ public partial class MainWindow
         }
         else
         {
-            sb.AppendLine($"{sel.Count} cấu kiện: {sel.OfType<Column>().Count()} cột, {sel.OfType<Beam>().Count()} dầm, {sel.OfType<Slab>().Count()} sàn.");
+            sb.AppendLine($"{sel.Count} cấu kiện: {sel.OfType<Column>().Count()} cột, {sel.OfType<Beam>().Count()} dầm, {sel.OfType<Wall>().Count()} tường, {sel.OfType<Slab>().Count()} sàn.");
             sb.Append($"Tổng thể tích {sel.Sum(x => x.Volume).ToString("0.###", ic)} m³ · tổng khối lượng {(sel.Sum(x => x.Weight) / 1000).ToString("0.#", ic)} tấn");
         }
         _lblInfo.Text = sb.ToString();
         _btnApplySection.IsEnabled = sel.Any(x => x is Column or Beam);
+        _btnApplyThickness.IsEnabled = sel.Any(x => x is Slab or Wall);
+        _btnFillHoles.IsEnabled = sel.OfType<Slab>().Any(s => s.Openings.Count > 0);
     }
 }

@@ -1,6 +1,6 @@
 ﻿// Học phần Đồ họa máy tính (HUCE) – BTL MiniProject Đề 1: ETABS
 // Sinh viên: [ĐIỀN HỌ TÊN – MSSV]
-// AI-assisted: Claude, 21/12/2026, sinh toàn bộ tệp (mô phỏng Set Limits của ETABS), đã kiểm chứng: Tests kiểm Z ∈ [3,6; 7,2] cho 20 cột, 62 dầm, 24 sàn.
+// AI-assisted: Claude, 21/12/2026, sinh toàn bộ tệp (mô phỏng Set Limits của ETABS), đã kiểm chứng: Tests kiểm Z ∈ [3,6; 7,2] cho 20 cột, 62 dầm, 24 sàn. 26/12/2026: hộp mặc định lấy cả lưới trục.
 namespace EtabsMini.Core;
 
 /// <summary>
@@ -35,10 +35,10 @@ public sealed class ViewLimits
         ZMin = Math.Min(z0, z1); ZMax = Math.Max(z0, z1);
     }
 
-    /// <summary>Đặt hộp bằng hộp bao của mô hình (hiện tất cả).</summary>
+    /// <summary>Đặt hộp bằng hộp bao của mô hình và lưới trục (hiện tất cả).</summary>
     public void ResetTo(StructuralModel m)
     {
-        var (lo, hi) = m.Bounds();
+        var (lo, hi) = m.FullBounds();
         SetBox(lo.X, hi.X, lo.Y, hi.Y, lo.Z, hi.Z);
     }
 }

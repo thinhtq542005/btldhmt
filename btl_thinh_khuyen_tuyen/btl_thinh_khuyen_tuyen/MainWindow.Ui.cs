@@ -1,6 +1,6 @@
 ﻿// Học phần Đồ họa máy tính (HUCE) – BTL MiniProject Đề 1: ETABS
 // Sinh viên: [ĐIỀN HỌ TÊN – MSSV]
-// AI-assisted: Claude, 21/12/2026, sinh toàn bộ tệp (dựng bố cục cửa sổ bằng mã: thanh công cụ, mặt bằng 2D, khung nhìn 3D, thanh trạng thái), đã sửa/kiểm chứng: biên dịch thử với thư viện WPF tham chiếu; chạy thật do sinh viên kiểm trong Visual Studio.
+// AI-assisted: Claude, 21/12/2026, sinh toàn bộ tệp (dựng bố cục cửa sổ bằng mã: thanh công cụ, mặt bằng 2D, khung nhìn 3D, thanh trạng thái), đã sửa/kiểm chứng: biên dịch thử với thư viện WPF tham chiếu; chạy thật do sinh viên kiểm trong Visual Studio. 26/12/2026: thêm menu, cột công cụ vẽ, thanh thông số cấu kiện đang vẽ.
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
@@ -8,20 +8,21 @@ using System.Windows.Media;
 using System.Windows.Media.Media3D;
 using System.Windows.Shapes;
 using EtabsMini.Core;
+using EtabsMini.Core.Drawing;
 
 namespace btl_thinh_khuyen_tuyen;
 
 public partial class MainWindow
 {
     private RadioButton _rbModel, _rbDeform, _rbSolid, _rbWire;
-    private ComboBox _cbLevel, _cbFrame;
+    private ComboBox _cbLevel, _cbFrame, _cbLimitStory;
     private Slider _slK;
     private TextBlock _lblK, _lblStats, _lblSource, _lblInfo, _statusMsg, _statusModel, _statusSel, _statusCoord, _overlayTitle, _legendMax, _legendTitle;
     private CheckBox _chkGhost, _chkColor, _chkLimits, _chkGrid;
     private readonly TextBox[] _tbLim = new TextBox[6];
-    private TextBox _tbB, _tbH;
-    private Button _btnApplySection;
-    private ToggleButton _btnDraw, _btnOrtho;
+    private TextBox _tbB, _tbH, _tbT, _tbDx, _tbDy, _tbCount;
+    private Button _btnApplySection, _btnApplyThickness, _btnFillHoles;
+    private ToggleButton _btnOrtho;
     private StackPanel _pnlDeform, _pnlModel;
     private Border _legend;
     private Canvas _rubberCanvas;
@@ -47,7 +48,7 @@ public partial class MainWindow
     private static WrapPanel Row(params UIElement[] kids)
     {
         var w = new WrapPanel { Orientation = Orientation.Horizontal };
-        foreach (var k in kids) w.Children.Add(k);
+        foreach (var k in kids) { if (k is FrameworkElement f) f.VerticalAlignment = VerticalAlignment.Center; w.Children.Add(k); }
         return w;
     }
 
@@ -59,22 +60,27 @@ public partial class MainWindow
     private void BuildUi()
     {
         var root = new DockPanel();
+        var menu = BuildMenu(); DockPanel.SetDock(menu, Dock.Top); root.Children.Add(menu);
         var tool = BuildToolbar(); DockPanel.SetDock(tool, Dock.Top); root.Children.Add(tool);
         var status = BuildStatusBar(); DockPanel.SetDock(status, Dock.Bottom); root.Children.Add(status);
 
         var main = new Grid { Margin = new Thickness(4) };
-        main.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(430), MinWidth = 220 });
+        main.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star), MinWidth = 260 });
         main.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-        main.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star), MinWidth = 300 });
+        main.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star), MinWidth = 240 });
         main.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-        main.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(350), MinWidth = 250 });
+        main.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(310), MinWidth = 220 });
 
         Story first = _model.Stories[0];
-        _plan = new PlanView { Model = _model, Limits = _limits, Selected = _selected, Level = first.Elevation, LevelName = first.Name };
+        _plan = new PlanView { Model = _model, Limits = _limits, Selected = _selected, Level = first.Elevation, LevelName = first.Name, Draw = _draw };
         _plan.SelectionMade += OnPlanSelect;
-        _plan.BeamDrawn += OnBeamDrawn;
+        _plan.DrawDone += OnDrawDone;
         _plan.Hover += s => _statusCoord.Text = s;
-        var planBox = new Border { Child = _plan, BorderBrush = (Brush)Application.Current.Resources["Brush.Border"], BorderThickness = new Thickness(1) };
+        var planArea = new DockPanel();
+        var strip = BuildDrawStrip(); DockPanel.SetDock(strip, Dock.Left); planArea.Children.Add(strip);
+        var props = BuildDrawBar(); DockPanel.SetDock(props, Dock.Top); planArea.Children.Add(props);
+        planArea.Children.Add(_plan);
+        var planBox = new Border { Child = planArea, BorderBrush = (Brush)Application.Current.Resources["Brush.Border"], BorderThickness = new Thickness(1) };
         Grid.SetColumn(planBox, 0); main.Children.Add(planBox);
 
         var split1 = new GridSplitter { Width = 5, HorizontalAlignment = HorizontalAlignment.Stretch, Background = Brushes.Transparent };
@@ -91,30 +97,26 @@ public partial class MainWindow
 
         root.Children.Add(main);
         Content = root;
+        FillStructureLists();
+        SetTool(DrawTool.Select);
         SetMode(false);
     }
 
     private Border BuildToolbar()
     {
         _cbLevel = new ComboBox { Width = 120, Margin = new Thickness(2), ToolTip = "Tầng của mặt bằng 2D (cao độ mặt sàn)" };
-        foreach (Story s in _model.Stories) _cbLevel.Items.Add(FormattableString.Invariant($"{s.Name}  (+{s.Elevation:0.00} m)"));
-        _cbLevel.SelectedIndex = 0;
         _cbLevel.SelectionChanged += OnLevelChanged;
 
         _btnOrtho = new ToggleButton { Content = "Trực giao", ToolTip = "Chuyển phối cảnh ↔ trực giao (giữ nguyên cỡ hình)", Padding = new Thickness(8, 3, 8, 3), Margin = new Thickness(2) };
         _btnOrtho.Click += OnProjectionToggle;
-        _btnDraw = new ToggleButton { Content = "Vẽ dầm (mặt bằng)", ToolTip = "Bấm 2 điểm trên mặt bằng 2D; điểm được bắt vào giao điểm lưới trục", Padding = new Thickness(8, 3, 8, 3), Margin = new Thickness(2) };
-        _btnDraw.Click += OnDrawToggle;
-
         var bar = new WrapPanel { Margin = new Thickness(4, 2, 4, 2) };
         foreach (UIElement u in new UIElement[]
         {
             Lbl("Khung nhìn:", true), Btn("3D", (_, _) => ViewPreset("3D")), Btn("Plan", (_, _) => ViewPreset("Plan")), Btn("Elevation", (_, _) => ViewPreset("Elevation")),
             Btn("Zoom Extents", (_, _) => ZoomExtentsNow()), _btnOrtho, Sep(),
-            Lbl("Tầng mặt bằng:", true), _cbLevel, _btnDraw, Sep(),
+            Lbl("Tầng mặt bằng:", true), _cbLevel, Btn("Sửa lưới, tầng…", (_, _) => EditGrid(), "Thêm, xóa, dời trục; thêm, xóa tầng, đổi chiều cao tầng"), Sep(),
             Btn("Hoàn tác (Ctrl+Z)", (_, _) => DoUndo()), Btn("Làm lại (Ctrl+Y)", (_, _) => DoRedo()), Btn("Xóa (Del)", (_, _) => DeleteSelected()),
-            Btn("Chọn tất cả (Ctrl+A)", (_, _) => SelectAll()), Btn("Bỏ chọn (Esc)", (_, _) => ClearSelection()),
-        }) bar.Children.Add(u);
+        }) { if (u is TextBlock l) l.VerticalAlignment = VerticalAlignment.Center; bar.Children.Add(u); }
         return new Border { Child = bar, Background = Brushes.White, BorderBrush = (Brush)Application.Current.Resources["Brush.Border"], BorderThickness = new Thickness(0, 0, 0, 1) };
     }
 

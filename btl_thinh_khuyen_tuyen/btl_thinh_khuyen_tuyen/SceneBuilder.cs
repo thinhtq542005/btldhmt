@@ -1,7 +1,7 @@
 ﻿// Học phần Đồ họa máy tính (HUCE) – BTL MiniProject Đề 1: ETABS
 // Sinh viên: [ĐIỀN HỌ TÊN – MSSV]
 // Nguồn: bố cục nhóm Model3DGroup, đèn và hàm ToGeometry/Highlight tham khảo SceneBuilder của Lab 12–14 (ThS. Nguyễn Văn Hải); phần còn lại viết lại.
-// AI-assisted: Claude, 21/12/2026, sinh toàn bộ tệp (dựng cảnh: Extrude/Wireframe, Set Limits, tô sáng vùng chọn, camera), đã sửa/kiểm chứng: biên dịch thử với thư viện WPF tham chiếu; chạy thật do sinh viên kiểm trong Visual Studio.
+// AI-assisted: Claude, 21/12/2026, sinh toàn bộ tệp (dựng cảnh: Extrude/Wireframe, Set Limits, tô sáng vùng chọn, camera), đã sửa/kiểm chứng: biên dịch thử với thư viện WPF tham chiếu; chạy thật do sinh viên kiểm trong Visual Studio. 26/12/2026: thêm vật liệu tường, khung dây của lỗ sàn.
 using System.Windows.Media;
 using System.Windows.Media.Media3D;
 using System.Windows.Controls;
@@ -23,6 +23,8 @@ public sealed class SceneBuilder
     private static readonly Material BeamMat = Solid(Color.FromRgb(239, 138, 60), 0.25, 24);
     private static readonly Material SteelMat = Solid(Color.FromRgb(92, 97, 107), 0.8, 96);
     private static readonly Material SlabMat = Solid(Color.FromArgb(150, 156, 204, 101), 0.1, 8);
+    private static readonly Material WallMat = Solid(Color.FromRgb(188, 108, 96), 0.15, 16);
+    private static readonly Material WireWall = Solid(Color.FromRgb(170, 60, 50), 0, 1);
     private static readonly Material GridMat = Solid(Color.FromRgb(144, 164, 174), 0, 1);
     private static readonly Material PreviewMat = Solid(Color.FromArgb(150, 21, 101, 192), 0, 1);
     private static readonly Material WireColumn = Solid(Color.FromRgb(70, 100, 120), 0, 1);
@@ -74,21 +76,25 @@ public sealed class SceneBuilder
     private static Material SolidMaterialFor(StructuralElement e) => e switch
     {
         Slab => SlabMat,
+        Wall => WallMat,
         _ when e.Material == MaterialDef.Steel => SteelMat,
         Column => ColumnMat,
         _ => BeamMat
     };
 
-    private static Material WireMaterialFor(StructuralElement e) => e switch { Slab => WireSlab, Column => WireColumn, _ => WireBeam };
+    private static Material WireMaterialFor(StructuralElement e) => e switch { Slab => WireSlab, Wall => WireWall, Column => WireColumn, _ => WireBeam };
 
-    /// <summary>Khung dây: mỗi cạnh/trục thành một hộp mảnh (cột, dầm: trục I–J; sàn: bốn cạnh biên).</summary>
+    /// <summary>Khung dây: mỗi cạnh/trục thành một hộp mảnh (cột, dầm: trục I–J; sàn và tường: các cạnh biên, kể cả biên lỗ).</summary>
     private static MeshData WireMesh(StructuralElement e)
     {
         var m = new MeshData();
         var (pts, closed) = ElementInfo.Shape(e);
         int edges = closed ? pts.Length : pts.Length - 1;
-        double hw = e is Slab ? 0.025 : 0.045;
+        double hw = e is Slab or Wall ? 0.025 : 0.045;
         for (int k = 0; k < edges; k++) m.Append(MeshExtensions.Segment(pts[k], pts[(k + 1) % pts.Length], hw));
+        if (e is Slab s)
+            foreach (var o in s.Openings)
+                for (int k = 0; k < o.Count; k++) { P2 a = o[k], b = o[(k + 1) % o.Count]; m.Append(MeshExtensions.Segment(new Vec3(a.X, a.Y, s.Elevation), new Vec3(b.X, b.Y, s.Elevation), hw)); }
         return m;
     }
 
