@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Thinh.Core/Thinh.Core.csproj" />
+  <Project Path="Thinh.Tests/Thinh.Test.csproj" />
+  <Project Path="Thinh/Thinh.csproj" />
+</Solution>
