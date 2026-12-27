@@ -1,5 +1,6 @@
 ﻿// Học phần Đồ họa máy tính (HUCE) – BTL MiniProject Đề 1: ETABS
-// Sinh viên: [ĐIỀN HỌ TÊN – MSSV]
+// Giảng viên: ThS. Nguyễn Văn Hải – NCM Tin học Xây dựng
+// Sinh viên: Từ Quang Thịnh – 0313068 – Lớp 68TH1
 // AI-assisted: Claude, 21/12/2026, sinh toàn bộ tệp (cửa sổ chính: trạng thái, làm tươi cảnh, nối các thành phần), đã sửa/kiểm chứng: biên dịch thử với thư viện WPF tham chiếu; chạy thật do sinh viên kiểm trong Visual Studio. 26/12/2026: thêm FitToScreen() và thu kích thước cửa sổ để không tràn màn hình; thêm cập nhật khi lưới/tầng đổi, phím tắt mở/lưu và phím của lệnh vẽ.
 using System.Windows;
 using System.Windows.Controls;

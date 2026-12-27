@@ -1,5 +1,6 @@
 ﻿// Học phần Đồ họa máy tính (HUCE) – Lab 12–14: MiniProject3D
 // Giảng viên: ThS. Nguyễn Văn Hải – hainv1@huce.edu.vn – NCM Tin học Xây dựng
+// Sinh viên: Từ Quang Thịnh – 0313068 – Lớp 68TH1
 // Nguồn: Lab 12–14 của ThS. Nguyễn Văn Hải (Buoi12_14_MiniProject3D/MiniProject3D.Core/Model/Elements.cs); đã chỉnh: đổi namespace MiniProject3D.Core -> EtabsMini.Core.
 // AI-assisted: Claude, 21/12/2026, sao chép từ bộ mẫu và đổi namespace (không sinh logic mới), đã sửa: namespace; 26/12/2026 thêm Nodes/SetNode cho cấu kiện và lỗ mở (Openings) cho sàn.
 namespace EtabsMini.Core;

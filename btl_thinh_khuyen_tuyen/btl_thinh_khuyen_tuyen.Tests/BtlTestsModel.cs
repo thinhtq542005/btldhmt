@@ -1,5 +1,6 @@
 ﻿// Học phần Đồ họa máy tính (HUCE) – BTL MiniProject Đề 1: kiểm thử phần bổ sung của BTL (nhà mẫu, chuyển vị, màu, giới hạn hiển thị)
-// Sinh viên: [ĐIỀN HỌ TÊN – MSSV]
+// Giảng viên: ThS. Nguyễn Văn Hải – NCM Tin học Xây dựng
+// Sinh viên: Từ Quang Thịnh – 0313068 – Lớp 68TH1
 // AI-assisted: Claude, 21/12/2026, sinh toàn bộ tệp; các giá trị kỳ vọng (60 cột, 93 dầm, 36 sàn, thể tích 199,53 m³...) tính tay trước từ lưới và tiết diện.
 using EtabsMini.Core;
 using EtabsMini.Core.Interaction;

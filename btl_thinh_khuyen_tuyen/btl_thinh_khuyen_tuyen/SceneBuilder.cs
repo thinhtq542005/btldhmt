@@ -1,5 +1,6 @@
 ﻿// Học phần Đồ họa máy tính (HUCE) – BTL MiniProject Đề 1: ETABS
-// Sinh viên: [ĐIỀN HỌ TÊN – MSSV]
+// Giảng viên: ThS. Nguyễn Văn Hải – NCM Tin học Xây dựng
+// Sinh viên: Từ Quang Thịnh – 0313068 – Lớp 68TH1
 // Nguồn: bố cục nhóm Model3DGroup, đèn và hàm ToGeometry/Highlight tham khảo SceneBuilder của Lab 12–14 (ThS. Nguyễn Văn Hải); phần còn lại viết lại.
 // AI-assisted: Claude, 21/12/2026, sinh toàn bộ tệp (dựng cảnh: Extrude/Wireframe, Set Limits, tô sáng vùng chọn, camera), đã sửa/kiểm chứng: biên dịch thử với thư viện WPF tham chiếu; chạy thật do sinh viên kiểm trong Visual Studio. 26/12/2026: thêm vật liệu tường, khung dây của lỗ sàn.
 using System.Windows.Media;

@@ -1,5 +1,6 @@
 ﻿// Học phần Đồ họa máy tính (HUCE) – BTL MiniProject Đề 1: ETABS
-// Sinh viên: [ĐIỀN HỌ TÊN – MSSV]
+// Giảng viên: ThS. Nguyễn Văn Hải – NCM Tin học Xây dựng
+// Sinh viên: Từ Quang Thịnh – 0313068 – Lớp 68TH1
 // AI-assisted: Claude, 21/12/2026, sinh toàn bộ tệp (phép biến đổi thế giới ↔ màn hình cho mặt bằng 2D), đã kiểm chứng: Tests kiểm ToWorld(ToScreen(p)) = p và zoom giữ nguyên điểm dưới con trỏ.
 namespace EtabsMini.Core.Interaction;
 

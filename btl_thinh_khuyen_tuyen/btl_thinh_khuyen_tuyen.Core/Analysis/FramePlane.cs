@@ -1,5 +1,6 @@
 ﻿// Học phần Đồ họa máy tính (HUCE) – BTL MiniProject Đề 1: ETABS
-// Sinh viên: [ĐIỀN HỌ TÊN – MSSV]
+// Giảng viên: ThS. Nguyễn Văn Hải – NCM Tin học Xây dựng
+// Sinh viên: Từ Quang Thịnh – 0313068 – Lớp 68TH1
 // AI-assisted: Claude, 21/12/2026, sinh toàn bộ tệp (chọn khung phẳng theo trục lưới), đã kiểm chứng: Tests đếm cấu kiện khung trục B = 12 cột + 9 dầm, trục 2 = 15 cột + 12 dầm.
 namespace EtabsMini.Core;
 

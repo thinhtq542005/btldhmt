@@ -1,5 +1,6 @@
 ﻿// Học phần Đồ họa máy tính (HUCE) – BTL MiniProject Đề 1: ETABS
-// Sinh viên: [ĐIỀN HỌ TÊN – MSSV]
+// Giảng viên: ThS. Nguyễn Văn Hải – NCM Tin học Xây dựng
+// Sinh viên: Từ Quang Thịnh – 0313068 – Lớp 68TH1
 // Nguồn: bố cục xử lý chuột (kéo giữa = xoay, Shift = pan, lăn = zoom, kéo trái = khung chọn) theo MainWindow của Lab 12–14 (ThS. Nguyễn Văn Hải); đã viết lại để xoay quanh vùng chọn, zoom tại con trỏ và chọn khung theo hình học.
 // AI-assisted: Claude, 21/12/2026, sinh toàn bộ tệp (chuột và camera 3D), đã sửa/kiểm chứng: thuật toán camera/chọn khung ở Core có kiểm thử; phần xử lý chuột biên dịch thử, chạy thật do sinh viên kiểm.
 using System.Windows;

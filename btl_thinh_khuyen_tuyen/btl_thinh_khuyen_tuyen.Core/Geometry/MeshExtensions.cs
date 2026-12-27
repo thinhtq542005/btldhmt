@@ -1,5 +1,6 @@
 ﻿// Học phần Đồ họa máy tính (HUCE) – BTL MiniProject Đề 1: ETABS
-// Sinh viên: [ĐIỀN HỌ TÊN – MSSV]
+// Giảng viên: ThS. Nguyễn Văn Hải – NCM Tin học Xây dựng
+// Sinh viên: Từ Quang Thịnh – 0313068 – Lớp 68TH1
 // AI-assisted: Claude, 21/12/2026, sinh toàn bộ tệp (gộp lưới, hộp mảnh quanh đoạn thẳng cho chế độ khung dây), đã kiểm chứng: Tests kiểm thể tích hộp mảnh và lưới kín.
 namespace EtabsMini.Core;
 

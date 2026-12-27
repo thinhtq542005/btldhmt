@@ -1,5 +1,6 @@
 ﻿// Học phần Đồ họa máy tính (HUCE) – BTL MiniProject Đề 1: ETABS
-// Sinh viên: [ĐIỀN HỌ TÊN – MSSV]
+// Giảng viên: ThS. Nguyễn Văn Hải – NCM Tin học Xây dựng
+// Sinh viên: Từ Quang Thịnh – 0313068 – Lớp 68TH1
 // AI-assisted: Claude, 26/12/2026, sinh toàn bộ tệp (sửa lưới trục và tầng, cấu kiện đi theo), đã kiểm chứng: Tests kiểm dời trục, thêm/xóa trục, đổi chiều cao tầng, chèn/xóa tầng, các ca nhập sai.
 using EtabsMini.Core.Drawing;
 namespace EtabsMini.Core;

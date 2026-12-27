@@ -1,5 +1,6 @@
 ﻿// Học phần Đồ họa máy tính (HUCE) – BTL MiniProject Đề 1: ETABS
-// Sinh viên: [ĐIỀN HỌ TÊN – MSSV]
+// Giảng viên: ThS. Nguyễn Văn Hải – NCM Tin học Xây dựng
+// Sinh viên: Từ Quang Thịnh – 0313068 – Lớp 68TH1
 // AI-assisted: Claude, 21/12/2026, sinh toàn bộ tệp (mặt bằng tầng 2D vẽ bằng DrawingContext: lưới trục, cột/dầm/sàn đúng kích thước, chọn Window/Crossing, bắt điểm lưới, vẽ dầm), đã sửa/kiểm chứng: logic chọn và biến đổi toạ độ nằm trong Core và có kiểm thử; phần vẽ do sinh viên kiểm bằng mắt khi chạy. 26/12/2026: thay chế độ vẽ dầm bằng bộ công cụ vẽ chung (DrawController), thêm vẽ tường, lỗ sàn, xem trước.
 using System.Globalization;
 using System.Windows;

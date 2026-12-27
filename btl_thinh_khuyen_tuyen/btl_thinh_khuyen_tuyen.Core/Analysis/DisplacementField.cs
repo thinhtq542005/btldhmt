@@ -1,5 +1,6 @@
 ﻿// Học phần Đồ họa máy tính (HUCE) – BTL MiniProject Đề 1: ETABS
-// Sinh viên: [ĐIỀN HỌ TÊN – MSSV]
+// Giảng viên: ThS. Nguyễn Văn Hải – NCM Tin học Xây dựng
+// Sinh viên: Từ Quang Thịnh – 0313068 – Lớp 68TH1
 // AI-assisted: Claude, 21/12/2026, sinh toàn bộ tệp (trường chuyển vị nút: số liệu mô phỏng + nạp/xuất CSV), đã kiểm chứng: Tests kiểm chân cột u = 0, vòng CSV khép kín, các ca lỗi CSV có số dòng.
 using System.Globalization;
 namespace EtabsMini.Core;

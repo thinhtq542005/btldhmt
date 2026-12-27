@@ -1,5 +1,6 @@
 ﻿// Học phần Đồ họa máy tính (HUCE) – BTL MiniProject Đề 1: ETABS
-// Sinh viên: [ĐIỀN HỌ TÊN – MSSV]
+// Giảng viên: ThS. Nguyễn Văn Hải – NCM Tin học Xây dựng
+// Sinh viên: Từ Quang Thịnh – 0313068 – Lớp 68TH1
 // AI-assisted: Claude, 26/12/2026, sinh toàn bộ tệp (máy trạng thái của lệnh vẽ: chọn công cụ → bấm điểm → tạo lệnh), đã kiểm chứng: Tests chạy chuỗi bấm chuột giả lập cho từng công cụ.
 namespace EtabsMini.Core.Drawing;
 

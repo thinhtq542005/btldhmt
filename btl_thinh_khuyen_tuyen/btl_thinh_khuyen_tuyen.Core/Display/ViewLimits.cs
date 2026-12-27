@@ -1,5 +1,6 @@
 ﻿// Học phần Đồ họa máy tính (HUCE) – BTL MiniProject Đề 1: ETABS
-// Sinh viên: [ĐIỀN HỌ TÊN – MSSV]
+// Giảng viên: ThS. Nguyễn Văn Hải – NCM Tin học Xây dựng
+// Sinh viên: Từ Quang Thịnh – 0313068 – Lớp 68TH1
 // AI-assisted: Claude, 21/12/2026, sinh toàn bộ tệp (mô phỏng Set Limits của ETABS), đã kiểm chứng: Tests kiểm Z ∈ [3,6; 7,2] cho 20 cột, 62 dầm, 24 sàn. 26/12/2026: hộp mặc định lấy cả lưới trục.
 namespace EtabsMini.Core;
 

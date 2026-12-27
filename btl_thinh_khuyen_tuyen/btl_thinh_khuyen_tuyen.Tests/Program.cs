@@ -1,5 +1,6 @@
 ﻿// Học phần Đồ họa máy tính (HUCE) – Lab 12–14: kiểm thử EtabsMini.Core
 // Giảng viên: ThS. Nguyễn Văn Hải – hainv1@huce.edu.vn – NCM Tin học Xây dựng
+// Sinh viên: Từ Quang Thịnh – 0313068 – Lớp 68TH1
 // Chạy: dotnet run --project btl_thinh_khuyen_tuyen.Tests
 // Nguồn: Lab 12–14 của ThS. Nguyễn Văn Hải (MiniProject3D.Tests/Program.cs); đã chỉnh: đổi namespace, bỏ các kiểm thử JSON/glTF vì chưa chép thư mục IO.
 // AI-assisted: Claude, 21/12/2026, sao chép từ bộ mẫu và cắt phần IO (không sinh logic mới), đã sửa: namespace và các đoạn bị cắt.

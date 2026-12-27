@@ -1,0 +1,598 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mxfile host="app.diagrams.net" agent="BTL-DHMT-De1-ETABS" version="24.7.17">
+  <diagram id="tab_a" name="A_DuLieu_EDB_E2K">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1480" pageHeight="860" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="tab_a_2" value="CHỦ ĐỀ A — CẤU TRÚC DỮ LIỆU THAM SỐ TRONG .e2k &amp; CƠ CHẾ ĐỒNG BỘ ĐA KHUNG NHÌN" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0F172A;strokeColor=#0F172A;fontColor=#FFFFFF;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="30" y="20" width="1420" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_a_3" value="1. TỔ CHỨC DỮ LIỆU THAM SỐ TRONG TỆP .e2k THẬT (NhaBaTang_Luoi3x4.e2k) [Dữ kiện]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#1D4ED8;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontSize=12;fontStyle=1;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="30" y="85" width="640" height="540" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_a_4" value="&lt;b&gt;$ STORIES &amp; $ GRIDS&lt;/b&gt;&lt;br/&gt;• Base (Z=0), Story1..3 (H=3.6 m)&lt;br/&gt;• Trục X: 1–4 (0, 6, 12, 18 m)&lt;br/&gt;• Trục Y: A–E (0, 5, 10, 15, 20 m)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="50" y="125" width="285" height="95" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_a_5" value="&lt;b&gt;$ MATERIAL &amp; $ SECTIONS&lt;/b&gt;&lt;br/&gt;• B25 (E = 30.000 MPa, ν = 0.2)&lt;br/&gt;• C300x300 (D=0.3, B=0.3)&lt;br/&gt;• B220x450 (D=0.45, B=0.22), S120 (t=0.12)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="360" y="125" width="290" height="95" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_a_6" value="&lt;b&gt;$ POINT COORDINATES&lt;/b&gt;&lt;br/&gt;• Lưu &lt;b&gt;20 điểm mặt bằng 2D&lt;/b&gt; (X, Y)&lt;br/&gt;• Tái sử dụng qua mọi tầng (tiết kiệm lưu trữ)&lt;br/&gt;• $ POINT ASSIGNS: ngàm Base (6 bậc tự do)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="50" y="250" width="285" height="105" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_a_7" value="&lt;b&gt;$ LINE &amp; $ AREA CONNECTIVITIES&lt;/b&gt;&lt;br/&gt;• Cột C1..C20: nối cùng 1 điểm (Story trên–dưới)&lt;br/&gt;• Dầm B1..B31: nối 2 điểm I→J trên tầng&lt;br/&gt;• Sàn F1..F12: đa giác 4 đỉnh (FLOOR)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="360" y="250" width="290" height="105" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_a_8" value="&lt;b&gt;$ LINE ASSIGNS &amp; $ AREA ASSIGNS (Bảng liên kết Đối tượng × Tầng × Tiết diện)&lt;/b&gt;&lt;br/&gt;• LINEASSIGN &quot;B1&quot; &quot;Story1&quot; SECTION &quot;B220x450&quot; AUTOMESH &quot;YES&quot;&lt;br/&gt;• AREAASSIGN &quot;F1&quot; &quot;Story1&quot; SECTION &quot;S120&quot; CARDINALPOINT &quot;TOP&quot;&lt;br/&gt;→ Tổng mô hình 3 tầng: &lt;b&gt;60 cột + 93 dầm + 36 sàn = 189 cấu kiện&lt;/b&gt; (80 nút 3D)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="50" y="395" width="600" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_a_9" value="&lt;b&gt;Nhận xét kỹ thuật [Dữ kiện]:&lt;/b&gt; ETABS lưu cấu kiện dạng &lt;b&gt;tham số giải tích&lt;/b&gt; (đường trục 1D + mặt trung hòa 2D + tên tiết diện tham chiếu), KHÔNG lưu sẵn lưới tam giác khối đặc trong .e2k." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#475569;strokeWidth=1.5;fontSize=11;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="50" y="525" width="600" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_a_10" value="2. ĐỒNG BỘ ĐA KHUNG NHÌN TỪ 1 CSDL DUY NHẤT (THÍ NGHIỆM A3)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#1D4ED8;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontSize=12;fontStyle=1;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="710" y="85" width="740" height="320" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_a_11" value="&lt;b&gt;Người dùng sửa tham số&lt;/b&gt;&lt;br/&gt;Đổi tiết diện 1 dầm&lt;br/&gt;B220x450 → B300x600&lt;br/&gt;(hoặc Command + Undo)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F3FF;strokeColor=#7C3AED;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="735" y="130" width="210" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_a_12" value="&lt;b&gt;Cập nhật 1 bản ghi duy nhất&lt;/b&gt;&lt;br/&gt;CSDL mô hình thay đổi&lt;br/&gt;tham chiếu Section&lt;br/&gt;&amp; phát sự kiện Changed" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="985" y="130" width="210" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_a_13" value="&lt;b&gt;Khung nhìn Plan 2D tự vẽ lại&lt;/b&gt;&lt;br/&gt;Cập nhật bề rộng nét dầm &amp; nhãn tiết diện ngay lập tức" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="800" y="275" width="270" height="95" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_a_14" value="&lt;b&gt;Khung nhìn 3D tự sinh lại Mesh&lt;/b&gt;&lt;br/&gt;Extrude lại khối dầm kích thước mới; đồng bộ màu chọn (Highlight)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="275" width="290" height="95" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_a_15" value="3. SO SÁNH ĐỊNH DẠNG .EDB VÀ .e2k (MỤC A5)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#1D4ED8;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontSize=12;fontStyle=1;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="710" y="430" width="740" height="195" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_a_16" value="&lt;b&gt;Tệp nhị phân .EDB&lt;/b&gt;&lt;br/&gt;• Lưu trữ làm việc chính của ETABS&lt;br/&gt;• Đọc/ghi nhanh, kèm thiết lập hiển thị &amp; liên kết kết quả phân tích&lt;br/&gt;• Không đọc trực tiếp được bằng trình soạn thảo văn bản" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="735" y="470" width="330" height="135" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_a_17" value="&lt;b&gt;Tệp văn bản .e2k (ASCII Text)&lt;/b&gt;&lt;br/&gt;• Chỉ lưu định nghĩa mô hình tham số (nhỏ gọn, mở được bằng Notepad)&lt;br/&gt;• Không chứa kết quả phân tích (cần Run lại sau khi Import)&lt;br/&gt;• Tương thích tốt khi chuyển phiên bản / kiểm tra lỗi mô hình" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F3FF;strokeColor=#7C3AED;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1095" y="470" width="330" height="135" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_a_18" value="Liên hệ chương trình minh họa EtabsMini: StructuralModel (1 CSDL) + ChangeSectionCommand / BatchCommand → sự kiện Changed gọi RefreshAll() đồng bộ PlanView (2D) &amp; SceneBuilder (3D); lưu văn bản JSON (.etabsmini) tương tự .e2k." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#475569;strokeWidth=1.5;fontSize=11;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="30" y="650" width="1420" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_a_19" value="Tọa độ lưới" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.6;fontSize=11;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="tab_a_4" target="tab_a_6">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_a_20" value="Chỉ số nút" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.6;fontSize=11;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="tab_a_6" target="tab_a_7">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_a_21" value="Gán theo từng Story" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.6;fontSize=11;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="tab_a_7" target="tab_a_8">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_a_22" value="Tham chiếu tên Section" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.6;fontSize=11;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="tab_a_5" target="tab_a_8">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_a_23" value="Ghi tham số mới" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.6;fontSize=11;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="tab_a_11" target="tab_a_12">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_a_24" value="Thông báo cập nhật" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.6;fontSize=11;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="tab_a_12" target="tab_a_13">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_a_25" value="Sinh lại hình học 3D" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.6;fontSize=11;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="tab_a_12" target="tab_a_14">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="tab_b" name="B_GraphicsPipeline">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1520" pageHeight="860" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="tab_b_2" value="CHỦ ĐỀ B — ĐƯỜNG ỐNG ĐỒ HỌA (GRAPHICS PIPELINE): TỪ PHẦN TỬ THANH/VỎ ĐẾN PIXEL" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0F172A;strokeColor=#0F172A;fontColor=#FFFFFF;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="30" y="20" width="1460" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_b_3" value="&lt;b&gt;1. Mô hình phân tích&lt;/b&gt;&lt;br/&gt;• Thanh 1D: nút I, J + tiết diện B×H&lt;br/&gt;• Vỏ 2D: đa giác nút + chiều dày t&lt;br/&gt;• Chuyển vị nút u = (Ux, Uy, Uz)&lt;br/&gt;• Hệ số phóng đại k (Slider)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="30" y="120" width="210" height="150" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_b_4" value="&lt;b&gt;2a. Nhánh Extrude &amp; Mesh 3D&lt;/b&gt;&lt;br/&gt;• Dựng hệ trục cục bộ (e₁, e₂, e₃)&lt;br/&gt;• Quét tiết diện B×H dọc trục thanh&lt;br/&gt;• Chia tam giác sàn (EarClipper / PolygonRegion có lỗ)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="285" y="95" width="275" height="115" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_b_5" value="&lt;b&gt;2b. Nhánh Biến dạng &amp; Gán màu (DT1–DT2)&lt;/b&gt;&lt;br/&gt;• Tọa độ biến dạng: &lt;b&gt;P' = P₀ + k·u&lt;/b&gt;&lt;br/&gt;• Chuẩn hóa: &lt;b&gt;t = |u| / |u|max ∈ [0,1]&lt;/b&gt;&lt;br/&gt;• Tham số đỉnh dọc thanh: t = tI + s·(tJ − tI)&lt;br/&gt;• Ánh xạ UV vào thang màu cầu vồng" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F3FF;strokeColor=#7C3AED;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="285" y="240" width="275" height="125" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_b_6" value="&lt;b&gt;3. Xử lý đỉnh (Vertex Stage)&lt;/b&gt;&lt;br/&gt;• Biến đổi Model → World → View → Projection&lt;br/&gt;• Tính pháp tuyến mặt/đỉnh cho chiếu sáng Phong&lt;br/&gt;• &lt;i&gt;Chủ yếu chạy trên GPU ở chế độ DirectX [Suy luận]&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=1.6;dashed=1;dashPattern=6 3;fontSize=11;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="610" y="150" width="220" height="145" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_b_7" value="&lt;b&gt;4. Cắt xén &amp; Loại bỏ&lt;/b&gt;&lt;br/&gt;• Frustum Clipping (cắt ngoài khối nhìn)&lt;br/&gt;• Back-face Culling (ẩn mặt quay lưng)&lt;br/&gt;• Phép chia phối cảnh → tọa độ màn hình" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=1.6;dashed=1;dashPattern=6 3;fontSize=11;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="875" y="150" width="205" height="145" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_b_8" value="&lt;b&gt;5. Raster hóa &amp; Tô mảnh&lt;/b&gt;&lt;br/&gt;• Biến đổi tam giác / đoạn thẳng thành mảnh (Fragments)&lt;br/&gt;• Z-Buffer (khử mặt khuất)&lt;br/&gt;• Nội suy màu mượt trên mặt (Gouraud / Texture UV cho Contour)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=1.6;dashed=1;dashPattern=6 3;fontSize=11;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1125" y="150" width="225" height="145" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_b_9" value="&lt;b&gt;6. Màn hình&lt;/b&gt;&lt;br/&gt;Framebuffer&lt;br/&gt;(Pixels RGB)&lt;br/&gt;+ Legend" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#475569;strokeWidth=1.5;fontSize=11;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1385" y="165" width="110" height="115" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_b_10" value="SO SÁNH CÁC CHẾ ĐỘ HIỂN THỊ KHÁC NHAU Ở GIAI ĐOẠN NÀO CỦA GRAPHICS PIPELINE" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#1D4ED8;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontSize=12;fontStyle=1;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="30" y="410" width="1460" height="285" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_b_11" value="&lt;b&gt;1. Khung dây (Wireframe)&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;• &lt;b&gt;Khác biệt ở bước 2 &amp; 5:&lt;/b&gt; chỉ vẽ đoạn thẳng trục phần tử (1D) hoặc cạnh đa giác; bỏ qua đùn khối đặc và tô mặt kín.&lt;br/&gt;• Không cần tính chiếu sáng Phong.&lt;br/&gt;• Nhẹ nhất khi xoay mô hình 40 tầng." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="55" y="455" width="325" height="215" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_b_12" value="&lt;b&gt;2. Khử nét khuất (Hidden Line)&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;• &lt;b&gt;Khác biệt ở bước 5 (Z-Buffer):&lt;/b&gt; vẫn raster hóa mặt để ghi độ sâu Z-Buffer, nhưng không tô màu bóng mà chỉ hiện cạnh thấy.&lt;br/&gt;• Giúp quan sát hình khối rõ nét như bản vẽ kỹ thuật." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="410" y="455" width="330" height="215" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_b_13" value="&lt;b&gt;3. Tô bóng khối đặc (Extrude / Shaded)&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;• &lt;b&gt;Khác biệt ở bước 2a &amp; 5:&lt;/b&gt; đùn đủ 6 mặt hình hộp/chữ I (12+ tam giác/thanh), tính pháp tuyến + mô hình chiếu sáng Ambient/Diffuse/Specular.&lt;br/&gt;• Số tam giác tăng mạnh → tốc độ dựng khung thấp hơn Wireframe." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="770" y="455" width="330" height="215" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_b_14" value="&lt;b&gt;4. Biến dạng &amp; Contour màu (DT1–DT2)&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;• &lt;b&gt;Khác biệt ở bước 2b &amp; 5:&lt;/b&gt; dịch chuyển đỉnh theo P' = P₀ + k·u, gán màu theo độ lớn |u| hoặc ứng suất vỏ (độc lập với k), nội suy tuyến tính trên tam giác (tô bóng mượt) kèm thang màu chú giải." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F3FF;strokeColor=#7C3AED;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1130" y="455" width="335" height="215" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_b_15" value="Ghi chú chế độ đồ họa ETABS (Mục B1): Options &gt; Graphics Mode cho phép chọn &lt;b&gt;Standard&lt;/b&gt; (tương thích cao, thiên CPU/GDI+) và &lt;b&gt;DirectX&lt;/b&gt; (tăng tốc phần cứng GPU cho Extrude, Shaded và Contour)." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#475569;strokeWidth=1.5;fontSize=11;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="30" y="725" width="1460" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_b_16" value="Hình khối gốc" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.6;fontSize=11;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="tab_b_3" target="tab_b_4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_b_17" value="Dữ liệu u &amp; k" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.6;fontSize=11;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="tab_b_3" target="tab_b_5">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_b_18" value="Đỉnh &amp; tam giác" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.6;fontSize=11;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="tab_b_4" target="tab_b_6">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_b_19" value="Đỉnh P' &amp; tọa độ màu t" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.6;fontSize=11;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="tab_b_5" target="tab_b_6">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_b_20" value="Tọa độ cắt xén" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.6;fontSize=11;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="tab_b_6" target="tab_b_7">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_b_21" value="Tam giác màn hình" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.6;fontSize=11;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="tab_b_7" target="tab_b_8">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_b_22" value="Pixel hoàn chỉnh" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.6;fontSize=11;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="tab_b_8" target="tab_b_9">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="tab_c" name="C_Camera_PhepChieu">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1480" pageHeight="840" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="tab_c_2" value="CHỦ ĐỀ C — CHUỖI BIẾN ĐỔI CAMERA, PHÉP CHIẾU, ZOOM EXTENTS &amp; LỌC SET LIMITS" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0F172A;strokeColor=#0F172A;fontColor=#FFFFFF;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="30" y="20" width="1420" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_c_3" value="1. CHUỖI BIẾN ĐỔI TỌA ĐỘ 3D → MÀN HÌNH (MVP PIPELINE)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#1D4ED8;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontSize=12;fontStyle=1;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="30" y="85" width="1420" height="185" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_c_4" value="&lt;b&gt;Hệ tọa độ cục bộ&lt;/b&gt;&lt;br/&gt;(Local: e₁, e₂, e₃)&lt;br/&gt;Định nghĩa tiết diện B×H quanh trục thanh" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="55" y="130" width="220" height="115" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_c_5" value="&lt;b&gt;Hệ tọa độ thế giới&lt;/b&gt;&lt;br/&gt;(World: X, Y, Z ↑, mét)&lt;br/&gt;Vị trí thật của công trình trong mô hình" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="325" y="130" width="220" height="115" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_c_6" value="&lt;b&gt;Hệ tọa độ quan sát&lt;/b&gt;&lt;br/&gt;(View / Camera Space)&lt;br/&gt;Ma trận &lt;b&gt;V&lt;/b&gt; từ Eye, Target, Up (Orbit / Pan / Zoom)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="595" y="130" width="235" height="115" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_c_7" value="&lt;b&gt;Phép chiếu (Projection P)&lt;/b&gt;&lt;br/&gt;• &lt;b&gt;Phối cảnh:&lt;/b&gt; FOV (Aperture), vật xa nhỏ lại (3D)&lt;br/&gt;• &lt;b&gt;Song song:&lt;/b&gt; OrthoWidth (Plan, Elevation)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F3FF;strokeColor=#7C3AED;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="880" y="130" width="255" height="115" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_c_8" value="&lt;b&gt;Màn hình (Viewport)&lt;/b&gt;&lt;br/&gt;Ánh xạ NDC [-1,1]² → pixel (0..W, 0..H) + chiều sâu Z" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#475569;strokeWidth=1.5;fontSize=11;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1185" y="130" width="240" height="115" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_c_9" value="2. CÁC CƠ CHẾ ĐIỀU HƯỚNG CAMERA TRONG ETABS &amp; EtabsMini" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#1D4ED8;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontSize=12;fontStyle=1;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="30" y="295" width="920" height="435" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_c_10" value="&lt;b&gt;Orbit quanh tâm vùng chọn (CameraTools.OrbitAbout)&lt;/b&gt;&lt;br/&gt;• Quay cứng cả &lt;b&gt;Eye&lt;/b&gt; và &lt;b&gt;Target&lt;/b&gt; quanh điểm pivot (tâm cấu kiện chọn) bằng công thức quay &lt;b&gt;Rodrigues&lt;/b&gt;.&lt;br/&gt;• Khoảng cách R không đổi; điểm pivot giữ nguyên vị trí trên màn hình khi xoay.&lt;br/&gt;• Ngăn lật camera bằng giới hạn góc ngẩng φ ∈ [-1.55, 1.55] rad." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="55" y="340" width="415" height="165" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_c_11" value="&lt;b&gt;Zoom tại con trỏ (ZoomAtCursor &amp; ZoomAt)&lt;/b&gt;&lt;br/&gt;• Bắn tia từ pixel chuột cắt mặt phẳng qua Target vuông góc hướng nhìn → điểm &lt;b&gt;P&lt;/b&gt;.&lt;br/&gt;• Thu/phóng khoảng cách theo hệ số k:&lt;br/&gt;  &lt;b&gt;Eye' = P + k·(Eye − P)&lt;/b&gt;, &lt;b&gt;Target' = P + k·(Target − P)&lt;/b&gt;.&lt;br/&gt;• Kết quả: điểm P dưới con trỏ chuột đứng yên trên màn hình." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="500" y="340" width="425" height="165" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_c_12" value="&lt;b&gt;Zoom Extents (Restore Full View)&lt;/b&gt;&lt;br/&gt;• Tính hộp bao toàn mô hình (AABB) → tâm C và bán kính cầu bao R.&lt;br/&gt;• Đặt Target = C, tính khoảng cách tối thiểu để thấy trọn cầu bao:&lt;br/&gt;  &lt;b&gt;d = R / sin(FOV / 2)&lt;/b&gt; (có xét tỷ lệ khung hình W/H).&lt;br/&gt;• Áp dụng cho cả Phối cảnh và Song song." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="55" y="535" width="415" height="170" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_c_13" value="&lt;b&gt;Đổi Phối cảnh ↔ Trực giao giữ cỡ hình (SetProjection)&lt;/b&gt;&lt;br/&gt;• Để mô hình không bị nhảy to/nhỏ đột ngột tại mặt phẳng Target:&lt;br/&gt;  &lt;b&gt;OrthoWidth = 2 · R · tan(FOV / 2)&lt;/b&gt;&lt;br/&gt;• Ngược lại từ Trực giao → Phối cảnh:&lt;br/&gt;  &lt;b&gt;R = OrthoWidth / (2 · tan(FOV / 2))&lt;/b&gt;." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F3FF;strokeColor=#7C3AED;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="500" y="535" width="425" height="170" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_c_14" value="3. CƠ CHẾ LỌC SET LIMITS (C7) — LỌC ĐỐI TƯỢNG, KHÔNG CẮT HÌNH" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#1D4ED8;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontSize=12;fontStyle=1;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="980" y="295" width="470" height="435" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_c_15" value="&lt;b&gt;Hộp giới hạn tọa độ [XMin..XMax] × [YMin..YMax] × [ZMin..ZMax]&lt;/b&gt;&lt;br/&gt;Ví dụ: đặt X ∈ [0; 9 m] cắt ngang giữa nhịp X = [6; 12 m], hoặc Chỉ T2: Z ∈ [3.6; 7.2 m]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1005" y="345" width="420" height="95" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_c_16" value="&lt;b&gt;Kiểm tra ViewLimits.Allows(element)&lt;/b&gt;&lt;br/&gt;MỌI nút/đỉnh của cấu kiện có nằm trong hộp (sai số 1 mm) không?" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F3FF;strokeColor=#7C3AED;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1005" y="475" width="420" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_c_17" value="&lt;b&gt;ĐÚNG → HIỂN THỊ&lt;/b&gt;&lt;br/&gt;Vẽ nguyên cấu kiện (dầm, cột, sàn trọn trong hộp)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1005" y="610" width="195" height="95" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_c_18" value="&lt;b&gt;SAI → ẨN HẲN&lt;/b&gt;&lt;br/&gt;Không cắt cụt hình học (dầm vượt qua X=9m biến mất toàn bộ)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=1.6;dashed=1;dashPattern=6 3;fontSize=11;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="610" width="195" height="95" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_c_19" value="Ma trận M" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.6;fontSize=11;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="tab_c_4" target="tab_c_5">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_c_20" value="Ma trận V" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.6;fontSize=11;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="tab_c_5" target="tab_c_6">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_c_21" value="Ma trận P" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.6;fontSize=11;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="tab_c_6" target="tab_c_7">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_c_22" value="Viewport" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.6;fontSize=11;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="tab_c_7" target="tab_c_8">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_c_23" value="Truyền hộp giới hạn" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.6;fontSize=11;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="tab_c_15" target="tab_c_16">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_c_24" value="Tất cả đỉnh ∈ hộp" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.6;fontSize=11;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="tab_c_16" target="tab_c_17">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_c_25" value="Có đỉnh ngoài hộp" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.6;fontSize=11;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="tab_c_16" target="tab_c_18">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="tab_d" name="D_Chon_BatDiem">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1500" pageHeight="860" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="tab_d_2" value="CHỦ ĐỀ D — CHUỖI SỰ KIỆN CHỌN ĐỐI TƯỢNG (RAY CASTING / WINDOW / CROSSING) &amp; BẮT ĐIỂM 2D" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0F172A;strokeColor=#0F172A;fontColor=#FFFFFF;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="30" y="20" width="1440" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_d_3" value="1. LUỒNG CHỌN ĐỐI TƯỢNG 3D (RAY CASTING &amp; KHUNG CHỌN WINDOW / CROSSING)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#1D4ED8;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontSize=12;fontStyle=1;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="30" y="85" width="1440" height="355" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_d_4" value="&lt;b&gt;Sự kiện chuột 3D&lt;/b&gt;&lt;br/&gt;MouseDown → Move → Up&lt;br/&gt;• Đứng yên (&amp;lt; 4 px): &lt;b&gt;Nhấp đơn&lt;/b&gt;&lt;br/&gt;• Kéo rộng: &lt;b&gt;Khung chọn&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="55" y="195" width="195" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_d_5" value="&lt;b&gt;Bắn tia (OrbitCamera.RayFromPixel)&lt;/b&gt;&lt;br/&gt;Chuyển pixel (mx, my) → tia 3D&lt;br/&gt;&lt;b&gt;R(λ) = Origin + λ·Dir&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="300" y="120" width="235" height="105" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_d_6" value="&lt;b&gt;Lọc nhanh hộp bao (HitAabb)&lt;/b&gt;&lt;br/&gt;Thuật toán Slab test loại ngay cấu kiện tia không cắt AABB" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="580" y="120" width="235" height="105" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_d_7" value="&lt;b&gt;Giao tia–tam giác (Möller–Trumbore)&lt;/b&gt;&lt;br/&gt;Tính (u, v, λ) cho từng tam giác của lưới; chọn cấu kiện có &lt;b&gt;λ &gt; 0 nhỏ nhất&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="860" y="120" width="275" height="105" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_d_8" value="&lt;b&gt;Phân biệt chiều kéo khung&lt;/b&gt;&lt;br/&gt;• Trái → Phải (x₂ &amp;gt; x₁): &lt;b&gt;WINDOW&lt;/b&gt; (xanh dương nét liền)&lt;br/&gt;• Phải → Trái (x₂ &amp;lt; x₁): &lt;b&gt;CROSSING&lt;/b&gt; (xanh lá nét đứt)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F3FF;strokeColor=#7C3AED;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="300" y="285" width="250" height="125" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_d_9" value="&lt;b&gt;Thuật toán kiểm tra chiếu 2D (SelectionBox.Select3D / SelectPlan)&lt;/b&gt;&lt;br/&gt;• Chiếu đoạn/đa giác cấu kiện lên màn hình (có cắt mặt phẳng gần &lt;b&gt;ClipNear&lt;/b&gt;)&lt;br/&gt;• &lt;b&gt;WINDOW:&lt;/b&gt; chọn khi &lt;b&gt;TẤT CẢ&lt;/b&gt; đỉnh nằm trong hình chữ nhật khung&lt;br/&gt;• &lt;b&gt;CROSSING:&lt;/b&gt; chọn khi có đỉnh trong khung HOẶC cạnh cắt khung (thuật toán cắt đoạn &lt;b&gt;Liang–Barsky&lt;/b&gt;) HOẶC khung nằm trong đa giác sàn" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F3FF;strokeColor=#7C3AED;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="600" y="285" width="535" height="125" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_d_10" value="&lt;b&gt;Cập nhật Selection &amp; UI&lt;/b&gt;&lt;br/&gt;• Giữ Ctrl: cộng dồn / đảo trạng thái&lt;br/&gt;• Tô sáng màu cam đồng bộ cả 3D &amp; 2D&lt;br/&gt;• Cập nhật bảng Thuộc tính &amp; kích hoạt Đổi tiết diện hàng loạt" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1190" y="195" width="255" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_d_11" value="2. CHUỖI SỰ KIỆN BẮT ĐIỂM 2D (PlanSnap) &amp; MÁY TRẠNG THÁI VẼ CẤU KIỆN (DrawController)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#1D4ED8;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontSize=12;fontStyle=1;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="30" y="470" width="1440" height="325" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_d_12" value="&lt;b&gt;Rê chuột trên PlanView 2D&lt;/b&gt;&lt;br/&gt;Ánh xạ pixel → tọa độ thế giới (x, y) qua &lt;b&gt;PlanMapper&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="55" y="530" width="200" height="115" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_d_13" value="&lt;b&gt;Bắt điểm ưu tiên trong bán kính 15 px (PlanSnap)&lt;/b&gt;&lt;br/&gt;1. &lt;b&gt;GridPoint&lt;/b&gt; (giao điểm lưới trục — vòng tròn đỏ)&lt;br/&gt;2. &lt;b&gt;ElementPoint&lt;/b&gt; (đầu cột/dầm/tường/sàn)&lt;br/&gt;3. &lt;b&gt;GridLine&lt;/b&gt; (chiếu vuông góc lên đường trục)&lt;br/&gt;4. &lt;b&gt;Điểm tự do&lt;/b&gt; (làm tròn bước 5 cm = 0.05 m)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="300" y="515" width="360" height="145" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_d_14" value="&lt;b&gt;Máy trạng thái DrawController&lt;/b&gt;&lt;br/&gt;• 1 điểm: Cột (Grid), Sàn theo ô (SlabBay)&lt;br/&gt;• 2 điểm: Dầm, Tường 2 điểm, Sàn/Lỗ chữ nhật&lt;br/&gt;• Nhiều điểm: Sàn/Lỗ đa giác (khép khi bấm điểm đầu / Enter)&lt;br/&gt;• &lt;b&gt;Esc:&lt;/b&gt; hủy nét đang vẽ → về Select" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F3FF;strokeColor=#7C3AED;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="710" y="515" width="345" height="145" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_d_15" value="&lt;b&gt;ElementBuilder + UndoStack&lt;/b&gt;&lt;br/&gt;• Tạo cấu kiện cho &lt;b&gt;Một tầng&lt;/b&gt; hoặc &lt;b&gt;Mọi tầng&lt;/b&gt;&lt;br/&gt;• Dùng chung nút sẵn có (merge tolerance)&lt;br/&gt;• Đóng gói thành 1 bước Command → Ctrl+Z / Ctrl+Y&lt;br/&gt;• Phát sự kiện cập nhật đồng thời 2D &amp; 3D" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1105" y="515" width="340" height="145" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_d_16" value="&lt;b&gt;Đối chiếu ETABS thật (Mục D1–D5):&lt;/b&gt; ETABS hỗ trợ Ctrl+Click mở danh sách đối tượng chồng nhau; vẽ dầm theo chuỗi click + bắt điểm &lt;i&gt;Snap Options&lt;/i&gt; (Grid Intersections, Ends/Midpoints); chọn theo &lt;i&gt;Window/Crossing&lt;/i&gt;, chọn theo mặt phẳng tọa độ (&lt;i&gt;Select &gt; Coordinate Specification&lt;/i&gt;) và theo tiết diện (&lt;i&gt;Select &gt; Properties&lt;/i&gt;)." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#475569;strokeWidth=1.5;fontSize=11;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="55" y="695" width="1390" height="75" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_d_17" value="Nhấp đơn" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.6;fontSize=11;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="tab_d_4" target="tab_d_5">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_d_18" value="Tia 3D" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.6;fontSize=11;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="tab_d_5" target="tab_d_6">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_d_19" value="Ứng viên trúng AABB" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.6;fontSize=11;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="tab_d_6" target="tab_d_7">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_d_20" value="ID cấu kiện gần nhất" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.6;fontSize=11;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="tab_d_7" target="tab_d_10">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_d_21" value="Kéo khung" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.6;fontSize=11;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="tab_d_4" target="tab_d_8">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_d_22" value="Chế độ khung" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.6;fontSize=11;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="tab_d_8" target="tab_d_9">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_d_23" value="Tập ID cấu kiện" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.6;fontSize=11;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="tab_d_9" target="tab_d_10">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_d_24" value="Tọa độ thô" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.6;fontSize=11;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="tab_d_12" target="tab_d_13">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_d_25" value="SnapResult (X, Y, Kind)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.6;fontSize=11;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="tab_d_13" target="tab_d_14">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_d_26" value="Hoàn thành hình vẽ" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.6;fontSize=11;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="tab_d_14" target="tab_d_15">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="tab_e" name="E_HieuNang_TraoDoi">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1480" pageHeight="820" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="tab_e_2" value="CHỦ ĐỀ E — TỐI ƯU HIỆU NĂNG MÔ HÌNH LỚN, THÍ NGHIỆM E3 (5–40 TẦNG) &amp; TRAO ĐỔI DỮ LIỆU" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0F172A;strokeColor=#0F172A;fontColor=#FFFFFF;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="30" y="20" width="1420" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_e_3" value="1. CÁC KỸ THUẬT TỐI ƯU ĐỒ HỌA CHO MÔ HÌNH &gt;10.000 CẤU KIỆN [Lý thuyết &amp; Suy luận cho ETABS]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#D97706;strokeWidth=2;dashed=1;dashPattern=8 4;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontSize=12;fontStyle=1;fontColor=#92400E;" vertex="1" parent="1">
+          <mxGeometry x="30" y="85" width="1420" height="230" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_e_4" value="&lt;b&gt;Instancing (Vẽ nhân bản)&lt;/b&gt;&lt;br/&gt;Hàng trăm cột/dầm cùng tiết diện dùng chung 1 bộ đệm đỉnh (VBO) trên GPU, chỉ truyền ma trận biến đổi khác nhau." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=1.6;dashed=1;dashPattern=6 3;fontSize=11;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="55" y="130" width="250" height="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_e_5" value="&lt;b&gt;Frustum Culling&lt;/b&gt;&lt;br/&gt;Loại bỏ ngay các khối bao (AABB) nằm ngoài hình chóp cụt tầm nhìn camera trước khi gửi xuống bước raster hóa." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=1.6;dashed=1;dashPattern=6 3;fontSize=11;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="330" y="130" width="250" height="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_e_6" value="&lt;b&gt;Cấu trúc không gian (BVH)&lt;/b&gt;&lt;br/&gt;Cây khối bao phân cấp giảm độ phức tạp truy vấn chọn tia và culling từ O(N) xuống O(log N)." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=1.6;dashed=1;dashPattern=6 3;fontSize=11;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="605" y="130" width="255" height="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_e_7" value="&lt;b&gt;Batching (Gộp lệnh vẽ)&lt;/b&gt;&lt;br/&gt;Gộp nhiều phần tử cùng vật liệu/trạng thái thành ít Draw Call để giảm nghẽn cổ chai CPU→GPU." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=1.6;dashed=1;dashPattern=6 3;fontSize=11;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="885" y="130" width="255" height="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_e_8" value="&lt;b&gt;LOD (Mức chi tiết)&lt;/b&gt;&lt;br/&gt;Khi xoay nhanh hoặc nhìn xa, giảm chi tiết hiển thị (chuyển tạm sang khung dây / ẩn nhãn) để giữ mượt." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=1.6;dashed=1;dashPattern=6 3;fontSize=11;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1165" y="130" width="260" height="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_e_9" value="2. QUY TRÌNH ĐO HIỆU NĂNG THỰC NGHIỆM E3 (4 MÔ HÌNH THẬT ĐÃ DỰNG)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#1D4ED8;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontSize=12;fontStyle=1;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="30" y="345" width="760" height="395" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_e_10" value="&lt;b&gt;5 tầng&lt;/b&gt;&lt;br/&gt;315 phần tử&lt;br/&gt;Nha05Tang.EDB" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="55" y="395" width="155" height="105" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_e_11" value="&lt;b&gt;10 tầng&lt;/b&gt;&lt;br/&gt;630 phần tử&lt;br/&gt;Nha10Tang.EDB" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="235" y="395" width="155" height="105" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_e_12" value="&lt;b&gt;20 tầng&lt;/b&gt;&lt;br/&gt;1.260 phần tử&lt;br/&gt;Nha20Tang.EDB" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="415" y="395" width="155" height="105" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_e_13" value="&lt;b&gt;40 tầng&lt;/b&gt;&lt;br/&gt;2.520 phần tử&lt;br/&gt;Nha40Tang.EDB" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="595" y="395" width="170" height="105" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_e_14" value="&lt;b&gt;Phương pháp đo thống nhất (40 lượt đo bằng OBS Studio 60 fps):&lt;/b&gt;&lt;br/&gt;• Giữ nguyên kích thước cửa sổ, độ phân giải màn hình và góc nhìn 3D.&lt;br/&gt;• Với mỗi mô hình: đo &lt;b&gt;5 lần chế độ Wireframe&lt;/b&gt; + &lt;b&gt;5 lần chế độ Extrude&lt;/b&gt;.&lt;br/&gt;• Đếm số khung hình Δf từ lúc bấm lệnh làm mới đến khi vẽ xong → &lt;b&gt;t (ms) = Δf × (1000 / 60)&lt;/b&gt;.&lt;br/&gt;• Ghi rõ cấu hình CPU / GPU / RAM / độ phân giải và lập đồ thị so sánh xu hướng tăng theo số phần tử." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="55" y="545" width="710" height="170" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_e_15" value="3. HỆ SINH THÁI TRAO ĐỔI DỮ LIỆU (FILE &gt; IMPORT / EXPORT)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#1D4ED8;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontSize=12;fontStyle=1;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="820" y="345" width="630" height="395" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_e_16" value="&lt;b&gt;Mô hình ETABS&lt;/b&gt;&lt;br/&gt;(.EDB / .e2k)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F3FF;strokeColor=#7C3AED;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1030" y="495" width="210" height="95" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_e_17" value="&lt;b&gt;IFC (OpenBIM)&lt;/b&gt;&lt;br/&gt;Trao đổi liên phần mềm BIM" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="850" y="390" width="210" height="75" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_e_18" value="&lt;b&gt;Revit (CSiXRevit)&lt;/b&gt;&lt;br/&gt;Đồng bộ mô hình phân tích ↔ BIM" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1215" y="390" width="210" height="75" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_e_19" value="&lt;b&gt;DXF / DWG&lt;/b&gt;&lt;br/&gt;Nhập lưới/sàn; xuất mặt bằng 2D sang AutoCAD" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="850" y="625" width="210" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_e_20" value="&lt;b&gt;Excel / CSV / Text&lt;/b&gt;&lt;br/&gt;Bảng chuyển vị, nội lực (chuyenvi.csv)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1215" y="625" width="210" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_e_21" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.6;fontSize=11;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="tab_e_10" target="tab_e_14">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_e_22" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.6;fontSize=11;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="tab_e_11" target="tab_e_14">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_e_23" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.6;fontSize=11;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="tab_e_12" target="tab_e_14">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_e_24" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.6;fontSize=11;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="tab_e_13" target="tab_e_14">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_e_25" value="Import/Export" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.6;fontSize=11;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="tab_e_16" target="tab_e_17">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_e_26" value="Plugin" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.6;fontSize=11;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="tab_e_16" target="tab_e_18">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_e_27" value="2D/3D CAD" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.6;fontSize=11;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="tab_e_16" target="tab_e_19">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_e_28" value="Bảng số liệu" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.6;fontSize=11;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="tab_e_16" target="tab_e_20">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="tab_f" name="F_SinhBanVe2D">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1480" pageHeight="800" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="tab_f_2" value="CHỦ ĐỀ F — CƠ CHẾ HIỂN THỊ MẶT BẰNG / MẶT ĐỨNG TRONG ETABS &amp; XUẤT BẢN VẼ 2D DXF/DWG" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0F172A;strokeColor=#0F172A;fontColor=#FFFFFF;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="30" y="20" width="1420" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_f_3" value="1. HIỂN THỊ MẶT BẰNG THEO CAO ĐỘ TẦNG (STORY) VS MẶT PHẲNG THAM CHIẾU (REFERENCE PLANE — MỤC F4)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#1D4ED8;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontSize=12;fontStyle=1;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="30" y="85" width="1420" height="300" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_f_4" value="&lt;b&gt;Mô hình kết cấu 3D ETABS&lt;/b&gt;&lt;br/&gt;• Cột, dầm, sàn đều gắn thuộc tính &lt;b&gt;Story&lt;/b&gt;&lt;br/&gt;• Ví dụ: Story2 tại Z = 7.2 m&lt;br/&gt;• Tạo thêm &lt;b&gt;Reference Plane&lt;/b&gt; giữa tầng (Z = 5.4 m)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="55" y="155" width="260" height="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_f_5" value="&lt;b&gt;Khung nhìn Plan tại cao độ Story2 (Z = 7.2 m)&lt;/b&gt;&lt;br/&gt;• Chiếu song song (Orthographic) từ trên xuống&lt;br/&gt;• Hiển thị đầy đủ dầm, sàn, cột gắn Story2 + nhãn tiết diện tự động cập nhật khi đổi tiết diện (Mục F2)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="390" y="125" width="450" height="105" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_f_6" value="&lt;b&gt;Khung nhìn Plan tại Reference Plane giữa tầng (Z = 5.4 m)&lt;/b&gt;&lt;br/&gt;• Kiểm chứng thí nghiệm F4: có xuất hiện dầm/sàn hay chỉ hiện lưới &amp; giao điểm cột?&lt;br/&gt;• Kết luận ETABS lọc chủ yếu theo &lt;b&gt;cao độ tầng gắn kết (Story)&lt;/b&gt; thay vì cắt lưới tam giác như BIM (Revit)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F3FF;strokeColor=#7C3AED;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="390" y="255" width="450" height="105" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_f_7" value="&lt;b&gt;Khung nhìn Mặt đứng (Elevation — Mục F5)&lt;/b&gt;&lt;br/&gt;• Chiếu song song vuông góc theo từng &lt;b&gt;trục lưới&lt;/b&gt; (ví dụ Trục 1 và Trục A)&lt;br/&gt;• Hiển thị toàn bộ khung phẳng (cột + dầm nằm trên trục đó) kèm cao độ tầng &amp; nhãn phần tử&lt;br/&gt;• Không phân biệt nét cắt đậm / nét thấy mảnh / hatch vật liệu theo tiêu chuẩn TCVN bản vẽ kiến trúc–kết cấu (Mục F1)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="915" y="155" width="505" height="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_f_8" value="2. QUY TRÌNH XUẤT DXF/DWG SANG AUTOCAD &amp; ĐỐI CHIẾU BẢN VẼ TRIỂN KHAI (MỤC F3 &amp; F6)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#1D4ED8;strokeWidth=2;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontSize=12;fontStyle=1;fontColor=#1E3A8A;" vertex="1" parent="1">
+          <mxGeometry x="30" y="415" width="1420" height="320" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_f_9" value="&lt;b&gt;ETABS: File &gt; Export &gt; .DXF/.DWG&lt;/b&gt;&lt;br/&gt;Xuất hình chiếu 2D của mặt bằng / mặt đứng tại thời điểm xuất" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="55" y="470" width="265" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_f_10" value="&lt;b&gt;Tệp DXF/DWG tĩnh (Snapshot)&lt;/b&gt;&lt;br/&gt;• Chỉ gồm đối tượng 2D cơ bản (Line, Polyline, Text) theo Layer&lt;br/&gt;• &lt;b&gt;Không còn liên kết động&lt;/b&gt; với .EDB (sửa ETABS thì DXF cũ không tự đổi — Mục F3)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=1.6;dashed=1;dashPattern=6 3;fontSize=11;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="395" y="470" width="310" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_f_11" value="&lt;b&gt;Mở kiểm tra trong AutoCAD (F6)&lt;/b&gt;&lt;br/&gt;• Đúng hình học trục lưới, vị trí tim dầm/cột/sàn&lt;br/&gt;• Thường thiếu: kích thước chi tiết, thép dọc/đai, ký hiệu cắt–mặt cắt, khung tên, chiều dày nét in" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F3FF;strokeColor=#7C3AED;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="780" y="470" width="310" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_f_12" value="&lt;b&gt;Triển khai bản vẽ thi công&lt;/b&gt;&lt;br/&gt;Kỹ sư phải biên tập lại trong AutoCAD / Revit / phần mềm triển khai riêng" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1160" y="470" width="265" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_f_13" value="&lt;b&gt;Liên hệ EtabsMini (PlanView.cs):&lt;/b&gt; Cửa sổ bên trái vẽ mặt bằng 2D bằng phép chiếu song song (&lt;code&gt;PlanMapper&lt;/code&gt;) lọc theo tầng đang chọn (&lt;code&gt;Story&lt;/code&gt;), đồng bộ trực tiếp vùng chọn và chỉnh sửa tiết diện với khung nhìn 3D (&lt;code&gt;SceneBuilder&lt;/code&gt;)." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#475569;strokeWidth=1.5;fontSize=11;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="55" y="625" width="1370" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_f_14" value="Chọn Story2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.6;fontSize=11;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="tab_f_4" target="tab_f_5">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_f_15" value="Chọn Reference Plane" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.6;fontSize=11;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="tab_f_4" target="tab_f_6">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_f_16" value="Chọn trục lưới" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.6;fontSize=11;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="tab_f_4" target="tab_f_7">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="185" y="370"/>
+              <mxPoint x="1167" y="370"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tab_f_17" value="Xuất 1 chiều" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.6;fontSize=11;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="tab_f_9" target="tab_f_10">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_f_18" value="Mở bằng AutoCAD" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.6;fontSize=11;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="tab_f_10" target="tab_f_11">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_f_19" value="Bổ sung chi tiết" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.6;fontSize=11;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="tab_f_11" target="tab_f_12">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="tab_uml" name="ClassDiagram_EtabsMini">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1640" pageHeight="1080" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="tab_uml_2" value="SƠ ĐỒ LỚP (CLASS DIAGRAM) CHƯƠNG TRÌNH MINH HỌA EtabsMini — BẢN 214 KIỂM THỬ (.NET 8 / WPF)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0F172A;strokeColor=#0F172A;fontColor=#FFFFFF;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="25" y="15" width="1590" height="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_uml_3" value="PACKAGE: btl_thinh_khuyen_tuyen.Core (31 tệp .cs — Thuần C#, KHÔNG phụ thuộc WPF)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#334155;strokeWidth=1.8;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontSize=12;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="25" y="75" width="1130" height="885" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_uml_4" value="&lt;b&gt;StructuralModel&lt;/b&gt;&lt;br/&gt;───────────────&lt;br/&gt;+ Grid: GridSystem&lt;br/&gt;+ Stories: List&amp;lt;Story&amp;gt;&lt;br/&gt;+ Nodes: List&amp;lt;Node&amp;gt;&lt;br/&gt;+ Elements: List&amp;lt;StructuralElement&amp;gt;&lt;br/&gt;+ event Changed&lt;br/&gt;+ BuildFrameFromGrid() / Bounds()" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1E40AF;strokeWidth=1.4;fontSize=10;fontColor=#0F172A;align=left;verticalAlign=top;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="45" y="115" width="265" height="135" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_uml_5" value="&lt;b&gt;«abstract» StructuralElement&lt;/b&gt;&lt;br/&gt;───────────────&lt;br/&gt;+ Name: string&lt;br/&gt;+ Material: MaterialDef&lt;br/&gt;+ BuildMesh(): MeshData&lt;br/&gt;+ Volume(): double" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1E40AF;strokeWidth=1.4;fontSize=10;fontColor=#0F172A;align=left;verticalAlign=top;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="350" y="115" width="255" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_uml_6" value="&lt;b&gt;«interface» ISection&lt;/b&gt;&lt;br/&gt;───────────────&lt;br/&gt;+ Name / Area / Profile2D()&lt;br/&gt;◁ &lt;b&gt;RectSection(B, H)&lt;/b&gt;&lt;br/&gt;◁ &lt;b&gt;ISectionShape(H,Bf,Tw,Tf)&lt;/b&gt;&lt;br/&gt;+ SectionFactory.Parse()" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#047857;strokeWidth=1.4;fontSize=10;fontColor=#0F172A;align=left;verticalAlign=top;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="645" y="115" width="230" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_uml_7" value="&lt;b&gt;ModelFactory &amp;amp; StructureEditor&lt;/b&gt;&lt;br/&gt;───────────────&lt;br/&gt;+ CreateHouse3x4() → 60/93/36&lt;br/&gt;+ Summarize(): ModelSummary&lt;br/&gt;+ EditGrids() / EditStories()&lt;br/&gt;+ ElementInfo.Shape()" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1E40AF;strokeWidth=1.4;fontSize=10;fontColor=#0F172A;align=left;verticalAlign=top;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="905" y="115" width="230" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_uml_8" value="&lt;b&gt;Column&lt;/b&gt;&lt;br/&gt;───&lt;br/&gt;+ I, J: Node&lt;br/&gt;+ Section" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1E40AF;strokeWidth=1.4;fontSize=10;fontColor=#0F172A;align=left;verticalAlign=top;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="335" y="265" width="120" height="72" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_uml_9" value="&lt;b&gt;Beam&lt;/b&gt;&lt;br/&gt;───&lt;br/&gt;+ I, J: Node&lt;br/&gt;+ Section" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1E40AF;strokeWidth=1.4;fontSize=10;fontColor=#0F172A;align=left;verticalAlign=top;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="465" y="265" width="120" height="72" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_uml_10" value="&lt;b&gt;Slab&lt;/b&gt;&lt;br/&gt;───&lt;br/&gt;+ Boundary, Holes&lt;br/&gt;+ Thickness" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1E40AF;strokeWidth=1.4;fontSize=10;fontColor=#0F172A;align=left;verticalAlign=top;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="595" y="265" width="135" height="72" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_uml_11" value="&lt;b&gt;Wall&lt;/b&gt;&lt;br/&gt;───&lt;br/&gt;+ 4 Nodes (I,J,K,L)&lt;br/&gt;+ Thickness" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1E40AF;strokeWidth=1.4;fontSize=10;fontColor=#0F172A;align=left;verticalAlign=top;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="740" y="265" width="135" height="72" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_uml_12" value="&lt;b&gt;Geometry (6 tệp)&lt;/b&gt;&lt;br/&gt;───────────────&lt;br/&gt;• &lt;b&gt;Vec3 / P2&lt;/b&gt;: toán tử vector, Dot, Cross&lt;br/&gt;• &lt;b&gt;MeshData&lt;/b&gt;: Positions, Normals, Indices, SignedVolume&lt;br/&gt;• &lt;b&gt;Extruder&lt;/b&gt;: LocalAxes(e₁,e₂,e₃), Extrude, ExtrudeSlab&lt;br/&gt;• &lt;b&gt;EarClipper&lt;/b&gt;: tam giác hóa đa giác đơn&lt;br/&gt;• &lt;b&gt;PolygonRegion&lt;/b&gt;: chia dải hình thang sàn có lỗ&lt;br/&gt;• &lt;b&gt;MeshExtensions&lt;/b&gt;: Append, Segment" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1E40AF;strokeWidth=1.4;fontSize=10;fontColor=#0F172A;align=left;verticalAlign=top;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="45" y="385" width="340" height="145" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_uml_13" value="&lt;b&gt;Analysis — Minh họa đặc trưng B (3 tệp)&lt;/b&gt;&lt;br/&gt;───────────────&lt;br/&gt;• &lt;b&gt;DisplacementField&lt;/b&gt;: Deformed(n, k) = P₀ + k·u;&lt;br/&gt;  Synthetic(), FromCsv(), LoadCsv(), ToCsv()&lt;br/&gt;• &lt;b&gt;FramePlane&lt;/b&gt;: lọc cột/dầm theo trục lưới (A–E, 1–4)&lt;br/&gt;• &lt;b&gt;ColorMap&lt;/b&gt;: Normalize(), Rainbow(t),&lt;br/&gt;  VertexParameter(mesh, I, J, tI, tJ)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1E40AF;strokeWidth=1.4;fontSize=10;fontColor=#0F172A;align=left;verticalAlign=top;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="410" y="385" width="360" height="145" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_uml_14" value="&lt;b&gt;Display &amp;amp; IO (2 tệp)&lt;/b&gt;&lt;br/&gt;───────────────&lt;br/&gt;• &lt;b&gt;ViewLimits&lt;/b&gt;: hộp [XMin..XMax]×[YMin..YMax]×[ZMin..ZMax]&lt;br/&gt;  Allows(e): lọc nguyên đối tượng (không cắt hình)&lt;br/&gt;  SetBox(), ResetTo()&lt;br/&gt;• &lt;b&gt;ModelFile&lt;/b&gt;: Save / Load định dạng JSON &lt;b&gt;.etabsmini&lt;/b&gt;&lt;br/&gt;  (lưới, tầng, nút có ID, cấu kiện tham chiếu nút)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1E40AF;strokeWidth=1.4;fontSize=10;fontColor=#0F172A;align=left;verticalAlign=top;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="795" y="385" width="340" height="145" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_uml_15" value="&lt;b&gt;Interaction — Camera (2 tệp, Chủ đề C)&lt;/b&gt;&lt;br/&gt;───────────────&lt;br/&gt;• &lt;b&gt;OrbitCamera&lt;/b&gt;: Eye, Target, R, Theta, Phi, FOV,&lt;br/&gt;  Orthographic, OrthoWidth; Pan(), ZoomAt(),&lt;br/&gt;  ZoomExtents(), RayFromPixel(), Project()&lt;br/&gt;• &lt;b&gt;CameraTools&lt;/b&gt;: OrbitAbout(pivot), PointUnderCursor(),&lt;br/&gt;  ZoomAtCursor(), SetProjection(), PickHit()" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1E40AF;strokeWidth=1.4;fontSize=10;fontColor=#0F172A;align=left;verticalAlign=top;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="45" y="570" width="355" height="165" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_uml_16" value="&lt;b&gt;Interaction — Chọn &amp;amp; Bắt điểm (5 tệp, Chủ đề D)&lt;/b&gt;&lt;br/&gt;───────────────&lt;br/&gt;• &lt;b&gt;Picking&lt;/b&gt;: HitPlane(), HitAabb(), HitTriangle()&lt;br/&gt;  (Möller–Trumbore), HitMesh(), SnapToGrid()&lt;br/&gt;• &lt;b&gt;SelectionBox&lt;/b&gt;: Select3D(), SelectPlan(),&lt;br/&gt;  SegmentHitsRect() (Liang–Barsky), ClipNear()&lt;br/&gt;• &lt;b&gt;PlanMapper / PlanQuery / PlanSnap&lt;/b&gt;: bắt điểm 15 px" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1E40AF;strokeWidth=1.4;fontSize=10;fontColor=#0F172A;align=left;verticalAlign=top;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="425" y="570" width="360" height="165" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_uml_17" value="&lt;b&gt;Drawing — Dựng hình (3 tệp)&lt;/b&gt;&lt;br/&gt;───────────────&lt;br/&gt;• &lt;b&gt;DrawController&lt;/b&gt;: máy trạng thái 11 công cụ (DrawTool)&lt;br/&gt;• &lt;b&gt;ElementBuilder&lt;/b&gt;: sinh cột, dầm, tường, sàn, lỗ&lt;br/&gt;  (Một tầng / Mọi tầng), chống trùng tên (NameSource)&lt;br/&gt;• &lt;b&gt;EditTools &amp;amp; ElementCloner&lt;/b&gt;: Copy, Move,&lt;br/&gt;  ReplicateAllStories" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1E40AF;strokeWidth=1.4;fontSize=10;fontColor=#0F172A;align=left;verticalAlign=top;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="810" y="570" width="325" height="165" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_uml_18" value="&lt;b&gt;Commands — Mẫu thiết kế Command &amp;amp; Undo/Redo (3 tệp)&lt;/b&gt;&lt;br/&gt;────────────────────────────────────────────────────────────────────────────────────────&lt;br/&gt;• &lt;b&gt;«interface» IUndoableCommand&lt;/b&gt;: Do(), Undo(), Description&lt;br/&gt;• Các lệnh cụ thể: &lt;b&gt;AddElementCommand&lt;/b&gt;, &lt;b&gt;RemoveElementCommand&lt;/b&gt;, &lt;b&gt;ChangeSectionCommand&lt;/b&gt;, &lt;b&gt;BatchCommand&lt;/b&gt; (đổi tiết diện hàng loạt 1 bước Undo), &lt;b&gt;ChangeThicknessCommand&lt;/b&gt;, &lt;b&gt;ChangeOpeningsCommand&lt;/b&gt;, &lt;b&gt;ReplaceStateCommand&lt;/b&gt; (sửa lưới/tầng)&lt;br/&gt;• &lt;b&gt;UndoStack&lt;/b&gt;: Execute(), Undo(), Redo(), CanUndo, CanRedo" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#047857;strokeWidth=1.4;fontSize=10;fontColor=#0F172A;align=left;verticalAlign=top;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="45" y="770" width="1090" height="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_uml_19" value="PACKAGE: btl_thinh_khuyen_tuyen (WPF — 16 tệp)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#334155;strokeWidth=1.8;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontSize=12;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="1185" y="75" width="430" height="620" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_uml_20" value="&lt;b&gt;MainWindow : Window (8 tệp partial)&lt;/b&gt;&lt;br/&gt;─────────────────────────&lt;br/&gt;• MainWindow.xaml(.cs): khởi tạo, FitToScreen, RefreshAll()&lt;br/&gt;• .Ui.cs / .Panels.cs: thanh công cụ, Slider k, Set Limits&lt;br/&gt;• .View3D.cs: chuột Orbit/Pan/Zoom, rubber-band chọn&lt;br/&gt;• .Actions.cs: đổi tiết diện, xóa, bảng Thuộc tính&lt;br/&gt;• .Deform.cs: chuyển chế độ Biến dạng, Nạp/Xuất CSV&lt;br/&gt;• .Draw.cs / .File.cs: công cụ vẽ &amp;amp; lưu/mở .etabsmini" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F5F3FF;strokeColor=#6D28D9;strokeWidth=1.4;fontSize=10;fontColor=#0F172A;align=left;verticalAlign=top;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1210" y="120" width="380" height="175" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_uml_21" value="&lt;b&gt;SceneBuilder&lt;/b&gt;&lt;br/&gt;─────────────────────────&lt;br/&gt;• Chuyển MeshData → WPF MeshGeometry3D&lt;br/&gt;• Extrude / Wireframe / Highlight cam / Lưới 3D&lt;br/&gt;• Đồng bộ PerspectiveCamera &amp;amp; OrthographicCamera" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F5F3FF;strokeColor=#6D28D9;strokeWidth=1.4;fontSize=10;fontColor=#0F172A;align=left;verticalAlign=top;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1210" y="325" width="380" height="105" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_uml_22" value="&lt;b&gt;DeformScene&lt;/b&gt;&lt;br/&gt;─────────────────────────&lt;br/&gt;• Dựng khung gốc xám mảnh + khung biến dạng k·u&lt;br/&gt;• Gán vật liệu LinearGradientBrush theo UV (ColorMap)&lt;br/&gt;• Trả DeformStats (MaxMm, vị trí lớn nhất)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F5F3FF;strokeColor=#6D28D9;strokeWidth=1.4;fontSize=10;fontColor=#0F172A;align=left;verticalAlign=top;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1210" y="455" width="380" height="105" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_uml_23" value="&lt;b&gt;PlanView : FrameworkElement &amp;amp; Dialogs&lt;/b&gt;&lt;br/&gt;─────────────────────────&lt;br/&gt;• Vẽ mặt bằng 2D, vòng đỏ bắt điểm (SnapPixels=15)&lt;br/&gt;• NewModelDialog, GridStoryDialog" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F5F3FF;strokeColor=#6D28D9;strokeWidth=1.4;fontSize=10;fontColor=#0F172A;align=left;verticalAlign=top;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1210" y="585" width="380" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_uml_24" value="PACKAGE: btl_thinh_khuyen_tuyen.Tests (4 tệp)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#334155;strokeWidth=1.8;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontSize=12;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="1185" y="725" width="430" height="235" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_uml_25" value="&lt;b&gt;Bộ kiểm thử tự động Console (214 đạt, 0 lỗi)&lt;/b&gt;&lt;br/&gt;─────────────────────────&lt;br/&gt;• &lt;b&gt;Program.cs&lt;/b&gt;: 36 test nền tảng (Lab 12–14)&lt;br/&gt;• &lt;b&gt;BtlTestsModel.cs&lt;/b&gt;: nhà mẫu 3×4×3, CSV, ColorMap, Set Limits&lt;br/&gt;• &lt;b&gt;BtlTestsInteraction.cs&lt;/b&gt;: camera, Window/Crossing, 2D&lt;br/&gt;• &lt;b&gt;BtlTestsDrawing.cs&lt;/b&gt;: 86 test tường, 300 sàn có lỗ,&lt;br/&gt;  sửa lưới/tầng, lưu/mở JSON, chuỗi 474 lệnh Undo/Redo" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=1.6;fontSize=11;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1210" y="768" width="380" height="170" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_uml_26" value="Nguyên tắc kiến trúc: Toàn bộ logic toán, hình học, camera, chọn, biến dạng &amp; lưu trữ nằm trong Core (không tham chiếu WPF) → kiểm thử được 214/214 ca độc lập. Tầng WPF chỉ hiển thị và điều phối sự kiện." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#475569;strokeWidth=1.5;fontSize=11;fontColor=#0F172A;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="25" y="980" width="1590" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_uml_27" value="1..* chứa" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.6;fontSize=11;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="tab_uml_4" target="tab_uml_5">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_uml_28" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1E40AF;strokeWidth=1.5;endArrow=block;endFill=0;endSize=10;" edge="1" parent="1" source="tab_uml_8" target="tab_uml_5">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_uml_29" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1E40AF;strokeWidth=1.5;endArrow=block;endFill=0;endSize=10;" edge="1" parent="1" source="tab_uml_9" target="tab_uml_5">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_uml_30" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1E40AF;strokeWidth=1.5;endArrow=block;endFill=0;endSize=10;" edge="1" parent="1" source="tab_uml_10" target="tab_uml_5">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_uml_31" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#1E40AF;strokeWidth=1.5;endArrow=block;endFill=0;endSize=10;" edge="1" parent="1" source="tab_uml_11" target="tab_uml_5">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_uml_32" value="dùng" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#64748B;strokeWidth=1.4;dashed=1;dashPattern=5 3;endArrow=open;endFill=0;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="tab_uml_5" target="tab_uml_6">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_uml_33" value="BuildMesh()" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#64748B;strokeWidth=1.4;dashed=1;dashPattern=5 3;endArrow=open;endFill=0;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="tab_uml_5" target="tab_uml_12">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_uml_34" value="dựng 3D" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.6;fontSize=11;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="tab_uml_20" target="tab_uml_21">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_uml_35" value="dựng biến dạng" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.6;fontSize=11;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="tab_uml_20" target="tab_uml_22">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_uml_36" value="vẽ 2D" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=1.6;fontSize=11;fontColor=#1E293B;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" edge="1" parent="1" source="tab_uml_20" target="tab_uml_23">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="tab_uml_37" value="điều phối Core" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#64748B;strokeWidth=1.4;dashed=1;dashPattern=5 3;endArrow=open;endFill=0;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="tab_uml_20" target="tab_uml_4">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1170" y="180"/>
+              <mxPoint x="1170" y="95"/>
+              <mxPoint x="175" y="95"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tab_uml_38" value="kiểm thử Core" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#64748B;strokeWidth=1.4;dashed=1;dashPattern=5 3;endArrow=open;endFill=0;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="tab_uml_25" target="tab_uml_18">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,5 +1,6 @@
 ﻿// Học phần Đồ họa máy tính (HUCE) – BTL MiniProject Đề 1: ETABS
-// Sinh viên: [ĐIỀN HỌ TÊN – MSSV]
+// Giảng viên: ThS. Nguyễn Văn Hải – NCM Tin học Xây dựng
+// Sinh viên: Từ Quang Thịnh – 0313068 – Lớp 68TH1
 // AI-assisted: Claude, 26/12/2026, sinh toàn bộ tệp (mô hình mới, mở, lưu, hỏi khi chưa lưu, sửa lưới và tầng), đã sửa/kiểm chứng: đọc/ghi tệp và sửa lưới nằm ở Core có kiểm thử; phần giao diện biên dịch thử, chạy thật do sinh viên kiểm.
 using System.IO;
 using System.Windows;

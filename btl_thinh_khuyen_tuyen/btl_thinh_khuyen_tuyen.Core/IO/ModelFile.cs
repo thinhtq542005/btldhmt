@@ -1,5 +1,6 @@
 ﻿// Học phần Đồ họa máy tính (HUCE) – BTL MiniProject Đề 1: ETABS
-// Sinh viên: [ĐIỀN HỌ TÊN – MSSV]
+// Giảng viên: ThS. Nguyễn Văn Hải – NCM Tin học Xây dựng
+// Sinh viên: Từ Quang Thịnh – 0313068 – Lớp 68TH1
 // AI-assisted: Claude, 26/12/2026, sinh toàn bộ tệp (lưu/mở mô hình dạng văn bản JSON bằng System.Text.Json có sẵn trong .NET), đã kiểm chứng: Tests lưu rồi mở lại khớp hoàn toàn, các ca tệp hỏng báo lỗi rõ ràng.
 using System.Text.Encodings.Web;
 using System.Text.Json;
