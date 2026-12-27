@@ -22,7 +22,9 @@ public static class DeformScene
         var b = new LinearGradientBrush
         {
             StartPoint = vertical ? new System.Windows.Point(0, 1) : new System.Windows.Point(0, 0.5),
-            EndPoint = vertical ? new System.Windows.Point(0, 0) : new System.Windows.Point(1, 0.5)
+            EndPoint = vertical ? new System.Windows.Point(0, 0) : new System.Windows.Point(1, 0.5),
+            // Dải màu gắn lên lưới 3D phải theo toạ độ tuyệt đối [0..1]; mặc định WPF co giãn theo khoảng t của từng lưới nên sàn bị sai màu so với chú giải.
+            MappingMode = vertical ? BrushMappingMode.RelativeToBoundingBox : BrushMappingMode.Absolute
         };
         foreach (var (t, r, g, bl) in ColorMap.Stops) b.GradientStops.Add(new GradientStop(Color.FromRgb(r, g, bl), t));
         b.Freeze();
