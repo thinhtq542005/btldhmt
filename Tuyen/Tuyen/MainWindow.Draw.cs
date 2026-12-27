@@ -1,7 +1,7 @@
 // Học phần Đồ họa máy tính (HUCE) – BTL MiniProject Đề 1: ETABS
 // Giảng viên: ThS. Nguyễn Văn Hải – NCM Tin học Xây dựng
 // Sinh viên: Dương Văn Tuyến – 0314968 – Lớp 68TH1
-// AI-assisted: Claude, 26/12/2026, sinh toàn bộ tệp (menu, cột công cụ vẽ, thanh thông số cấu kiện đang vẽ, nhận kết quả lệnh vẽ), đã sửa/kiểm chứng: logic vẽ nằm ở Core (DrawController, ElementBuilder) có kiểm thử; phần giao diện biên dịch thử, chạy thật do sinh viên kiểm.
+// AI-assisted: Claude, 26/12/2026, sinh toàn bộ tệp (menu, cột công cụ vẽ, thanh thông số cấu kiện đang vẽ, nhận kết quả lệnh vẽ), đã sửa/kiểm chứng: logic vẽ nằm ở Core (DrawController, ElementBuilder) có kiểm thử; phần giao diện biên dịch thử, chạy thật do sinh viên kiểm. 27/12/2026: chọn công cụ vẽ thì tự mở tab Mô hình.
 using System.Globalization;
 using System.Windows;
 using System.Windows.Controls;
@@ -53,7 +53,7 @@ public partial class MainWindow
             b.Click += (_, _) => SetTool(tool);
             _toolButtons[tool] = b; sp.Children.Add(b);
         }
-        return new Border { Child = new ScrollViewer { VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Content = sp }, Background = Brushes.White, BorderBrush = (Brush)Application.Current.Resources["Brush.Border"], BorderThickness = new Thickness(0, 0, 1, 0) };
+        return new Border { Child = new ScrollViewer { VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Content = sp }, Background = Theme("Card"), BorderBrush = Theme("Line"), BorderThickness = new Thickness(0, 0, 1, 0) };
     }
 
     private Border BuildDrawBar()
@@ -67,28 +67,32 @@ public partial class MainWindow
         // Một hàng, chiều cao cố định: đổi công cụ không được làm mặt bằng xê dịch dưới con trỏ
         var row = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(4, 0, 4, 0) };
         foreach (FrameworkElement f in new FrameworkElement[] { _lblP1, _tbP1, _lblP2, _tbP2, _lblUnit, Lbl("Vẽ cho:"), _cbStories }) { f.VerticalAlignment = VerticalAlignment.Center; row.Children.Add(f); }
-        return new Border { Child = row, Height = 32, ClipToBounds = true, Background = Brushes.White, BorderBrush = (Brush)Application.Current.Resources["Brush.Border"], BorderThickness = new Thickness(0, 0, 0, 1) };
+        return new Border { Child = row, Height = 32, ClipToBounds = true, Background = Theme("Card"), BorderBrush = Theme("Line"), BorderThickness = new Thickness(0, 0, 0, 1) };
     }
 
     private Menu BuildMenu()
     {
-        static MenuItem Item(string text, string key, Action act) { var i = new MenuItem { Header = text, InputGestureText = key }; i.Click += (_, _) => act(); return i; }
-        MenuItem Top(string text, params object[] kids) { var i = new MenuItem { Header = text }; foreach (var k in kids) i.Items.Add(k); return i; }
-        var m = new Menu { Background = Brushes.White };
+        static MenuItem Item(string text, string key, Action act) { var i = new MenuItem { Header = text, InputGestureText = key, Foreground = Brushes.Black }; i.Click += (_, _) => act(); return i; }
+        MenuItem Top(string text, params object[] kids) { var i = new MenuItem { Header = text, Foreground = Theme("Ink") }; foreach (var k in kids) i.Items.Add(k); return i; }
+        var m = new Menu { Background = Theme("Header") };
         m.Items.Add(Top("Tệp", Item("Mô hình mới…", "Ctrl+N", NewModel), Item("Mở…", "Ctrl+O", OpenModel), Item("Lưu", "Ctrl+S", () => SaveModel(false)), Item("Lưu thành tệp khác…", "", () => SaveModel(true)),
             new Separator(), Item("Mở lại nhà mẫu 3 tầng", "", OpenSample), new Separator(), Item("Thoát", "Alt+F4", Close)));
         m.Items.Add(Top("Sửa", Item("Hoàn tác", "Ctrl+Z", DoUndo), Item("Làm lại", "Ctrl+Y", DoRedo), new Separator(), Item("Xóa cấu kiện đang chọn", "Del", DeleteSelected),
             Item("Chọn tất cả", "Ctrl+A", SelectAll), Item("Bỏ chọn", "Esc", ClearSelection), new Separator(), Item("Sửa lưới, tầng…", "", EditGrid)));
         m.Items.Add(Top("Vẽ", Tools.Select(t => (object)Item(t.Name, "", () => SetTool(t.Tool))).ToArray()));
         m.Items.Add(Top("Xem", Item("3D", "", () => ViewPreset("3D")), Item("Mặt bằng (nhìn từ trên)", "", () => ViewPreset("Plan")), Item("Mặt đứng", "", () => ViewPreset("Elevation")),
-            Item("Zoom toàn bộ", "", () => { ZoomExtentsNow(); _plan.FitToModel(); })));
+            Item("Zoom toàn bộ", "", () => { ZoomExtentsNow(); _planNeedsFit = true; FitPlanIfNeeded(); })));
         return m;
     }
 
     // ---------------- chọn công cụ ----------------
     private void SetTool(DrawTool tool)
     {
-        if (tool != DrawTool.Select && _deformMode) _rbModel.IsChecked = true;             // đang ở chế độ biến dạng: quay về mô hình để thấy cấu kiện vừa vẽ
+        if (tool != DrawTool.Select && _ws != Workspace.Model)                             // công cụ vẽ chỉ dùng được ở tab Mô hình
+        {
+            ShowWorkspace(Workspace.Model);
+            if (_ws != Workspace.Model) return;                                            // đang chạy Benchmark nên chưa đổi tab được
+        }
         _draw.SetTool(tool);
         foreach (var (t, b) in _toolButtons) b.IsChecked = t == tool;
         FillDrawBar();

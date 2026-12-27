@@ -1,7 +1,7 @@
 // Học phần Đồ họa máy tính (HUCE) – BTL MiniProject Đề 1: ETABS
 // Giảng viên: ThS. Nguyễn Văn Hải – NCM Tin học Xây dựng
 // Sinh viên: Dương Văn Tuyến – 0314968 – Lớp 68TH1
-// AI-assisted: Claude, 21/12/2026, sinh toàn bộ tệp (dựng bố cục cửa sổ bằng mã: thanh công cụ, mặt bằng 2D, khung nhìn 3D, thanh trạng thái), đã sửa/kiểm chứng: biên dịch thử với thư viện WPF tham chiếu; chạy thật do sinh viên kiểm trong Visual Studio. 26/12/2026: thêm menu, cột công cụ vẽ, thanh thông số cấu kiện đang vẽ.
+// AI-assisted: Claude, 21/12/2026, sinh toàn bộ tệp (dựng bố cục cửa sổ bằng mã: thanh công cụ, mặt bằng 2D, khung nhìn 3D, thanh trạng thái), đã sửa/kiểm chứng: biên dịch thử với thư viện WPF tham chiếu; chạy thật do sinh viên kiểm trong Visual Studio. 26/12/2026: thêm menu, cột công cụ vẽ, thanh thông số cấu kiện đang vẽ. 27/12/2026: bố cục theo tab chủ đề, nền tối, số đo và chú giải màu đặt cạnh khung 3D.
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
@@ -15,7 +15,6 @@ namespace Tuyen;
 
 public partial class MainWindow
 {
-    private RadioButton _rbModel, _rbDeform;
     private ComboBox _cbLevel, _cbFrame, _cbLimitStory;
     private Slider _slK;
     private TextBlock _lblK, _lblStats, _lblSource, _lblInfo, _statusMsg, _statusModel, _statusSel, _statusCoord, _overlayTitle, _legendMax, _legendTitle;
@@ -24,7 +23,7 @@ public partial class MainWindow
     private TextBox _tbB, _tbH, _tbT, _tbDx, _tbDy, _tbCount;
     private Button _btnApplySection, _btnApplyThickness, _btnFillHoles;
     private ToggleButton _btnOrtho;
-    private StackPanel _pnlDeform, _pnlModel;
+    private StackPanel _pnlDeform, _pnlModel, _pnlDisplay;
     private Border _legend;
     private Canvas _rubberCanvas;
     private Rectangle _rubber;
@@ -39,11 +38,13 @@ public partial class MainWindow
         b.Click += click; return b;
     }
 
-    private static GroupBox Group(string header, params UIElement[] kids)
+    /// <summary>Thẻ có tiêu đề, chứa một nhóm điều khiển.</summary>
+    private Border Group(string header, params UIElement[] kids)
     {
-        var sp = new StackPanel { Margin = new Thickness(4) };
+        var sp = new StackPanel { Margin = new Thickness(8, 6, 8, 8) };
+        sp.Children.Add(new TextBlock { Text = header, FontWeight = FontWeights.SemiBold, FontSize = 12.5, Foreground = Theme("Accent"), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(2, 0, 2, 4) });
         foreach (var k in kids) sp.Children.Add(k);
-        return new GroupBox { Header = new TextBlock { Text = header, FontWeight = FontWeights.Bold, Foreground = (Brush)Application.Current.Resources["Brush.Primary"] }, Content = sp, Margin = new Thickness(0, 0, 0, 6) };
+        return new Border { Child = sp, Background = Theme("Card"), BorderBrush = Theme("Line"), BorderThickness = new Thickness(1), Margin = new Thickness(0, 0, 0, 6) };
     }
 
     private static WrapPanel Row(params UIElement[] kids)
@@ -55,24 +56,26 @@ public partial class MainWindow
 
     private static TextBox Tb(string text, double width) => new() { Text = text, Width = width, Margin = new Thickness(2), VerticalContentAlignment = VerticalAlignment.Center, Padding = new Thickness(2) };
 
-    private static Border Sep() => new() { Width = 1, Background = (Brush)Application.Current.Resources["Brush.Border"], Margin = new Thickness(6, 2, 6, 2) };
+    private static Border Sep() => new() { Width = 1, Background = Brushes.DimGray, Margin = new Thickness(6, 2, 6, 2) };
 
     // ----- bố cục -----
     private void BuildUi()
     {
         var root = new DockPanel();
         var menu = BuildMenu(); DockPanel.SetDock(menu, Dock.Top); root.Children.Add(menu);
+        var tabs = BuildTabs(); DockPanel.SetDock(tabs, Dock.Top); root.Children.Add(tabs);
         var tool = BuildToolbar(); DockPanel.SetDock(tool, Dock.Top); root.Children.Add(tool);
         var status = BuildStatusBar(); DockPanel.SetDock(status, Dock.Bottom); root.Children.Add(status);
 
-        var main = new Grid { Margin = new Thickness(4) };
-        _colPlan = new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star), MinWidth = 260 };
-        _colSplit1 = new ColumnDefinition { Width = GridLength.Auto };
-        main.ColumnDefinitions.Add(_colPlan);
-        main.ColumnDefinitions.Add(_colSplit1);
-        main.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1.2, GridUnitType.Star), MinWidth = 260 });
-        main.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-        main.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(330), MinWidth = 240 });
+        _metricRow = BuildMetricRow(); DockPanel.SetDock(_metricRow, Dock.Top); root.Children.Add(_metricRow);
+        _pipelineBar = BuildPipelineBar(); DockPanel.SetDock(_pipelineBar, Dock.Bottom); root.Children.Add(_pipelineBar);
+
+        _main = new Grid { Margin = new Thickness(6) };
+        _main.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star), MinWidth = 260 });
+        _main.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+        _main.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star), MinWidth = 260 });
+        _main.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+        _main.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(320), MinWidth = 240 });
 
         Story first = _model.Stories[0];
         _plan = new PlanView { Model = _model, Limits = _limits, Selected = _selected, Level = first.Elevation, LevelName = first.Name, Draw = _draw };
@@ -83,28 +86,27 @@ public partial class MainWindow
         var strip = BuildDrawStrip(); DockPanel.SetDock(strip, Dock.Left); planArea.Children.Add(strip);
         var props = BuildDrawBar(); DockPanel.SetDock(props, Dock.Top); planArea.Children.Add(props);
         planArea.Children.Add(_plan);
-        var planBox = new Border { Child = planArea, BorderBrush = (Brush)Application.Current.Resources["Brush.Border"], BorderThickness = new Thickness(1) };
-        _planBox = planBox;
-        Grid.SetColumn(planBox, 0); main.Children.Add(planBox);
+        _planBox = new Border { Child = planArea, BorderBrush = Theme("Line"), BorderThickness = new Thickness(1) };
+        _main.Children.Add(_planBox);
 
-        var split1 = new GridSplitter { Width = 5, HorizontalAlignment = HorizontalAlignment.Stretch, Background = Brushes.Transparent };
-        _split1El = split1;
-        Grid.SetColumn(split1, 1); main.Children.Add(split1);
+        _split1 = new GridSplitter { Width = 6, HorizontalAlignment = HorizontalAlignment.Stretch, Background = Brushes.Transparent };
+        Grid.SetColumn(_split1, 1); _main.Children.Add(_split1);
 
         var view = BuildViewport();
-        Grid.SetColumn(view, 2); main.Children.Add(view);
+        Grid.SetColumn(view, 2); _main.Children.Add(view);
 
-        var split2 = new GridSplitter { Width = 5, HorizontalAlignment = HorizontalAlignment.Stretch, Background = Brushes.Transparent };
-        Grid.SetColumn(split2, 3); main.Children.Add(split2);
+        var split2 = new GridSplitter { Width = 6, HorizontalAlignment = HorizontalAlignment.Stretch, Background = Brushes.Transparent };
+        Grid.SetColumn(split2, 3); _main.Children.Add(split2);
 
-        var right = new ScrollViewer { VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Content = BuildRightPanel(), Padding = new Thickness(4, 0, 4, 0) };
-        Grid.SetColumn(right, 4); main.Children.Add(right);
+        var right = new ScrollViewer { VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Content = BuildRightPanel() };
+        Grid.SetColumn(right, 4); _main.Children.Add(right);
 
-        root.Children.Add(main);
+        root.Children.Add(_main);
         Content = root;
         FillStructureLists();
+        SetDisplayStyle(_renderOpts.Style);
         SetTool(DrawTool.Select);
-        SetMode(false);
+        ShowWorkspace(Workspace.Display);
     }
 
     private Border BuildToolbar()
@@ -114,15 +116,16 @@ public partial class MainWindow
 
         _btnOrtho = new ToggleButton { Content = "Trực giao", ToolTip = "Chuyển phối cảnh ↔ trực giao (giữ nguyên cỡ hình)", Padding = new Thickness(8, 3, 8, 3), Margin = new Thickness(2) };
         _btnOrtho.Click += OnProjectionToggle;
+        _levelGroup = Row(Lbl("Tầng mặt bằng:", true), _cbLevel);
         var bar = new WrapPanel { Margin = new Thickness(4, 2, 4, 2) };
         foreach (UIElement u in new UIElement[]
         {
             Lbl("Khung nhìn:", true), Btn("3D", (_, _) => ViewPreset("3D")), Btn("Plan", (_, _) => ViewPreset("Plan")), Btn("Elevation", (_, _) => ViewPreset("Elevation")),
             Btn("Zoom Extents", (_, _) => ZoomExtentsNow()), _btnOrtho, Sep(),
-            Lbl("Tầng mặt bằng:", true), _cbLevel, Btn("Sửa lưới, tầng…", (_, _) => EditGrid(), "Thêm, xóa, dời trục; thêm, xóa tầng, đổi chiều cao tầng"), Sep(),
+            _levelGroup, Btn("Sửa lưới, tầng…", (_, _) => EditGrid(), "Thêm, xóa, dời trục; thêm, xóa tầng, đổi chiều cao tầng"), Sep(),
             Btn("Hoàn tác (Ctrl+Z)", (_, _) => DoUndo()), Btn("Làm lại (Ctrl+Y)", (_, _) => DoRedo()), Btn("Xóa (Del)", (_, _) => DeleteSelected()),
         }) { if (u is TextBlock l) l.VerticalAlignment = VerticalAlignment.Center; bar.Children.Add(u); }
-        return new Border { Child = bar, Background = Brushes.White, BorderBrush = (Brush)Application.Current.Resources["Brush.Border"], BorderThickness = new Thickness(0, 0, 0, 1) };
+        return new Border { Child = bar, Background = Theme("Card"), BorderBrush = Theme("Line"), BorderThickness = new Thickness(0, 0, 0, 1) };
     }
 
     private StatusBar BuildStatusBar()
@@ -131,7 +134,7 @@ public partial class MainWindow
         _statusCoord = new TextBlock { Text = "" };
         _statusSel = new TextBlock();
         _statusModel = new TextBlock();
-        var sb = new StatusBar();
+        var sb = new StatusBar { Background = Theme("Header"), Foreground = Theme("Ink") };
         sb.Items.Add(new StatusBarItem { Content = _statusMsg });
         sb.Items.Add(new Separator());
         sb.Items.Add(new StatusBarItem { Content = _statusCoord });
@@ -142,7 +145,7 @@ public partial class MainWindow
         return sb;
     }
 
-    private Grid BuildViewport()
+    private DockPanel BuildViewport()
     {
         _vp = new Viewport3D { ClipToBounds = true, IsHitTestVisible = false };
         _scene = new SceneBuilder(_vp);
@@ -158,31 +161,10 @@ public partial class MainWindow
         _rubberCanvas.Children.Add(_rubber);
         _vpHost.Children.Add(_rubberCanvas);
 
-        _overlayTitle = new TextBlock { Margin = new Thickness(8, 6, 8, 0), FontSize = 13, FontWeight = FontWeights.Bold, Foreground = Brushes.DimGray, IsHitTestVisible = false, HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top };
+        _overlayTitle = new TextBlock { Text = "Mô hình công trình", Margin = new Thickness(8, 6, 8, 0), FontSize = 13, FontWeight = FontWeights.Bold, Foreground = Brushes.DimGray, IsHitTestVisible = false, HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top };
         _vpHost.Children.Add(_overlayTitle);
 
-        _lblHud = new TextBlock { FontFamily = new FontFamily("Consolas"), FontSize = 11, Foreground = Brushes.White };
-        var hudBox = new Border
-        {
-            Child = _lblHud,
-            Background = new SolidColorBrush(Color.FromArgb(195, 18, 28, 44)),
-            BorderBrush = new SolidColorBrush(Color.FromArgb(180, 70, 130, 180)),
-            BorderThickness = new Thickness(1),
-            CornerRadius = new CornerRadius(4),
-            Padding = new Thickness(8, 5, 8, 5),
-            Margin = new Thickness(8, 28, 8, 8),
-            HorizontalAlignment = HorizontalAlignment.Left,
-            VerticalAlignment = VerticalAlignment.Top,
-            IsHitTestVisible = false
-        };
-        _vpHost.Children.Add(hudBox);
-        _vpHost.Children.Add(new TextBlock
-        {
-            Text = "Trái: chọn bằng khung (→ Window, ← Crossing; Ctrl cộng dồn) · Giữa/Phải: xoay quanh vùng chọn · Shift+kéo: pan · Lăn chuột: zoom tại con trỏ",
-            Margin = new Thickness(8, 0, 8, 6), FontSize = 11, Foreground = Brushes.Gray, IsHitTestVisible = false, HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Bottom
-        });
-
-        _legendTitle = new TextBlock { FontSize = 11, FontWeight = FontWeights.Bold, HorizontalAlignment = HorizontalAlignment.Center };
+        _legendTitle = new TextBlock { FontSize = 11, FontWeight = FontWeights.Bold, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 6) };
         _legendMax = new TextBlock { FontSize = 11, HorizontalAlignment = HorizontalAlignment.Right };
         var bar = new Rectangle { Width = 22, Height = 180, Fill = DeformScene.GradientBrush(vertical: true), Stroke = Brushes.Gray, StrokeThickness = 0.5 };
         var labels = new Grid { Height = 180, Margin = new Thickness(4, 0, 0, 0) };
@@ -192,8 +174,7 @@ public partial class MainWindow
         labels.Children.Add(new TextBlock { Text = "0 mm", FontSize = 11, VerticalAlignment = VerticalAlignment.Bottom });
         var body = new StackPanel { Orientation = Orientation.Horizontal }; body.Children.Add(bar); body.Children.Add(labels);
         var sp = new StackPanel { Margin = new Thickness(8) }; sp.Children.Add(_legendTitle); sp.Children.Add(body);
-        _legend = new Border { Child = sp, Background = new SolidColorBrush(Color.FromArgb(225, 255, 255, 255)), BorderBrush = Brushes.Gray, BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(4), Margin = new Thickness(8), HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Top, Visibility = Visibility.Collapsed };
-        _vpHost.Children.Add(_legend);
+        _legend = new Border { Child = sp, Background = Theme("Card"), BorderBrush = Theme("Line"), BorderThickness = new Thickness(1), Width = 118, Margin = new Thickness(6, 0, 0, 0), Visibility = Visibility.Collapsed };
 
         _vpHost.MouseDown += OnVpMouseDown;
         _vpHost.MouseMove += OnVpMouseMove;
@@ -201,6 +182,17 @@ public partial class MainWindow
         _vpHost.MouseWheel += OnVpWheel;
         _vpHost.SizeChanged += OnVpSizeChanged;
         _vpHost.LostMouseCapture += (_, _) => { _vpDrag = VpDrag.None; _rubber.Visibility = Visibility.Collapsed; };
-        return _vpHost;
+
+        // Chú giải và hướng dẫn nằm cạnh khung nhìn, không đè lên hình
+        var area = new DockPanel();
+        var hint = new TextBlock
+        {
+            Text = "Trái: chọn bằng khung (→ Window, ← Crossing; Ctrl cộng dồn) · Giữa/Phải: xoay quanh vùng chọn · Shift+kéo: pan · Lăn chuột: zoom tại con trỏ",
+            Margin = new Thickness(4, 3, 4, 2), FontSize = 11, Foreground = Theme("Muted"), TextWrapping = TextWrapping.Wrap
+        };
+        _styleBar = BuildStyleBar(); DockPanel.SetDock(_styleBar, Dock.Bottom);
+        DockPanel.SetDock(hint, Dock.Bottom); area.Children.Add(hint); area.Children.Add(_styleBar);
+        DockPanel.SetDock(_legend, Dock.Right); area.Children.Add(_legend); area.Children.Add(_vpHost);
+        return area;
     }
 }

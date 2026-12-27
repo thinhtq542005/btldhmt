@@ -12,7 +12,7 @@ Chương trình WPF/.NET 8 mô phỏng lõi đồ họa của ETABS, tập trung
 | Thư mục | Nội dung |
 |---|---|
 | `Tuyen.Core` | Thư viện lõi không phụ thuộc WPF: Chủ đề A (đồng bộ Mức 2 với nhóm), Biến dạng (DT1–DT2), 4 chế độ đồ họa + 5 giai đoạn Pipeline + Contour vỏ sàn (B), Bộ sinh 5k–20k + MeshBatcher + SpatialChunkIndex + FrustumCuller + Benchmark CSV (E) |
-| `Tuyen` | Giao diện WPF: Mặt bằng & Dựng hình 2D (A) \| Khung nhìn 3D kèm HUD FPS/DrawCalls/Culled%/RAM \| Panel 3 chế độ (Mô hình & Pipeline B / Biến dạng & Contour sàn / Hiệu năng 5k–20k E) |
+| `Tuyen` | Giao diện WPF nền tối chia tab theo chủ đề: `B Hiển thị` (4 nút chế độ, dải 5 giai đoạn Pipeline) \| `E Hiệu năng` (5k–20k) \| `A Mô hình` (mặt bằng & dựng hình) \| `Biến dạng` (kèm Contour sàn). Tab B và E có hàng ô số đo FPS/DrawCalls/Culled%/RAM ở trên |
 | `Tuyen.Tests` | Chương trình console kiểm thử tự động (`229` kiểm thử, không cần NuGet) |
 
 ## Tóm tắt chức năng nổi bật

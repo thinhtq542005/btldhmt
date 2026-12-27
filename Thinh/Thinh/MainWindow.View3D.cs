@@ -2,7 +2,7 @@
 // Giảng viên: ThS. Nguyễn Văn Hải – NCM Tin học Xây dựng
 // Sinh viên: Từ Quang Thịnh – 0313068 – Lớp 68TH1
 // Nguồn: bố cục xử lý chuột (kéo giữa = xoay, Shift = pan, lăn = zoom, kéo trái = khung chọn) theo MainWindow của Lab 12–14 (ThS. Nguyễn Văn Hải); đã viết lại để xoay quanh vùng chọn, zoom tại con trỏ và chọn khung theo hình học.
-// AI-assisted: Claude, 21/12/2026, sinh toàn bộ tệp (chuột và camera 3D), đã sửa/kiểm chứng: thuật toán camera/chọn khung ở Core có kiểm thử; phần xử lý chuột biên dịch thử, chạy thật do sinh viên kiểm.
+// AI-assisted: Claude, 21/12/2026, sinh toàn bộ tệp (chuột và camera 3D), đã sửa/kiểm chứng: thuật toán camera/chọn khung ở Core có kiểm thử; phần xử lý chuột biên dịch thử, chạy thật do sinh viên kiểm. 27/12/2026: báo kiểu khung chọn cho dải thông tin.
 using System.Windows;
 using System.Windows.Input;
 using System.Windows.Media;
@@ -58,6 +58,7 @@ public partial class MainWindow
     {
         if ((pos - _vpDown).Length < 4) { _rubber.Visibility = Visibility.Collapsed; return; }
         bool window = pos.X >= _vpDown.X;
+        ShowGesture(!window);
         _rubber.Visibility = Visibility.Visible;
         _rubber.Stroke = window ? Brushes.RoyalBlue : Brushes.SeaGreen;
         _rubber.StrokeDashArray = window ? null : new DoubleCollection { 4, 3 };
@@ -84,6 +85,7 @@ public partial class MainWindow
 
     private void PickClick(Point pos, bool additive, double w, double h)
     {
+        ShowGesture(null);
         Ray ray = _cam.RayFromPixel(pos.X, pos.Y, w, h);
         if (_cam.Orthographic) ray = new Ray(ray.Origin - 400 * ray.Direction.Normalized(), ray.Direction);      // lùi gốc tia ra xa để không bỏ sót vật sau mắt
         var (hit, _) = CameraTools.PickHit(ray, _scene.MeshOf.Select(kv => (kv.Key, kv.Value)));

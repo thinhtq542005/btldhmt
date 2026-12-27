@@ -1,7 +1,7 @@
 // Học phần Đồ họa máy tính (HUCE) – BTL MiniProject Đề 1: ETABS
 // Giảng viên: ThS. Nguyễn Văn Hải – NCM Tin học Xây dựng
 // Sinh viên: Lê Văn Khuyến – 0306368 – Lớp 68TH1
-// AI-assisted: Antigravity (Gemini), 27/12/2026, sinh toàn bộ tệp (Chủ đề C & F: điều khiển Mặt cắt cao độ z_cut, Mặt đứng Elevation, Xuất DXF R12, hiển thị mặt phẳng cắt 3D, Slider FOV Aperture và bảng ma trận LookAt 4×4), đã biên dịch & kiểm chứng.
+// AI-assisted: Antigravity (Gemini), 27/12/2026, sinh toàn bộ tệp (Chủ đề C & F: điều khiển Mặt cắt cao độ z_cut, Mặt đứng Elevation, Xuất DXF R12, hiển thị mặt phẳng cắt 3D, Slider FOV Aperture và bảng ma trận LookAt 4×4), đã biên dịch & kiểm chứng. Claude, 27/12/2026: bỏ TabControl bên trái, dùng tab chủ đề ở MainWindow.Workspaces.cs.
 using System.Globalization;
 using System.IO;
 using System.Text;
@@ -16,7 +16,6 @@ namespace Khuyen;
 
 public partial class MainWindow
 {
-    private TabControl _leftTabs;
     private Section2DView _sectionView, _elevView;
     private Slider _slCutZ, _slFov;
     private TextBlock _lblCutZ, _lblCutStats, _lblFov, _lblCameraMatrix;
@@ -57,7 +56,7 @@ public partial class MainWindow
         dock.Children.Add(topBorder);
 
         // Thanh thống kê dưới
-        _lblCutStats = new TextBlock { Margin = new Thickness(6, 3, 6, 3), FontSize = 11, Foreground = System.Windows.Media.Brushes.DimGray };
+        _lblCutStats = new TextBlock { TextWrapping = TextWrapping.Wrap, Margin = new Thickness(6, 3, 6, 3), FontSize = 11, Foreground = System.Windows.Media.Brushes.DimGray };
         var botBorder = new Border { Child = _lblCutStats, Background = System.Windows.Media.Brushes.White, BorderBrush = (System.Windows.Media.Brush)Application.Current.Resources["Brush.Border"], BorderThickness = new Thickness(0, 1, 0, 0) };
         DockPanel.SetDock(botBorder, Dock.Bottom);
         dock.Children.Add(botBorder);
@@ -98,8 +97,7 @@ public partial class MainWindow
         _cbElevAxis.SelectionChanged += (_, _) => RefreshElevation2D();
 
         var top = new WrapPanel { Margin = new Thickness(4, 3, 4, 3), Background = System.Windows.Media.Brushes.White };
-        top.Children.Add(Lbl("Trục mặt đứng:", true));
-        top.Children.Add(_cbElevAxis);
+        top.Children.Add(Row(Lbl("Trục mặt đứng:", true), _cbElevAxis));
         top.Children.Add(Btn("Fit 2D", (_, _) => _elevView.FitToContent()));
         top.Children.Add(Btn("Xuất DXF Mặt đứng…", (_, _) => ExportElevationDxf()));
         var topBorder = new Border { Child = top, BorderBrush = (System.Windows.Media.Brush)Application.Current.Resources["Brush.Border"], BorderThickness = new Thickness(0, 0, 0, 1) };
@@ -156,7 +154,7 @@ public partial class MainWindow
     private void UpdateCutPlaneVisual()
     {
         if (_scene == null) return;
-        bool show = _chkShowCutPlane3D?.IsChecked == true && !_deformMode && (_leftTabs == null || _leftTabs.SelectedIndex == 1);
+        bool show = _chkShowCutPlane3D?.IsChecked == true && !_deformMode && _ws == Workspace.Section;
         _scene.ShowCutPlane(_model, _cutZ, show);
     }
 
@@ -166,8 +164,7 @@ public partial class MainWindow
         var (w, _) = ViewSize();
         var snap = CameraMatrixInfo.Inspect(_cam, w);
         _lblCameraMatrix.Text = CameraMatrixInfo.FormatPanelText(snap);
-        if (_scene != null && !_deformMode)
-            _scene.ShowPivotMarker(SelectionCenter() ?? _cam.Target, true);
+        _scene?.ShowPivotMarker(SelectionCenter() ?? _cam.Target, !_deformMode);
     }
 
     private void OnExperimentC7Limits(object sender, RoutedEventArgs e)

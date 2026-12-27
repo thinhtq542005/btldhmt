@@ -1,7 +1,7 @@
 // Học phần Đồ họa máy tính (HUCE) – BTL MiniProject Đề 1: ETABS
 // Giảng viên: ThS. Nguyễn Văn Hải – NCM Tin học Xây dựng
 // Sinh viên: Dương Văn Tuyến – 0314968 – Lớp 68TH1
-// AI-assisted: Antigravity (Gemini), 27/12/2026, sinh toàn bộ tệp (Chủ đề B: 4 chế độ hiển thị, 5 đèn trạng thái Graphics Pipeline, tham số Phong/Ánh sáng/Trong suốt & Chủ đề E: sinh 5k–20k cấu kiện, 3 công tắc tối ưu Batching/Freeze/FrustumCulling, HUD FPS, Auto-Orbit, chạy Benchmark tự động & xuất CSV), đã biên dịch & kiểm chứng.
+// AI-assisted: Antigravity (Gemini), 27/12/2026, sinh toàn bộ tệp (Chủ đề B: 4 chế độ hiển thị, 5 đèn trạng thái Graphics Pipeline, tham số Phong/Ánh sáng/Trong suốt & Chủ đề E: sinh 5k–20k cấu kiện, 3 công tắc tối ưu Batching/Freeze/FrustumCulling, HUD FPS, Auto-Orbit, chạy Benchmark tự động & xuất CSV), đã biên dịch & kiểm chứng. Claude, 27/12/2026: chuyển HUD, nút chế độ hiển thị và dải đường ống sang MainWindow.Workspaces.cs.
 using System.Diagnostics;
 using System.Globalization;
 using System.IO;
@@ -29,16 +29,15 @@ public partial class MainWindow
     private long _lastHudTicks;
 
     // UI Chủ đề B & E
-    private RadioButton _rbPerf;
-    private StackPanel _pnlPerf, _pipelineStagesPanel;
-    private ComboBox _cbDisplayStyle, _cbScalePreset;
+    private StackPanel _pnlPerf;
+    private UniformGrid _pipelineStages;
+    private ComboBox _cbScalePreset;
     private Slider _slSpecPower, _slSlabOpacity, _slLightAz, _slLightEl;
-    private TextBlock _lblSpecPower, _lblSlabOpacity, _lblLightDir, _lblHud, _lblBenchTable;
+    private TextBlock _lblSpecPower, _lblSlabOpacity, _lblLightDir, _lblBenchTable;
     private CheckBox _chkBatch, _chkFreeze, _chkFrustum, _chkShellContour, _chkSteppedShell;
     private ToggleButton _btnAutoOrbit;
     private Button _btnRunBench, _btnExportBenchCsv;
-    private ColumnDefinition _colPlan, _colSplit1;
-    private UIElement _planBox, _split1El;
+    private FrameworkElement _planBox, _split1;
 
     private void InitPerformanceMonitor()
     {
@@ -72,23 +71,9 @@ public partial class MainWindow
         _chkFreeze?.IsChecked == true,
         _chkFrustum?.IsChecked == true);
 
-    private StackPanel BuildGraphicsPipelineGroup()
+    /// <summary>Chủ đề B: vật liệu, ánh sáng.</summary>
+    private StackPanel BuildDisplayPanel()
     {
-        var sp = new StackPanel();
-        _cbDisplayStyle = new ComboBox { Margin = new Thickness(2) };
-        _cbDisplayStyle.Items.Add("1. Wireframe (Khung dây trục 1D)");
-        _cbDisplayStyle.Items.Add("2. Hidden Line (Khử nét khuất Z-Buffer)");
-        _cbDisplayStyle.Items.Add("3. Shaded (Extrude + Lambert Diffuse)");
-        _cbDisplayStyle.Items.Add("4. Realistic (Phong Specular + 2 đèn + Alpha)");
-        _cbDisplayStyle.SelectedIndex = 2;
-        _cbDisplayStyle.SelectionChanged += (_, _) =>
-        {
-            if (_cbDisplayStyle.SelectedIndex < 0) return;
-            _renderOpts.Style = (DisplayStyle)_cbDisplayStyle.SelectedIndex;
-            RefreshPipelineStagePanel();
-            RebuildActiveScene();
-        };
-
         _lblSpecPower = Lbl("Độ bóng SpecularPower = 48", false, 11);
         _slSpecPower = new Slider { Minimum = 8, Maximum = 128, Value = 48, TickFrequency = 16, Margin = new Thickness(2) };
         _slSpecPower.ValueChanged += (_, _) =>
@@ -124,35 +109,11 @@ public partial class MainWindow
         _chkGrid.Checked += (_, _) => { _renderOpts.ShowGrid = true; RebuildActiveScene(); };
         _chkGrid.Unchecked += (_, _) => { _renderOpts.ShowGrid = false; RebuildActiveScene(); };
 
-        _pipelineStagesPanel = new StackPanel { Margin = new Thickness(2, 4, 2, 2) };
-        RefreshPipelineStagePanel();
-
-        sp.Children.Add(_cbDisplayStyle);
-        sp.Children.Add(_lblSpecPower); sp.Children.Add(_slSpecPower);
-        sp.Children.Add(_lblSlabOpacity); sp.Children.Add(_slSlabOpacity);
-        sp.Children.Add(_lblLightDir); sp.Children.Add(_slLightAz); sp.Children.Add(_slLightEl);
-        sp.Children.Add(_chkGrid);
-        sp.Children.Add(Lbl("Trạng thái 5 giai đoạn Graphics Pipeline:", true, 11));
-        sp.Children.Add(_pipelineStagesPanel);
-        return sp;
-    }
-
-    private void RefreshPipelineStagePanel()
-    {
-        if (_pipelineStagesPanel == null) return;
-        _pipelineStagesPanel.Children.Clear();
-        foreach (PipelineStageInfo st in DisplayPipeline.GetStages(_renderOpts.Style))
-        {
-            var tb = new TextBlock
-            {
-                Text = $"{(st.Active ? "●" : "○")} {st.Stage}: {st.Detail}",
-                FontSize = 10.5,
-                TextWrapping = TextWrapping.Wrap,
-                Foreground = st.Active ? Brushes.DarkGreen : Brushes.Gray,
-                Margin = new Thickness(2, 1, 2, 1)
-            };
-            _pipelineStagesPanel.Children.Add(tb);
-        }
+        var p = new StackPanel();
+        p.Children.Add(Group("Vật liệu", _lblSpecPower, _slSpecPower, Lbl("Chỉ có tác dụng ở chế độ Realistic.", false, 11), _lblSlabOpacity, _slSlabOpacity, Lbl("Có tác dụng ở Shaded và Realistic.", false, 11)));
+        p.Children.Add(Group("Ánh sáng", _lblLightDir, _slLightAz, _slLightEl));
+        p.Children.Add(Group("Lưới", _chkGrid));
+        return p;
     }
 
     private StackPanel BuildPerfPanel()
@@ -203,17 +164,6 @@ public partial class MainWindow
     {
         _perfMode = perf;
         if (perf) _deformMode = false;
-        _pnlModel.Visibility = (!perf && !_deformMode) ? Visibility.Visible : Visibility.Collapsed;
-        _pnlDeform.Visibility = _deformMode ? Visibility.Visible : Visibility.Collapsed;
-        _pnlPerf.Visibility = perf ? Visibility.Visible : Visibility.Collapsed;
-        if (_colPlan != null && _planBox != null && _split1El != null)
-        {
-            _planBox.Visibility = perf ? Visibility.Collapsed : Visibility.Visible;
-            _split1El.Visibility = perf ? Visibility.Collapsed : Visibility.Visible;
-            _colPlan.Width = perf ? new GridLength(0) : new GridLength(1, GridUnitType.Star);
-            _colPlan.MinWidth = perf ? 0 : 240;
-            _colSplit1.Width = perf ? new GridLength(0) : GridLength.Auto;
-        }
         if (perf)
         {
             _legend.Visibility = Visibility.Collapsed;
@@ -225,8 +175,6 @@ public partial class MainWindow
         {
             _autoOrbit = false;
             if (_btnAutoOrbit != null) _btnAutoOrbit.IsChecked = false;
-            RefreshAll();
-            ZoomExtentsNow();
         }
     }
 
@@ -251,6 +199,7 @@ public partial class MainWindow
             ApplyCameraNow();
         }
         RebuildPerformanceNow();
+        UpdateStatus();                                       // thanh trạng thái đếm theo mô hình lớn
         SetStatus($"Đã sinh {_perfModel.Elements.Count:N0} cấu kiện trong {sw.ElapsedMilliseconds} ms (Build 3D: {_scene.LastMetrics.BuildMs:0.0} ms).");
     }
 
@@ -284,18 +233,6 @@ public partial class MainWindow
         _scene.RebuildPerformance(_perfModel, CurrentOptFlags(), _renderOpts, _cam, w, h);
         _overlayTitle.Text = $"Hiệu năng E · {_perfModel.Elements.Count:N0} cấu kiện · {CurrentOptFlags().Label}";
         UpdateHud();
-    }
-
-    private void UpdateHud()
-    {
-        if (_lblHud == null || _scene == null) return;
-        var m = _scene.LastMetrics;
-        var ic = CultureInfo.InvariantCulture;
-        string mode = _deformMode ? "Biến dạng + Contour" : (_perfMode ? CurrentOptFlags().Label : $"Chủ đề B: {_renderOpts.Style}");
-        _lblHud.Text =
-            $"FPS: {_fps.CurrentFps.ToString("0.0", ic)}  |  Frame: {_fps.AvgFrameMs.ToString("0.0", ic)} ms  |  Build: {m.BuildMs.ToString("0.0", ic)} ms\n" +
-            $"Hiện: {m.VisibleElements:N0}/{m.TotalElements:N0} (Culled {m.CulledPercent.ToString("0.0", ic)}%)  |  DrawCalls: {m.DrawCalls:N0}\n" +
-            $"Tam giác: {m.TrianglesDrawn:N0}  |  RAM: {_fps.MemoryMb.ToString("0.0", ic)} MB  |  {mode}";
     }
 
     private async void OnRunBenchmarkAsync(object sender, RoutedEventArgs e)

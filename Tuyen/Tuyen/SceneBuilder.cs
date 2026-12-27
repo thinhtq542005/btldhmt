@@ -1,7 +1,7 @@
 // Học phần Đồ họa máy tính (HUCE) – BTL MiniProject Đề 1: ETABS
 // Giảng viên: ThS. Nguyễn Văn Hải – NCM Tin học Xây dựng
 // Sinh viên: Dương Văn Tuyến – 0314968 – Lớp 68TH1
-// AI-assisted: Antigravity (Gemini), 27/12/2026, nâng cấp SceneBuilder cho Chủ đề B (4 chế độ hiển thị Wireframe/HiddenLine/Shaded/Realistic, Phong Specular, 2 đèn xoay góc, độ trong suốt sàn) và Chủ đề E (tối ưu Mesh Batching, Freeze(), Frustum Culling theo Spatial Chunks), đã biên dịch & kiểm chứng.
+// AI-assisted: Antigravity (Gemini), 27/12/2026, nâng cấp SceneBuilder cho Chủ đề B (4 chế độ hiển thị Wireframe/HiddenLine/Shaded/Realistic, Phong Specular, 2 đèn xoay góc, độ trong suốt sàn) và Chủ đề E (tối ưu Mesh Batching, Freeze(), Frustum Culling theo Spatial Chunks), đã biên dịch & kiểm chứng. Claude, 27/12/2026: sửa vật liệu phát sáng để Hidden Line và Wireframe hiện đúng màu.
 using System.Diagnostics;
 using System.Windows.Controls;
 using System.Windows.Media;
@@ -44,6 +44,7 @@ public sealed class SceneBuilder
     private static readonly Material GridMat = Solid(Color.FromRgb(144, 164, 174), 0, 1);
     private static readonly Material PreviewMat = Solid(Color.FromArgb(150, 21, 101, 192), 0, 1);
     private static readonly Material HiddenFillMat = Emissive(Color.FromRgb(245, 247, 251));
+    private static readonly Material HiddenPickMat = Emissive(Color.FromRgb(255, 190, 90));     // mặt trắng cộng thêm màu vẫn là trắng, nên cấu kiện đang chọn cần màu riêng
     private static readonly Material HiddenEdgeMat = Emissive(Color.FromRgb(30, 42, 58));
 
     public SceneBuilder(Viewport3D viewport)
@@ -85,7 +86,10 @@ public sealed class SceneBuilder
 
     private static Material Emissive(Color c, bool freeze = true)
     {
-        var m = new EmissiveMaterial(new SolidColorBrush(c));
+        // WPF cộng màu phát sáng vào màu đã có phía sau. Lót lớp khuếch tán đen để mặt che được nền và hiện đúng màu c.
+        var m = new MaterialGroup();
+        m.Children.Add(new DiffuseMaterial(Brushes.Black));
+        m.Children.Add(new EmissiveMaterial(new SolidColorBrush(c)));
         if (freeze) m.Freeze();
         return m;
     }
@@ -199,11 +203,11 @@ public sealed class SceneBuilder
             if (opts.Style == DisplayStyle.HiddenLine)
             {
                 MeshData disp = ElementInfo.DisplayMesh(e);
-                Material fillMat = selected.Contains(e) ? Highlight(HiddenFillMat) : HiddenFillMat;
+                Material fillMat = selected.Contains(e) ? HiddenPickMat : HiddenFillMat;
                 var gmFill = new GeometryModel3D(ToGeometry(disp), fillMat) { BackMaterial = fillMat };
                 _opaque.Children.Add(gmFill);
                 tris += disp.TriangleCount; drawCalls++;
-                hiddenEdgesAll.Append(DisplayPipeline.BuildFeatureEdges(disp));
+                hiddenEdgesAll.Append(DisplayPipeline.BuildFeatureEdges(disp, halfWidth: 0.03));
                 continue;
             }
 

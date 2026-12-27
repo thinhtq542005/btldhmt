@@ -12,7 +12,7 @@ Chương trình WPF/.NET 8 mô phỏng lõi đồ họa của ETABS, tập trung
 | Thư mục | Nội dung |
 |---|---|
 | `Khuyen.Core` | Thư viện lõi không phụ thuộc WPF: Chủ đề A (đồng bộ Mức 2 với nhóm), Biến dạng (DT1–DT2), Camera & Ma trận LookAt & Set Limits (C), Cắt giao tuyến tam giác + Hatch 45° + Elevation + Xuất DXF R12 (F) |
-| `Khuyen` | Giao diện WPF 3 vùng: Tab 2D (Mặt bằng & Vẽ A / Mặt cắt Z + Hatch F / Mặt đứng trục F) \| Khung nhìn 3D (mặt phẳng cắt bán trong suốt + tâm xoay Pivot) \| Panel điều khiển |
+| `Khuyen` | Giao diện WPF chia tab theo chủ đề: `F Mặt cắt` \| `F Mặt đứng` \| `A Mặt bằng & vẽ` \| `Biến dạng`. Bản vẽ 2D ở bên trái; 3D (mặt phẳng cắt bán trong suốt + tâm xoay Pivot) và bảng Camera, Set Limits (C) ở bên phải |
 | `Khuyen.Tests` | Chương trình console kiểm thử tự động (`232` kiểm thử, không cần NuGet) |
 
 ## Tóm tắt chức năng nổi bật

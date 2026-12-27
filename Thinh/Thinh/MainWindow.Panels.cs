@@ -1,7 +1,7 @@
 ﻿// Học phần Đồ họa máy tính (HUCE) – BTL MiniProject Đề 1: ETABS
 // Giảng viên: ThS. Nguyễn Văn Hải – NCM Tin học Xây dựng
 // Sinh viên: Từ Quang Thịnh – 0313068 – Lớp 68TH1
-// AI-assisted: Claude, 21/12/2026, sinh toàn bộ tệp (bảng điều khiển bên phải: chế độ, kiểu vẽ, Set Limits, thuộc tính, biến dạng), đã sửa/kiểm chứng: biên dịch thử với thư viện WPF tham chiếu; chạy thật do sinh viên kiểm trong Visual Studio. 26/12/2026: thêm nhóm sao chép/di chuyển, chiều dày sàn/tường; danh sách tầng lấy theo mô hình.
+// AI-assisted: Claude, 21/12/2026, sinh toàn bộ tệp (bảng điều khiển bên phải: chế độ, kiểu vẽ, Set Limits, thuộc tính, biến dạng), đã sửa/kiểm chứng: biên dịch thử với thư viện WPF tham chiếu; chạy thật do sinh viên kiểm trong Visual Studio. 26/12/2026: thêm nhóm sao chép/di chuyển, chiều dày sàn/tường; danh sách tầng lấy theo mô hình. 27/12/2026: tách bảng theo tab chủ đề (D, A, C, Biến dạng).
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
@@ -15,19 +15,15 @@ public partial class MainWindow
     private StackPanel BuildRightPanel()
     {
         var panel = new StackPanel();
-
-        _rbModel = new RadioButton { Content = "Mô hình công trình (Extrude / Wireframe)", IsChecked = true, Margin = new Thickness(2) };
-        _rbDeform = new RadioButton { Content = "Biến dạng khung phẳng, tô màu chuyển vị", Margin = new Thickness(2) };
-        _rbModel.Checked += (_, _) => { if (_scene != null) SetMode(false); };
-        _rbDeform.Checked += (_, _) => { if (_scene != null) SetMode(true); };
-        panel.Children.Add(Group("Chế độ", _rbModel, _rbDeform));
-
-        panel.Children.Add(_pnlModel = BuildModelPanel());
+        panel.Children.Add(_pnlSelect = BuildSelectPanel());
+        panel.Children.Add(_pnlEdit = BuildEditPanel());
+        panel.Children.Add(_pnlCamera = BuildCameraPanel());
         panel.Children.Add(_pnlDeform = BuildDeformPanel());
         return panel;
     }
 
-    private StackPanel BuildModelPanel()
+    /// <summary>Thuộc tính cấu kiện đang chọn (dùng ở tab D và A).</summary>
+    private StackPanel BuildSelectPanel()
     {
         var p = new StackPanel();
 
@@ -40,11 +36,31 @@ public partial class MainWindow
             Row(Lbl("Cột, dầm: B"), _tbB, Lbl("H"), _tbH, Lbl("mm"), _btnApplySection),
             Row(Lbl("Sàn, tường: dày"), _tbT, Lbl("mm"), _btnApplyThickness, _btnFillHoles)));
 
+        return p;
+    }
+
+    /// <summary>Chủ đề A: sao chép, di chuyển.</summary>
+    private StackPanel BuildEditPanel()
+    {
+        var p = new StackPanel();
         _tbDx = Tb("6", 50); _tbDy = Tb("0", 50); _tbCount = Tb("1", 34);
         p.Children.Add(Group("Sao chép / di chuyển vùng chọn",
             Row(Lbl("dx"), _tbDx, Lbl("dy"), _tbDy, Lbl("m"), Btn("Bấm 2 điểm", (_, _) => SetTool(DrawTool.Measure), "Lấy dx, dy bằng cách bấm hai điểm trên mặt bằng")),
             Row(Btn("Di chuyển", OnMove), Btn("Sao chép", OnCopy), Lbl("số bản"), _tbCount),
             Row(Btn("Nhân lên mọi tầng", OnCopyToAllStories, "Sao chép vùng chọn sang các tầng còn lại; vị trí đã có cấu kiện giống hệt thì bỏ qua"))));
+
+        return p;
+    }
+
+    /// <summary>Chủ đề C: thao tác camera, kiểu vẽ và Set Limits.</summary>
+    private StackPanel BuildCameraPanel()
+    {
+        var p = new StackPanel();
+        p.Children.Add(Group("Thao tác camera",
+            Lbl("Xoay: kéo chuột giữa hoặc phải, quanh trọng tâm vùng chọn (không chọn gì thì quanh tâm nhìn)."),
+            Lbl("Dịch: Shift + kéo."),
+            Lbl("Thu phóng: lăn chuột, điểm dưới con trỏ đứng yên."),
+            Lbl("Đổi phép chiếu: nút Trực giao, giữ nguyên cỡ hình.")));
 
         _rbSolid = new RadioButton { Content = "Extrude (đùn tiết diện)", IsChecked = true, Margin = new Thickness(2), ToolTip = "Cột/dầm/sàn dạng khối đúng kích thước tiết diện" };
         _rbWire = new RadioButton { Content = "Wireframe (khung dây)", Margin = new Thickness(2), ToolTip = "Chỉ vẽ trục thanh và biên sàn" };

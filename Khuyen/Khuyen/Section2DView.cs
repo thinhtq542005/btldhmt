@@ -30,6 +30,7 @@ public sealed class Section2DView : FrameworkElement
 
     public event Action<StructuralElement> ElementClicked;
 
+    private const double TitleSpace = 40;                 // chừa chỗ cho tiêu đề ở đầu tờ bản vẽ
     private bool _panning, _needFit = true;
     private Point _panFrom;
 
@@ -70,13 +71,14 @@ public sealed class Section2DView : FrameworkElement
             double u0 = ElevationData.CrossCoords.Length > 0 ? ElevationData.CrossCoords.Min() : 0;
             double u1 = ElevationData.CrossCoords.Length > 0 ? ElevationData.CrossCoords.Max() : 18;
             double z1 = ElevationData.Stories.Length > 0 ? ElevationData.Stories.Max(s => s.Elevation) : 10.8;
-            Map.Fit(u0 - 2.5, -1.2, u1 + 2.5, z1 + 1.8, ActualWidth, ActualHeight, 12);
+            Map.Fit(u0 - 5.0, -1.2, u1 + 2.5, z1 + 1.8, ActualWidth, Math.Max(10, ActualHeight - TitleSpace), 12);
         }
         else if (Model != null)
         {
             var (lo, hi) = Model.FullBounds();
-            Map.Fit(lo.X - 2.5, lo.Y - 2.5, hi.X + 2.5, hi.Y + 2.5, ActualWidth, ActualHeight, 12);
+            Map.Fit(lo.X - 2.5, lo.Y - 2.5, hi.X + 2.5, hi.Y + 2.5, ActualWidth, Math.Max(10, ActualHeight - TitleSpace), 12);
         }
+        Map.Pan(0, TitleSpace);
         _needFit = false;
         InvalidateVisual();
     }
@@ -183,7 +185,8 @@ public sealed class Section2DView : FrameworkElement
             {
                 Point p = S(item.LabelPos.X, item.LabelPos.Y);
                 var t = Text(item.Label, 10, Brushes.MidnightBlue, true);
-                dc.DrawText(t, new Point(p.X + 6, p.Y - 14));
+                double x = p.X + 6 + t.Width > ActualWidth - 4 ? p.X - 6 - t.Width : p.X + 6;     // sát mép phải: đặt nhãn sang trái
+                dc.DrawText(t, new Point(x, p.Y - 14));
             }
         }
 
@@ -211,13 +214,18 @@ public sealed class Section2DView : FrameworkElement
             DrawBubble(dc, S(u, zMax), ElevationData.CrossLabels[i]);
         }
 
+        // Tên tầng nằm ngoài đường trục, canh phải, không chạm bóng trục
+        void LevelLabel(string s, double z, Brush b, bool bold)
+        {
+            var t = Text(s, 11, b, bold); Point p = S(uMin, z);
+            dc.DrawText(t, new Point(p.X - t.Width - 5, p.Y - t.Height / 2));
+        }
         dc.DrawLine(GridPen, S(uMin, 0), S(uMax, 0));
-        dc.DrawText(Text("Base (+0.00)", 10, Brushes.DimGray), new Point(S(uMin, 0).X + 2, S(uMin, 0).Y - 14));
+        LevelLabel("Base (+0.00)", 0, Brushes.DimGray, false);
         foreach (Story st in ElevationData.Stories)
         {
             dc.DrawLine(GridPen, S(uMin, st.Elevation), S(uMax, st.Elevation));
-            Point p = S(uMin, st.Elevation);
-            dc.DrawText(Text(FormattableString.Invariant($"{st.Name} (+{st.Elevation:0.00})"), 10, Brushes.MidnightBlue, true), new Point(p.X + 2, p.Y - 15));
+            LevelLabel(FormattableString.Invariant($"{st.Name} (+{st.Elevation:0.00})"), st.Elevation, Brushes.MidnightBlue, true);
         }
 
         foreach (ElevationItem2D it in ElevationData.Items)
@@ -229,7 +237,9 @@ public sealed class Section2DView : FrameworkElement
             if (ShowLabels && Map.Scale > 12)
             {
                 var t = Text(it.Label, 9.5, Brushes.Black);
-                dc.DrawText(t, new Point((p1.X + p2.X - t.Width) / 2, (p1.Y + p2.Y - t.Height) / 2));
+                double x = it.Element is not Column ? (p1.X + p2.X - t.Width) / 2                 // cột mảnh hơn chữ: đặt nhãn cạnh cột
+                    : p2.X + 5 + t.Width > ActualWidth - 4 ? p1.X - 5 - t.Width : p2.X + 5;
+                dc.DrawText(t, new Point(x, (p1.Y + p2.Y - t.Height) / 2));
             }
         }
 

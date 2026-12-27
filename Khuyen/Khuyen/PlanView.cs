@@ -1,7 +1,7 @@
 // Học phần Đồ họa máy tính (HUCE) – BTL MiniProject Đề 1: ETABS
 // Giảng viên: ThS. Nguyễn Văn Hải – NCM Tin học Xây dựng
 // Sinh viên: Lê Văn Khuyến – 0306368 – Lớp 68TH1
-// AI-assisted: Claude, 21/12/2026, sinh toàn bộ tệp (mặt bằng tầng 2D vẽ bằng DrawingContext: lưới trục, cột/dầm/sàn đúng kích thước, chọn Window/Crossing, bắt điểm lưới, vẽ dầm), đã sửa/kiểm chứng: logic chọn và biến đổi toạ độ nằm trong Core và có kiểm thử; phần vẽ do sinh viên kiểm bằng mắt khi chạy. 26/12/2026: thay chế độ vẽ dầm bằng bộ công cụ vẽ chung (DrawController), thêm vẽ tường, lỗ sàn, xem trước.
+// AI-assisted: Claude, 21/12/2026, sinh toàn bộ tệp (mặt bằng tầng 2D vẽ bằng DrawingContext: lưới trục, cột/dầm/sàn đúng kích thước, chọn Window/Crossing, bắt điểm lưới, vẽ dầm), đã sửa/kiểm chứng: logic chọn và biến đổi toạ độ nằm trong Core và có kiểm thử; phần vẽ do sinh viên kiểm bằng mắt khi chạy. 26/12/2026: thay chế độ vẽ dầm bằng bộ công cụ vẽ chung (DrawController), thêm vẽ tường, lỗ sàn, xem trước. 27/12/2026: chừa chỗ cho tiêu đề khi canh vừa khung.
 using System.Globalization;
 using System.Windows;
 using System.Windows.Input;
@@ -29,7 +29,7 @@ public sealed class PlanView : FrameworkElement
     public event Action<EditOutcome> DrawDone;                             // một lệnh vẽ vừa đủ điểm (thành công hoặc lỗi)
     public event Action<string> Hover;                                      // chuỗi toạ độ cho thanh trạng thái
 
-    private const double SnapPixels = 15, DragPixels = 4;
+    private const double SnapPixels = 15, DragPixels = 4, TitleSpace = 40;
     private Point _down, _now, _panFrom; private bool _leftDown, _panning, _hasHover, _needFit = true;
     private SnapResult _snap; private P2 _raw;
 
@@ -55,7 +55,8 @@ public sealed class PlanView : FrameworkElement
     {
         if (Model == null || ActualWidth < 10 || ActualHeight < 10) return;
         var (lo, hi) = Model.FullBounds();
-        Map.Fit(lo.X - 2.5, lo.Y - 2.5, hi.X + 2.5, hi.Y + 2.5, ActualWidth, ActualHeight, 10);
+        Map.Fit(lo.X - 2.5, lo.Y - 2.5, hi.X + 2.5, hi.Y + 2.5, ActualWidth, Math.Max(10, ActualHeight - TitleSpace), 10);
+        Map.Pan(0, TitleSpace);                                             // chừa chỗ cho hai dòng tiêu đề, không để bóng trục đè lên chữ
         _needFit = false; InvalidateVisual();
     }
 

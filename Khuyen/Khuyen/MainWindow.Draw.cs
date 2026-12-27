@@ -1,7 +1,7 @@
 // Học phần Đồ họa máy tính (HUCE) – BTL MiniProject Đề 1: ETABS
 // Giảng viên: ThS. Nguyễn Văn Hải – NCM Tin học Xây dựng
 // Sinh viên: Lê Văn Khuyến – 0306368 – Lớp 68TH1
-// AI-assisted: Claude, 26/12/2026, sinh toàn bộ tệp (menu, cột công cụ vẽ, thanh thông số cấu kiện đang vẽ, nhận kết quả lệnh vẽ), đã sửa/kiểm chứng: logic vẽ nằm ở Core (DrawController, ElementBuilder) có kiểm thử; phần giao diện biên dịch thử, chạy thật do sinh viên kiểm.
+// AI-assisted: Claude, 26/12/2026, sinh toàn bộ tệp (menu, cột công cụ vẽ, thanh thông số cấu kiện đang vẽ, nhận kết quả lệnh vẽ), đã sửa/kiểm chứng: logic vẽ nằm ở Core (DrawController, ElementBuilder) có kiểm thử; phần giao diện biên dịch thử, chạy thật do sinh viên kiểm. 27/12/2026: chọn công cụ vẽ thì tự mở tab Mặt bằng & vẽ.
 using System.Globalization;
 using System.Windows;
 using System.Windows.Controls;
@@ -81,14 +81,14 @@ public partial class MainWindow
             Item("Chọn tất cả", "Ctrl+A", SelectAll), Item("Bỏ chọn", "Esc", ClearSelection), new Separator(), Item("Sửa lưới, tầng…", "", EditGrid)));
         m.Items.Add(Top("Vẽ", Tools.Select(t => (object)Item(t.Name, "", () => SetTool(t.Tool))).ToArray()));
         m.Items.Add(Top("Xem", Item("3D", "", () => ViewPreset("3D")), Item("Mặt bằng (nhìn từ trên)", "", () => ViewPreset("Plan")), Item("Mặt đứng", "", () => ViewPreset("Elevation")),
-            Item("Zoom toàn bộ", "", () => { ZoomExtentsNow(); _plan.FitToModel(); })));
+            Item("Zoom toàn bộ", "", () => { ZoomExtentsNow(); FitDrawing(); })));
         return m;
     }
 
     // ---------------- chọn công cụ ----------------
     private void SetTool(DrawTool tool)
     {
-        if (tool != DrawTool.Select && _deformMode) _rbModel.IsChecked = true;             // đang ở chế độ biến dạng: quay về mô hình để thấy cấu kiện vừa vẽ
+        if (tool != DrawTool.Select && _ws != Workspace.Plan) ShowWorkspace(Workspace.Plan);   // công cụ vẽ chỉ dùng được ở tab Mặt bằng & vẽ
         _draw.SetTool(tool);
         foreach (var (t, b) in _toolButtons) b.IsChecked = t == tool;
         FillDrawBar();

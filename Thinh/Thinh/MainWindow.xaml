@@ -1,9 +1,108 @@
 ﻿<!-- Học phần Đồ họa máy tính (HUCE) – BTL MiniProject Đề 1: ETABS
      Giảng viên: ThS. Nguyễn Văn Hải – NCM Tin học Xây dựng
      Sinh viên: Từ Quang Thịnh – 0313068 – Lớp 68TH1
-     AI-assisted: Claude, 21/12 & 26/12/2026, sinh phần khung Window và căn kích thước hiển thị. -->
+     AI-assisted: Claude, 21/12 & 26/12/2026, sinh phần khung Window và căn kích thước hiển thị. 27/12/2026: thêm bảng màu cam (cùng màu tô sáng khi chọn) và kiểu tab, nút, thẻ. -->
 <Window x:Class="btl_thinh_khuyen_tuyen.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="ETABS Mini – Đề 1 – Đồ họa máy tính (HUCE)" Width="1200" Height="700" MinWidth="900" MinHeight="480"
-        WindowStartupLocation="Manual" Background="{StaticResource Brush.Surface}" />
+        Title="ETABS Mini (Thịnh: A, C, D) – Đề 1 – Đồ họa máy tính (HUCE)" Width="1280" Height="740" MinWidth="920" MinHeight="500"
+        WindowStartupLocation="Manual" Background="#EDEEF0">
+    <Window.Resources>
+        <!-- Màu của riêng bài này: cam, cùng họ với màu tô sáng cấu kiện đang chọn. App.xaml (chép từ Lab) giữ nguyên. -->
+        <SolidColorBrush x:Key="Theme.Header" Color="#FFFFFF" />
+        <SolidColorBrush x:Key="Theme.HeaderText" Color="#4A4F55" />
+        <SolidColorBrush x:Key="Theme.Accent" Color="#B84F06" />
+        <SolidColorBrush x:Key="Theme.AccentSoft" Color="#FCE9DA" />
+        <SolidColorBrush x:Key="Theme.Card" Color="#FFFFFF" />
+        <SolidColorBrush x:Key="Theme.Line" Color="#CFD2D6" />
+        <SolidColorBrush x:Key="Theme.Ink" Color="#25282C" />
+        <SolidColorBrush x:Key="Theme.Muted" Color="#5E646B" />
+
+        <!-- Tab chủ đề: dạng nút bo tròn, tab đang mở tô cam -->
+        <Style x:Key="WorkspaceTab" TargetType="RadioButton">
+            <Setter Property="Foreground" Value="{StaticResource Theme.HeaderText}" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border x:Name="Bd" Background="Transparent" BorderBrush="{StaticResource Theme.Line}" BorderThickness="1" CornerRadius="15" Padding="14,5,16,5" Margin="0,0,6,0">
+                            <ContentPresenter VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{StaticResource Theme.AccentSoft}" />
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource Theme.Ink}" />
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{StaticResource Theme.Accent}" />
+                                <Setter Property="Foreground" Value="White" />
+                                <Setter Property="FontWeight" Value="SemiBold" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Background" Value="White" />
+            <Setter Property="BorderBrush" Value="#B9BDC3" />
+            <Setter Property="Foreground" Value="{StaticResource Theme.Ink}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="5" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{StaticResource Theme.AccentSoft}" />
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource Theme.Accent}" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#F6D3B8" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Bd" Property="Background" Value="#F1F3F6" />
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="#D5DBE3" />
+                                <Setter Property="Foreground" Value="#7E8995" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="ToggleButton" BasedOn="{StaticResource {x:Type ToggleButton}}">
+            <Setter Property="Background" Value="White" />
+            <Setter Property="BorderBrush" Value="#B9BDC3" />
+            <Setter Property="Foreground" Value="{StaticResource Theme.Ink}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ToggleButton">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="5" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{StaticResource Theme.AccentSoft}" />
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource Theme.Accent}" />
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{StaticResource Theme.Accent}" />
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource Theme.Accent}" />
+                                <Setter Property="Foreground" Value="White" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+</Window>

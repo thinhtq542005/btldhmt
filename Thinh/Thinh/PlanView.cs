@@ -1,7 +1,7 @@
 ﻿// Học phần Đồ họa máy tính (HUCE) – BTL MiniProject Đề 1: ETABS
 // Giảng viên: ThS. Nguyễn Văn Hải – NCM Tin học Xây dựng
 // Sinh viên: Từ Quang Thịnh – 0313068 – Lớp 68TH1
-// AI-assisted: Claude, 21/12/2026, sinh toàn bộ tệp (mặt bằng tầng 2D vẽ bằng DrawingContext: lưới trục, cột/dầm/sàn đúng kích thước, chọn Window/Crossing, bắt điểm lưới, vẽ dầm), đã sửa/kiểm chứng: logic chọn và biến đổi toạ độ nằm trong Core và có kiểm thử; phần vẽ do sinh viên kiểm bằng mắt khi chạy. 26/12/2026: thay chế độ vẽ dầm bằng bộ công cụ vẽ chung (DrawController), thêm vẽ tường, lỗ sàn, xem trước.
+// AI-assisted: Claude, 21/12/2026, sinh toàn bộ tệp (mặt bằng tầng 2D vẽ bằng DrawingContext: lưới trục, cột/dầm/sàn đúng kích thước, chọn Window/Crossing, bắt điểm lưới, vẽ dầm), đã sửa/kiểm chứng: logic chọn và biến đổi toạ độ nằm trong Core và có kiểm thử; phần vẽ do sinh viên kiểm bằng mắt khi chạy. 26/12/2026: thay chế độ vẽ dầm bằng bộ công cụ vẽ chung (DrawController), thêm vẽ tường, lỗ sàn, xem trước. 27/12/2026: báo kiểu chọn và điểm bắt cho dải thông tin, chừa chỗ cho tiêu đề.
 using System.Globalization;
 using System.Windows;
 using System.Windows.Input;
@@ -28,9 +28,13 @@ public sealed class PlanView : FrameworkElement
     public event Action<List<StructuralElement>, bool> SelectionMade;      // (các cấu kiện, có cộng thêm vào vùng chọn không)
     public event Action<EditOutcome> DrawDone;                             // một lệnh vẽ vừa đủ điểm (thành công hoặc lỗi)
     public event Action<string> Hover;                                      // chuỗi toạ độ cho thanh trạng thái
+    public event Action HoverEnded;                                         // con trỏ rời mặt bằng
+    public event Action<bool?> Gesture;                                     // kiểu chọn đang dùng: null = bấm, true = Crossing, false = Window
+    /// <summary>Điểm vừa bắt được dưới con trỏ.</summary>
+    public SnapResult Snap => _snap;
 
-    private const double SnapPixels = 15, DragPixels = 4;
-    private Point _down, _now, _panFrom; private bool _leftDown, _panning, _hasHover, _needFit = true;
+    private const double SnapPixels = 15, DragPixels = 4, TitleSpace = 40;
+    private Point _down, _now, _panFrom; private bool _leftDown, _panning, _hasHover, _userView, _needFit = true;                   // _userView: người dùng đã tự zoom hoặc pan, không tự canh lại nữa
     private SnapResult _snap; private P2 _raw;
 
     private static readonly Brush Paper = Frozen(new SolidColorBrush(Colors.White));
@@ -49,14 +53,15 @@ public sealed class PlanView : FrameworkElement
     private static Brush Frozen(Brush b) { b.Freeze(); return b; }
     private static Pen FrozenPen(Pen p) { p.Freeze(); return p; }
 
-    public PlanView() { Focusable = true; ClipToBounds = true; Cursor = Cursors.Cross; SizeChanged += (_, _) => { if (_needFit) FitToModel(); }; }
+    public PlanView() { Focusable = true; ClipToBounds = true; Cursor = Cursors.Cross; SizeChanged += (_, _) => { if (_needFit || !_userView) FitToModel(); }; }
 
     public void FitToModel()
     {
         if (Model == null || ActualWidth < 10 || ActualHeight < 10) return;
         var (lo, hi) = Model.FullBounds();
-        Map.Fit(lo.X - 2.5, lo.Y - 2.5, hi.X + 2.5, hi.Y + 2.5, ActualWidth, ActualHeight, 10);
-        _needFit = false; InvalidateVisual();
+        Map.Fit(lo.X - 2.5, lo.Y - 2.5, hi.X + 2.5, hi.Y + 2.5, ActualWidth, Math.Max(10, ActualHeight - TitleSpace), 10);
+        Map.Pan(0, TitleSpace);                                             // chừa chỗ cho hai dòng tiêu đề, không để bóng trục đè lên chữ
+        _needFit = _userView = false; InvalidateVisual();
     }
 
     public void CancelDraw() { Draw?.Cancel(); InvalidateVisual(); }
@@ -124,7 +129,7 @@ public sealed class PlanView : FrameworkElement
         for (int j = 0; j < g.Y.Count; j++) Bubble(dc, S(x0, g.Y[j]), GridSystem.YLabel(j));
 
         dc.DrawText(Text($"Mặt bằng {LevelName}  (cao độ +{Level.ToString("0.00", CultureInfo.InvariantCulture)} m)", 14, Brushes.DimGray, true), new Point(8, 6));
-        dc.DrawText(Text(Drawing ? "ĐANG VẼ · Esc: hủy hình đang vẽ, Esc lần nữa: về chế độ chọn" : "Kéo trái→phải: Window · phải→trái: Crossing · Ctrl: cộng dồn · lăn chuột: zoom · chuột giữa: pan", 11, Brushes.Gray), new Point(8, 26));
+        dc.DrawText(Text(Drawing ? "ĐANG VẼ · Esc: hủy hình đang vẽ, Esc lần nữa: về chế độ chọn" : "Kéo khung để chọn · Ctrl: cộng dồn · lăn chuột: zoom · chuột giữa: pan", 11, Brushes.Gray), new Point(8, 26));
 
         if (_leftDown && !Drawing && (_now - _down).Length >= DragPixels)
         {
@@ -211,11 +216,12 @@ public sealed class PlanView : FrameworkElement
     {
         if (Model == null) return;
         Point pos = e.GetPosition(this); _now = pos;
-        if (_panning) { Map.Pan(pos.X - _panFrom.X, pos.Y - _panFrom.Y); _panFrom = pos; }
+        if (_panning) { _userView = true; Map.Pan(pos.X - _panFrom.X, pos.Y - _panFrom.Y); _panFrom = pos; }
+        if (_leftDown && !Drawing && (pos - _down).Length >= DragPixels) Gesture?.Invoke(pos.X < _down.X);
         UpdateHover(pos); InvalidateVisual();
     }
 
-    protected override void OnMouseLeave(MouseEventArgs e) { _hasHover = false; InvalidateVisual(); }
+    protected override void OnMouseLeave(MouseEventArgs e) { _hasHover = false; HoverEnded?.Invoke(); InvalidateVisual(); }
 
     protected override void OnMouseDown(MouseButtonEventArgs e)
     {
@@ -247,6 +253,7 @@ public sealed class PlanView : FrameworkElement
         {
             var (wx, wy) = Map.ToWorld(pos.X, pos.Y);
             StructuralElement hit = PlanQuery.Pick(items, wx, wy, 4 / Map.Scale);
+            Gesture?.Invoke(null);
             SelectionMade?.Invoke(hit == null ? new List<StructuralElement>() : new List<StructuralElement> { hit }, additive);
         }
         else
@@ -261,7 +268,7 @@ public sealed class PlanView : FrameworkElement
     protected override void OnMouseWheel(MouseWheelEventArgs e)
     {
         Point pos = e.GetPosition(this);
-        Map.ZoomAt(pos.X, pos.Y, e.Delta > 0 ? 1.15 : 1 / 1.15);
+        _userView = true; Map.ZoomAt(pos.X, pos.Y, e.Delta > 0 ? 1.15 : 1 / 1.15);
         UpdateHover(pos); InvalidateVisual();
     }
 }

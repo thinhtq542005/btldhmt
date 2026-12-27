@@ -22,9 +22,9 @@ Mở lần lượt 2 file trong thư mục `so_do/` bằng **Draw.io** (`File > 
 ## Lượt 1 — Chạy app WPF `EtabsMini` & chụp 3 ảnh Chương 3 (10 phút)
 
 Mở `Thinh.sln` bằng Visual Studio → đặt `Thinh` làm Startup Project → bấm **F5** (đồng thời tick thử 15 mục trong `README.md`):
-- [ ] **`anh_khao_sat/Hinh_3_2_WPF_TongQuan.png`**: Màn hình chính 3 vùng (2D | 3D Extrude | Bảng phải), bấm chọn 1 cột để thấy tô sáng màu cam đồng bộ cả 2D và 3D + bảng Thuộc tính hiện `Cột ..., 300x300`.
-- [ ] **`anh_khao_sat/Hinh_3_3_WPF_BienDang_CSV.png`**: Chuyển sang chế độ **Biến dạng khung phẳng** → bấm **Nạp CSV…** chọn `Thinh/Etabs/chuyenvi.csv` → chọn khung dọc theo X (trục A/B/C) → kéo thanh trượt **k ≈ 80–120** → tích **Bản đồ màu theo |u|** để thấy khung gốc xám, khung biến dạng dải màu cầu vồng và thang chú giải (`max ≈ 17,25 mm`).
-- [ ] **`anh_khao_sat/Hinh_3_4_WPF_SetLimits_DungHinh.png`**: Chụp trạng thái bấm **Chỉ T2** (thanh trạng thái ghi 106 cấu kiện) hoặc kéo khung chọn Window/Crossing + thử vẽ nhanh tường/lỗ sàn trên 2D *(có thể ghép 2 ảnh cạnh nhau)*.
+- [ ] **`anh_khao_sat/Hinh_3_2_WPF_TongQuan.png`**: Tab **D Chọn & bắt điểm** (2D | 3D Extrude | Bảng phải, dải thông tin ở đáy), bấm chọn 1 cột để thấy tô sáng màu cam đồng bộ cả 2D và 3D + bảng Thuộc tính hiện `Cột ..., 300x300`.
+- [ ] **`anh_khao_sat/Hinh_3_3_WPF_BienDang_CSV.png`**: Mở tab **Biến dạng** → bấm **Nạp CSV…** chọn `Thinh/Etabs/chuyenvi.csv` → chọn khung dọc theo X (trục A/B/C) → kéo thanh trượt **k ≈ 80–120** → tích **Bản đồ màu theo |u|** để thấy khung gốc xám, khung biến dạng dải màu cầu vồng và thang chú giải (`max ≈ 17,25 mm`).
+- [ ] **`anh_khao_sat/Hinh_3_4_WPF_SetLimits_DungHinh.png`**: Mở tab **C Camera & giới hạn**, chọn tầng T2 và bấm **Chỉ hiện tầng này** (thanh trạng thái ghi 106 cấu kiện) hoặc kéo khung chọn Window/Crossing ở tab **D** + thử vẽ nhanh tường/lỗ sàn trên 2D ở tab **A Dựng hình** *(có thể ghép 2 ảnh cạnh nhau)*.
 
 ---
 
@@ -124,11 +124,11 @@ Mở `Thinh/Etabs/NhaBaTang_Luoi3x4.EDB` trên ETABS 22.0.0:
    - Thử **Set Limits** cắt ngang giữa nhịp X (chỉ rõ ETABS ẩn nguyên đối tượng).
    - Quét khung chọn **Trái→Phải (Window)** vs **Phải→Trái (Crossing)** và chỉ hộp thoại **Snap Options**.
 3. **`1:40 – 2:45` (EtabsMini — Minh họa đặc trưng B):**
-   - Chuyển sang **Biến dạng khung phẳng** → bấm **Nạp CSV…** chọn `chuyenvi.csv` (nói rõ khớp 80/80 nút từ ETABS thật).
+   - Mở tab **Biến dạng** → bấm **Nạp CSV…** chọn `chuyenvi.csv` (nói rõ khớp 80/80 nút từ ETABS thật).
    - Kéo thanh trượt **k** từ `0 → 120` → bật **Bản đồ màu theo |u|** (chỉ rõ màu xanh ở chân cột ngàm đến đỏ ở đỉnh, không phụ thuộc hệ số `k`).
 4. **`2:45 – 3:35` (EtabsMini — Chủ đề A & Dựng hình):**
-   - Về chế độ Mô hình → chọn nhiều cột → đổi tiết diện B×H hàng loạt → thấy cả **2D & 3D cùng cập nhật** → bấm `Ctrl+Z` hoàn tác 1 bước.
+   - Mở tab **A Dựng hình** → chọn nhiều cột → đổi tiết diện B×H hàng loạt → thấy cả **2D & 3D cùng cập nhật** → bấm `Ctrl+Z` hoàn tác 1 bước.
    - Bấm thử công cụ **Tường trên trục** hoặc **Lỗ chữ nhật trên sàn** ở mặt bằng 2D → thấy 3D cập nhật ngay.
 5. **`3:35 – 4:30` (EtabsMini — Chủ đề C & D + Kết):**
-   - Xoay quanh cột đang chọn (**OrbitAbout**), lăn chuột **Zoom tại con trỏ**, bấm **Zoom Extents**, chuyển **Phối cảnh ↔ Trực giao**, bấm **Set Limits – Chỉ T2**.
-   - Kéo khung **Window** (xanh dương) vs **Crossing** (xanh lá nét đứt), rê chuột 2D thấy vòng đỏ bắt điểm nút lưới. Chào kết thúc *(tổng 4 phút – 4 phút 30 giây, chuẩn khung 3–5 phút)*.
+   - Mở tab **C Camera & giới hạn**: xoay quanh cột đang chọn (**OrbitAbout**), lăn chuột **Zoom tại con trỏ**, bấm **Zoom Extents**, chuyển **Phối cảnh ↔ Trực giao**, chọn tầng T2 rồi bấm **Chỉ hiện tầng này**.
+   - Mở tab **D Chọn & bắt điểm**: kéo khung **Window** (xanh dương) vs **Crossing** (xanh lá nét đứt), rê chuột 2D thấy vòng đỏ bắt điểm nút lưới. Chào kết thúc *(tổng 4 phút – 4 phút 30 giây, chuẩn khung 3–5 phút)*.

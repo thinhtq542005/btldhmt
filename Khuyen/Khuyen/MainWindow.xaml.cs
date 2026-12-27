@@ -1,7 +1,7 @@
 // Học phần Đồ họa máy tính (HUCE) – BTL MiniProject Đề 1: ETABS
 // Giảng viên: ThS. Nguyễn Văn Hải – NCM Tin học Xây dựng
 // Sinh viên: Lê Văn Khuyến – 0306368 – Lớp 68TH1
-// AI-assisted: Claude, 21/12/2026, sinh toàn bộ tệp (cửa sổ chính: trạng thái, làm tươi cảnh, nối các thành phần), đã sửa/kiểm chứng: biên dịch thử với thư viện WPF tham chiếu; chạy thật do sinh viên kiểm trong Visual Studio. 26/12/2026: thêm FitToScreen() và thu kích thước cửa sổ để không tràn màn hình; thêm cập nhật khi lưới/tầng đổi, phím tắt mở/lưu và phím của lệnh vẽ.
+// AI-assisted: Claude, 21/12/2026, sinh toàn bộ tệp (cửa sổ chính: trạng thái, làm tươi cảnh, nối các thành phần), đã sửa/kiểm chứng: biên dịch thử với thư viện WPF tham chiếu; chạy thật do sinh viên kiểm trong Visual Studio. 26/12/2026: thêm FitToScreen() và thu kích thước cửa sổ để không tràn màn hình; thêm cập nhật khi lưới/tầng đổi, phím tắt mở/lưu và phím của lệnh vẽ. 27/12/2026: canh bản vẽ theo tab đang mở.
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media.Media3D;
@@ -14,7 +14,7 @@ namespace Khuyen;
 
 /// <summary>
 /// Cửa sổ chính, chia thành các tệp partial: (Ui) dựng giao diện bằng mã, (View3D) chuột và camera 3D,
-/// (Draw) công cụ vẽ, (Actions) chọn và lệnh sửa mô hình, (File) mới/mở/lưu và sửa lưới, (Deform) biến dạng và CSV, (Panels) bảng bên phải.
+/// (Draw) công cụ vẽ, (Actions) chọn và lệnh sửa mô hình, (File) mới/mở/lưu và sửa lưới, (Deform) biến dạng và CSV, (Panels) các bảng điều khiển, (Workspaces) tab chủ đề.
 /// </summary>
 public partial class MainWindow : Window
 {
@@ -52,7 +52,7 @@ public partial class MainWindow : Window
         PreviewKeyDown += OnWindowKeyDown;
         Closing += (_, e) => { if (!ConfirmDiscard()) e.Cancel = true; };
         UpdateTitle();
-        Loaded += (_, _) => { _plan.FitToModel(); _sectionView?.FitToContent(); _elevView?.FitToContent(); RefreshAll(); };
+        Loaded += (_, _) => { RefreshAll(); FitDrawing(); };
     }
 
     /// <summary>Thu cửa sổ cho vừa vùng làm việc của màn hình rồi canh giữa.
@@ -79,7 +79,7 @@ public partial class MainWindow : Window
         _field = DisplacementField.Synthetic(_model); _fieldFile = "";
         _limits.Enabled = false; _limits.ResetTo(_model); _chkLimits.IsChecked = false; FillLimitBoxes();
         FillStructureLists();
-        _plan.FitToModel();
+        _needFit.UnionWith(new[] { Workspace.Section, Workspace.Elevation, Workspace.Plan });   // lưới mới: canh lại khi cảnh dựng xong
         OnModelChanged();
         if (_deformMode) RebuildDeform();
         ZoomExtentsNow();
@@ -107,6 +107,7 @@ public partial class MainWindow : Window
         UpdateCutPlaneVisual();
         UpdateProperties(); UpdateStatus();
         ApplyCameraNow();
+        FitIfNeeded();
     }
 
     private void ApplyCameraNow()

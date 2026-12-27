@@ -1,7 +1,7 @@
 ﻿// Học phần Đồ họa máy tính (HUCE) – BTL MiniProject Đề 1: ETABS
 // Giảng viên: ThS. Nguyễn Văn Hải – NCM Tin học Xây dựng
 // Sinh viên: Từ Quang Thịnh – 0313068 – Lớp 68TH1
-// AI-assisted: Claude, 21/12/2026, sinh toàn bộ tệp (cửa sổ chính: trạng thái, làm tươi cảnh, nối các thành phần), đã sửa/kiểm chứng: biên dịch thử với thư viện WPF tham chiếu; chạy thật do sinh viên kiểm trong Visual Studio. 26/12/2026: thêm FitToScreen() và thu kích thước cửa sổ để không tràn màn hình; thêm cập nhật khi lưới/tầng đổi, phím tắt mở/lưu và phím của lệnh vẽ.
+// AI-assisted: Claude, 21/12/2026, sinh toàn bộ tệp (cửa sổ chính: trạng thái, làm tươi cảnh, nối các thành phần), đã sửa/kiểm chứng: biên dịch thử với thư viện WPF tham chiếu; chạy thật do sinh viên kiểm trong Visual Studio. 26/12/2026: thêm FitToScreen() và thu kích thước cửa sổ để không tràn màn hình; thêm cập nhật khi lưới/tầng đổi, phím tắt mở/lưu và phím của lệnh vẽ. 27/12/2026: canh mặt bằng khi tab có mặt bằng được mở.
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media.Media3D;
@@ -14,7 +14,7 @@ namespace btl_thinh_khuyen_tuyen;
 
 /// <summary>
 /// Cửa sổ chính, chia thành các tệp partial: (Ui) dựng giao diện bằng mã, (View3D) chuột và camera 3D,
-/// (Draw) công cụ vẽ, (Actions) chọn và lệnh sửa mô hình, (File) mới/mở/lưu và sửa lưới, (Deform) biến dạng và CSV, (Panels) bảng bên phải.
+/// (Draw) công cụ vẽ, (Actions) chọn và lệnh sửa mô hình, (File) mới/mở/lưu và sửa lưới, (Deform) biến dạng và CSV, (Panels) bảng bên phải, (Workspaces) tab chủ đề, (Interaction) dải thông tin chọn và bắt điểm.
 /// </summary>
 public partial class MainWindow : Window
 {
@@ -52,7 +52,7 @@ public partial class MainWindow : Window
         PreviewKeyDown += OnWindowKeyDown;
         Closing += (_, e) => { if (!ConfirmDiscard()) e.Cancel = true; };
         UpdateTitle();
-        Loaded += (_, _) => { _plan.FitToModel(); RefreshAll(); };
+        Loaded += (_, _) => { _planNeedsFit = true; FitPlanIfNeeded(); RefreshAll(); };
     }
 
     /// <summary>Thu cửa sổ cho vừa vùng làm việc của màn hình rồi canh giữa.
@@ -79,7 +79,7 @@ public partial class MainWindow : Window
         _field = DisplacementField.Synthetic(_model); _fieldFile = "";
         _limits.Enabled = false; _limits.ResetTo(_model); _chkLimits.IsChecked = false; FillLimitBoxes();
         FillStructureLists();
-        _plan.FitToModel();
+        _planNeedsFit = true; FitPlanIfNeeded();
         OnModelChanged();
         if (_deformMode) RebuildDeform();
         ZoomExtentsNow();
@@ -134,6 +134,7 @@ public partial class MainWindow : Window
         var sm = ModelFactory.Summarize(_model);
         _statusModel.Text = FormattableString.Invariant($"Mô hình: {sm.Columns} cột · {sm.Beams} dầm · {sm.Walls} tường · {sm.Slabs} sàn · {sm.Nodes} nút · V = {sm.VolumeTotal:0.00} m³");
         _statusSel.Text = $"Đang chọn: {_selected.Count}";
+        UpdateSelectionReadout();
     }
 
     private void OnWindowKeyDown(object sender, System.Windows.Input.KeyEventArgs e)

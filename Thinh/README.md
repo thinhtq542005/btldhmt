@@ -13,7 +13,7 @@ Chương trình WPF/.NET 8 mô phỏng phần lõi đồ họa của ETABS. Ch�
 | Thư mục | Nội dung |
 |---|---|
 | `Thinh.Core` | Lõi không phụ thuộc WPF: mô hình dữ liệu, hình học, camera, chọn, chuyển vị, thang màu, Set Limits |
-| `Thinh` | Giao diện WPF: dựng cảnh 3D, khung biến dạng, mặt bằng 2D, cửa sổ chính |
+| `Thinh` | Giao diện WPF chia tab theo chủ đề: `D Chọn & bắt điểm` \| `A Dựng hình` \| `C Camera & giới hạn` \| `Biến dạng`; dải thông tin bắt điểm và kiểu chọn ở đáy |
 | `Thinh.Tests` | Kiểm thử bằng chương trình console (không cần gói NuGet) |
 | `Thinh\tai_lieu` | Tài liệu giảng viên (nếu có) – **bị loại khỏi build**, không sửa |
 
@@ -62,17 +62,17 @@ Chương trình WPF/.NET 8 mô phỏng phần lõi đồ họa của ETABS. Ch�
 | Lưu, mở mô hình | `Core/IO/ModelFile.cs` |
 
 ## Tự kiểm tra sau khi chạy (đánh dấu từng mục)
-- [ ] Cửa sổ hiện 3 vùng: mặt bằng 2D | khung nhìn 3D | bảng bên phải; nhà 3 tầng hiện đủ cột, dầm, sàn xanh trong suốt.
+- [ ] Tab **D Chọn & bắt điểm** mở đầu tiên, hiện mặt bằng 2D | khung nhìn 3D | bảng bên phải, dải thông tin ở đáy; nhà 3 tầng hiện đủ cột, dầm, sàn xanh trong suốt.
 - [ ] Bấm một cột: được tô cam ở cả 3D và 2D; bảng thuộc tính hiện "Cột …, 300x300".
 - [ ] Kéo khung trái→phải và phải→trái ở 3D: Crossing chọn nhiều hơn Window.
 - [ ] Đổi B = 400, H = 500 cho các cột đang chọn rồi Ctrl+Z: tiết diện trả về cũ.
-- [ ] Chế độ biến dạng: kéo k từ 0 lên 100 thấy khung đỏ lệch khỏi khung xám; k = 0 hai khung trùng nhau.
-- [ ] Bật bản đồ màu: chân cột xanh dương, đỉnh khung đỏ; chú giải bên phải trên.
+- [ ] Tab **Biến dạng**: kéo k từ 0 lên 100 thấy khung đỏ lệch khỏi khung xám; k = 0 hai khung trùng nhau.
+- [ ] Bật bản đồ màu: chân cột xanh dương, đỉnh khung đỏ; chú giải nằm cạnh khung hình.
 - [ ] "Xuất CSV…" rồi "Nạp CSV…" đúng tệp đó: hình không đổi. Nạp tệp sai định dạng: hiện thông báo lỗi có số dòng.
-- [ ] Set Limits "Chỉ T2": thanh trạng thái ghi hiện 106 cấu kiện (20 cột, 62 dầm, 24 sàn); các tầng khác biến mất.
-- [ ] Mặt bằng 2D: rê chuột gần giao điểm lưới → hiện vòng đỏ và nhãn "giao điểm lưới".
+- [ ] Tab **C Camera & giới hạn**, chọn tầng T2 rồi bấm "Chỉ hiện tầng này": thanh trạng thái ghi hiện 106 cấu kiện (20 cột, 62 dầm, 24 sàn); các tầng khác biến mất.
+- [ ] Mặt bằng 2D: rê chuột gần giao điểm lưới → hiện vòng đỏ và nhãn "giao điểm lưới"; dải ở đáy ghi "Giao điểm lưới".
 - [ ] Tệp → Mô hình mới, bấm Đồng ý: chỉ còn lưới trục, 0 cấu kiện.
-- [ ] "Vẽ cho: Mọi tầng", công cụ Cột, bấm một nút lưới: 3 cột chồng nhau hiện ở 3D.
+- [ ] Tab **A Dựng hình**: "Vẽ cho: Mọi tầng", công cụ Cột, bấm một nút lưới: 3 cột chồng nhau hiện ở 3D.
 - [ ] Tường trên trục: bấm vào một đoạn trục, tường màu đỏ gạch hiện ở cả hai khung nhìn; Ctrl+Z thì mất.
 - [ ] Sàn theo ô rồi Lỗ chữ nhật bên trong ô đó: ở 3D nhìn xuyên qua được lỗ.
 - [ ] Sửa lưới, tầng: đổi trục X từ 12 thành 14 → cấu kiện trên trục 3 dời theo.

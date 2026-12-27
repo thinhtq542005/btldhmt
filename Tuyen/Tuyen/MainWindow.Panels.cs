@@ -1,7 +1,7 @@
 // Học phần Đồ họa máy tính (HUCE) – BTL MiniProject Đề 1: ETABS
 // Giảng viên: ThS. Nguyễn Văn Hải – NCM Tin học Xây dựng
 // Sinh viên: Dương Văn Tuyến – 0314968 – Lớp 68TH1
-// AI-assisted: Claude, 21/12/2026, sinh toàn bộ tệp (bảng điều khiển bên phải: chế độ, kiểu vẽ, Set Limits, thuộc tính, biến dạng), đã sửa/kiểm chứng: biên dịch thử với thư viện WPF tham chiếu; chạy thật do sinh viên kiểm trong Visual Studio. 26/12/2026: thêm nhóm sao chép/di chuyển, chiều dày sàn/tường; danh sách tầng lấy theo mô hình.
+// AI-assisted: Claude, 21/12/2026, sinh toàn bộ tệp (bảng điều khiển bên phải: chế độ, kiểu vẽ, Set Limits, thuộc tính, biến dạng), đã sửa/kiểm chứng: biên dịch thử với thư viện WPF tham chiếu; chạy thật do sinh viên kiểm trong Visual Studio. 26/12/2026: thêm nhóm sao chép/di chuyển, chiều dày sàn/tường; danh sách tầng lấy theo mô hình. 27/12/2026: tách bảng theo tab chủ đề (B, E, A, Biến dạng).
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
@@ -16,18 +16,10 @@ public partial class MainWindow
     {
         var panel = new StackPanel();
 
-        _rbModel = new RadioButton { Content = "Mô hình & Đường ống đồ họa (A + B)", IsChecked = true, Margin = new Thickness(2) };
-        _rbDeform = new RadioButton { Content = "Biến dạng khung phẳng & Contour sàn (DT + B5)", Margin = new Thickness(2) };
-        _rbPerf = new RadioButton { Content = "Hiệu năng 5.000–20.000 cấu kiện (Chủ đề E)", Margin = new Thickness(2) };
-        _rbModel.Checked += (_, _) => { if (_scene != null) { SetPerfMode(false); SetMode(false); } };
-        _rbDeform.Checked += (_, _) => { if (_scene != null) { SetPerfMode(false); SetMode(true); } };
-        _rbPerf.Checked += (_, _) => { if (_scene != null) SetPerfMode(true); };
-        panel.Children.Add(Group("Chế độ làm việc", _rbModel, _rbDeform, _rbPerf));
-
+        panel.Children.Add(_pnlDisplay = BuildDisplayPanel());
         panel.Children.Add(_pnlModel = BuildModelPanel());
         panel.Children.Add(_pnlDeform = BuildDeformPanel());
         panel.Children.Add(_pnlPerf = BuildPerfPanel());
-        _pnlPerf.Visibility = Visibility.Collapsed;
         return panel;
     }
 
@@ -49,8 +41,6 @@ public partial class MainWindow
             Row(Lbl("dx"), _tbDx, Lbl("dy"), _tbDy, Lbl("m"), Btn("Bấm 2 điểm", (_, _) => SetTool(DrawTool.Measure), "Lấy dx, dy bằng cách bấm hai điểm trên mặt bằng")),
             Row(Btn("Di chuyển", OnMove), Btn("Sao chép", OnCopy), Lbl("số bản"), _tbCount),
             Row(Btn("Nhân lên mọi tầng", OnCopyToAllStories, "Sao chép vùng chọn sang các tầng còn lại; vị trí đã có cấu kiện giống hệt thì bỏ qua"))));
-
-        p.Children.Add(Group("Đường ống đồ họa & 4 chế độ hiển thị (Chủ đề B)", BuildGraphicsPipelineGroup()));
 
         _chkLimits = new CheckBox { Content = "Bật giới hạn hiển thị", Margin = new Thickness(2) };
         var g = new Grid { Margin = new Thickness(0, 2, 0, 2) };

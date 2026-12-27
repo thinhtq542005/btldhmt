@@ -1,7 +1,7 @@
 ﻿// Học phần Đồ họa máy tính (HUCE) – BTL MiniProject Đề 1: ETABS
 // Giảng viên: ThS. Nguyễn Văn Hải – NCM Tin học Xây dựng
 // Sinh viên: Từ Quang Thịnh – 0313068 – Lớp 68TH1
-// AI-assisted: Claude, 26/12/2026, sinh toàn bộ tệp (mô hình mới, mở, lưu, hỏi khi chưa lưu, sửa lưới và tầng), đã sửa/kiểm chứng: đọc/ghi tệp và sửa lưới nằm ở Core có kiểm thử; phần giao diện biên dịch thử, chạy thật do sinh viên kiểm.
+// AI-assisted: Claude, 26/12/2026, sinh toàn bộ tệp (mô hình mới, mở, lưu, hỏi khi chưa lưu, sửa lưới và tầng), đã sửa/kiểm chứng: đọc/ghi tệp và sửa lưới nằm ở Core có kiểm thử; phần giao diện biên dịch thử, chạy thật do sinh viên kiểm. 27/12/2026: tiêu đề cửa sổ ghi rõ chủ đề A, C, D.
 using System.IO;
 using System.Windows;
 using Microsoft.Win32;
@@ -18,7 +18,7 @@ public partial class MainWindow
     private IUndoableCommand _savedMark;               // lệnh gần nhất tại thời điểm lưu
 
     private bool IsDirty => !ReferenceEquals(_undo.Last, _savedMark);
-    private void UpdateTitle() => Title = $"{(IsDirty ? "● " : "")}{(_filePath == null ? "Chưa đặt tên" : Path.GetFileName(_filePath))} – ETABS Mini – Đề 1 – Đồ họa máy tính (HUCE)";
+    private void UpdateTitle() => Title = $"{(IsDirty ? "● " : "")}{(_filePath == null ? "Chưa đặt tên" : Path.GetFileName(_filePath))} – ETABS Mini (Thịnh: A, C, D) – Đề 1 – HUCE";
 
     /// <summary>Có thay đổi chưa lưu thì hỏi. Trả về false nếu người dùng muốn dừng lại.</summary>
     private bool ConfirmDiscard()
