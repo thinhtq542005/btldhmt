@@ -1,0 +1,28 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <!-- Nullable tắt để khớp với mã mẫu của giảng viên (Lab 12–14), chép sang Core -->
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+  <!-- Thư mục tai_lieu (bài lab, đề bài của lớp) nằm trong thư mục project này và chứa hàng chục file .cs/.xaml.
+       Nếu không loại ra, project kiểu SDK sẽ biên dịch tất cả và báo lỗi trùng định nghĩa. Chỉ loại khỏi build,
+       không di chuyển hay xóa file nào. -->
+  <ItemGroup>
+    <Compile Remove="tai_lieu\**" />
+    <Page Remove="tai_lieu\**" />
+    <ApplicationDefinition Remove="tai_lieu\**" />
+    <EmbeddedResource Remove="tai_lieu\**" />
+    <None Remove="tai_lieu\**" />
+    <Resource Remove="tai_lieu\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Thinh.Core\Thinh.Core.csproj" />
+  </ItemGroup>
+
+</Project>

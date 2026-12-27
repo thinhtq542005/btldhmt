@@ -1,0 +1,26 @@
+
+
+ ETABS Ultimate 64-bit 22.0.0 Build 3628 (Analysis Build 9960/64)               
+ File: C:\git\btldhmt\btl_thin..._thinh_khuyen_tuyen\Etabs\Nha05Tang_Luoi3x4.OUT
+                                                                     
+                                                                       
+
+ D I S P L A C E M E N T   D E G R E E S   O F   F R E E D O M
+
+         (A) = Active DOF, equilibrium equation
+         (-) = Restrained DOF, reaction computed
+         (+) = Constrained DOF
+         (>) = External substructure DOF
+         ( ) = Null DOF
+
+  JOINTS              UX  UY  UZ  RX  RY  RZ
+   ~1380 TO      37    A   A   A   A   A   A
+      20 TO      17    -   -   -   -   -   -
+   ~1376 TO      33    A   A   A   A   A   A
+      16 TO      13    -   -   -   -   -   -
+   ~1316 TO      29    A   A   A   A   A   A
+      12 TO       9    -   -   -   -   -   -
+   ~1256 TO      25    A   A   A   A   A   A
+       8 TO       5    -   -   -   -   -   -
+   ~1198 TO      21    A   A   A   A   A   A
+       4 TO       1    -   -   -   -   -   -

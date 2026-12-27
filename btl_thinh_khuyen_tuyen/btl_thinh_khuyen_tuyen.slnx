@@ -1,5 +1,0 @@
-<Solution>
-  <Project Path="btl_thinh_khuyen_tuyen/btl_thinh_khuyen_tuyen.csproj" />
-  <Project Path="btl_thinh_khuyen_tuyen.Core/btl_thinh_khuyen_tuyen.Core.csproj" />
-  <Project Path="btl_thinh_khuyen_tuyen.Tests/btl_thinh_khuyen_tuyen.Tests.csproj" />
-</Solution>
