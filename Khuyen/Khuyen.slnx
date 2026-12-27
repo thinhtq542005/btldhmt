@@ -1,3 +1,5 @@
 <Solution>
+  <Project Path="Khuyen.Core/Khuyen.Core.csproj" />
+  <Project Path="Khuyen.Tests/Khuyen.Tests.csproj" />
   <Project Path="Khuyen/Khuyen.csproj" />
 </Solution>

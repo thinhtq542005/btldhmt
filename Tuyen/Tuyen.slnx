@@ -1,3 +1,5 @@
 <Solution>
+  <Project Path="Tuyen.Core/Tuyen.Core.csproj" />
+  <Project Path="Tuyen.Tests/Tuyen.Tests.csproj" />
   <Project Path="Tuyen/Tuyen.csproj" />
 </Solution>
