@@ -141,7 +141,7 @@ public partial class MainWindow
         if (_scene == null || _metric.Count == 0 || _metricRow.Visibility != Visibility.Visible) return;
         var m = _scene.LastMetrics; var ic = CultureInfo.InvariantCulture;
         _metric["fps"].Text = _fps.CurrentFps.ToString("0.0", ic);
-        _metric["frame"].Text = _fps.AvgFrameMs.ToString("0.0", ic);
+        _metric["frame"].Text = _fps.CurrentFrameMs.ToString("0.0", ic);
         _metric["build"].Text = m.BuildMs.ToString("0.0", ic);
         _metric["calls"].Text = m.DrawCalls.ToString("N0");
         _metric["shown"].Text = m.VisibleElements.ToString("N0");

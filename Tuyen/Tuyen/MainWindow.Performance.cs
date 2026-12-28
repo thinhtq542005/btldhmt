@@ -1,7 +1,7 @@
 // Học phần Đồ họa máy tính (HUCE) – BTL MiniProject Đề 1: ETABS
 // Giảng viên: ThS. Nguyễn Văn Hải – NCM Tin học Xây dựng
 // Sinh viên: Dương Văn Tuyến – 0314968 – Lớp 68TH1
-// AI-assisted: Antigravity (Gemini), 27/12/2026, sinh toàn bộ tệp (Chủ đề B: 4 chế độ hiển thị, 5 đèn trạng thái Graphics Pipeline, tham số Phong/Ánh sáng/Trong suốt & Chủ đề E: sinh 5k–20k cấu kiện, 3 công tắc tối ưu Batching/Freeze/FrustumCulling, HUD FPS, Auto-Orbit, chạy Benchmark tự động & xuất CSV), đã biên dịch & kiểm chứng. Claude, 27/12/2026: chuyển HUD, nút chế độ hiển thị và dải đường ống sang MainWindow.Workspaces.cs.
+// AI-assisted: Antigravity (Gemini), 27/12/2026, sinh toàn bộ tệp (Chủ đề B: 4 chế độ hiển thị, 5 đèn trạng thái Graphics Pipeline, tham số Phong/Ánh sáng/Trong suốt & Chủ đề E: sinh 5k–20k cấu kiện, 3 công tắc tối ưu Batching/Freeze/FrustumCulling, HUD FPS, Auto-Orbit, chạy Benchmark tự động & xuất CSV), đã biên dịch & kiểm chứng. Claude, 27/12/2026: chuyển HUD, nút chế độ hiển thị và dải đường ống sang MainWindow.Workspaces.cs. Claude, 28/12/2026: Benchmark làm nóng rồi đo đủ số khung (MeasureFpsAsync).
 using System.Diagnostics;
 using System.Globalization;
 using System.IO;
@@ -257,9 +257,9 @@ public partial class MainWindow
 
         try
         {
-            ZoomCornerForCulling();
             foreach (OptimizationFlags cfg in configs)
             {
+                ZoomCornerForCulling();                       // mọi cấu hình bắt đầu từ cùng một góc nhìn
                 _chkBatch.IsChecked = cfg.UseBatching;
                 _chkFreeze.IsChecked = cfg.UseFreeze;
                 _chkFrustum.IsChecked = cfg.UseFrustumCulling;
@@ -267,12 +267,11 @@ public partial class MainWindow
 
                 var (w, h) = ViewSize();
                 SceneRenderMetrics m = _scene.RebuildPerformance(_perfModel, cfg, _renderOpts, _cam, w, h);
-                _fps.Reset();
-                await Task.Delay(1200);
+                await MeasureFpsAsync();
                 var mNow = _scene.LastMetrics;
                 _benchRows.Add(new BenchmarkRow(
                     cfg.Label, mNow.TotalElements, mNow.VisibleElements, mNow.CulledPercent,
-                    mNow.DrawCalls, mNow.TrianglesDrawn, m.BuildMs, _fps.CurrentFps, _fps.AvgFrameMs, _fps.MemoryMb));
+                    mNow.DrawCalls, mNow.TrianglesDrawn, m.BuildMs, _fps.AverageFps, _fps.AverageFrameMs, _fps.MemoryMb));
                 RenderBenchmarkTable();
             }
             SetStatus($"Hoàn tất Benchmark 5 cấu hình trên {_perfModel.Elements.Count:N0} cấu kiện. Bấm \"Xuất CSV…\" để lưu bảng.");
@@ -284,6 +283,21 @@ public partial class MainWindow
             _benchRunning = false;
             _btnRunBench.IsEnabled = true;
         }
+    }
+
+    /// <summary>Bỏ qua các khung nạp hình đầu tiên, rồi đo ít nhất 2 giây và 10 khung (tối đa 15 giây mỗi bước).</summary>
+    private async Task MeasureFpsAsync()
+    {
+        await RunFramesAsync(minFrames: 5, minSeconds: 0.5);
+        await RunFramesAsync(minFrames: 10, minSeconds: 2.0);
+    }
+
+    private async Task RunFramesAsync(int minFrames, double minSeconds)
+    {
+        _fps.Reset();
+        var limit = Stopwatch.StartNew();
+        while ((_fps.FrameCount < minFrames || _fps.ElapsedSeconds < minSeconds) && limit.Elapsed.TotalSeconds < 15)
+            await Task.Delay(20);
     }
 
     private void RenderBenchmarkTable()
