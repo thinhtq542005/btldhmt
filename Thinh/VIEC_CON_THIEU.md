@@ -1,8 +1,11 @@
 # Việc còn thiếu: Từ Quang Thịnh (0313068, 68TH1)
 
-Đề 1 ETABS, solution `Thinh` (chủ đề A, C, D). Rà theo `BTL MiniProject - De bai_1.docx` ngày 28/12/2026.
+Đề 1 ETABS, solution `Thinh` (chủ đề A, C, D). Rà theo `BTL MiniProject - De bai_1.docx`, cập nhật lần 2 ngày 28/12/2026 (sau commit `968a37a`).
 
-File này là bản rà mới nhất. Kế hoạch chi tiết từng bước vẫn ở `03_ViecConThieu_CaNhan.md` (27/12); cách chụp ảnh ở `06_HuongDan_ChupAnh_DoE3.md`.
+File này là bản rà mới nhất. Hai file kế hoạch cũ đã bị xóa ở commit `b4036ae`, vẫn xem lại được từ git:
+
+- Kế hoạch từng bước: `git show b4036ae~1:Thinh/03_ViecConThieu_CaNhan.md`
+- Cách chụp ảnh và đo E3: `git show b4036ae~1:Thinh/06_HuongDan_ChupAnh_DoE3.md`
 
 ## Đã đạt, không cần làm thêm
 
@@ -47,9 +50,10 @@ Tự thử trên ETABS rồi ghi theo điều mình thấy:
 
 ## 2. Chỉnh báo cáo
 
-- [ ] **Rút gọn Chương 2–4.** Đang khoảng 10 trang, đề cho 5–8. Nên gộp ảnh và bỏ các khung hướng dẫn chụp.
+- [ ] **Rút gọn Chương 2–4.** Đếm bằng Word đang là 10 trang (trang 4–13), đề cho 5–8, mà chưa chèn 15 ảnh. Nên gộp ảnh và bỏ các khung hướng dẫn chụp.
 - [ ] **Dùng chung một sơ đồ kiến trúc với nhóm.** `01_KienTrucTongThe_ETABS.drawio` của Thịnh khác bản của Khuyến và Tuyến, trong khi đề yêu cầu một sơ đồ chung.
-- [ ] **Bổ sung Bảng PL.1**: thiếu dòng Claude (Opus 5.6) ngày 27/12 đã có trong `AI_LOG.md`. Điền các ô `[SINH VIÊN BỔ SUNG]` và ô công cụ còn trống ngày 26/12.
+- [ ] **Xác nhận nhật ký AI.** Nhóm cho biết (28/12) `AI_LOG.md` hiện tại là bản đúng, các phần không ghi trong đó do chủ solution tự làm. Bản này bỏ hai dòng 27/12 (Antigravity và Claude) so với trước commit `b4036ae`, trong khi Bảng PL.1 của báo cáo vẫn ghi việc của Antigravity ngày 27/12. Thịnh tự đối chiếu: việc nào có dùng AI thì phải ghi vào cả hai nơi; việc nào đã tự làm lại thì thay bằng ảnh, số đo của mình rồi mới sửa Bảng PL.1.
+- [ ] **Bổ sung Bảng PL.1**: thiếu dòng Claude (Opus 5.6) ngày 27/12 về việc sắp lại giao diện. Điền các ô `[SINH VIÊN BỔ SUNG]` và ô công cụ còn trống ngày 26/12.
 - [ ] **Nguồn [8], [9] không được dẫn trong bài.** Thêm chỗ dẫn đúng nội dung hoặc bỏ khỏi danh sách.
 - [ ] **Mở tay từng link tài liệu** và đối chiếu nội dung đã trích. [3] trỏ về trang chủ, nên thay bằng link đúng bài viết.
 
@@ -57,10 +61,12 @@ Tự thử trên ETABS rồi ghi theo điều mình thấy:
 
 - [ ] **Bấm thử app** theo danh sách tự kiểm tra trong `README.md`. Lần rà này mới kiểm build, test và việc app mở được.
 - [ ] **Quay video 3–5 phút**: thao tác trên ETABS thật và chạy app `Thinh`.
-- [ ] **Xóa dòng "LƯU Ý BẢN NHÁP"** và mọi khung hướng dẫn màu vàng, rồi xuất PDF.
+- [ ] **Xóa dòng "LƯU Ý BẢN NHÁP"**, dòng "Kiểm tra trước khi nộp" cuối danh sách tài liệu và mọi khung hướng dẫn màu vàng. Sau đó xuất PDF và bỏ chữ `NHAP` trong tên file.
 - [ ] **Đóng gói `0313068_TuQuangThinh_De1.zip`** gồm PDF, 2 file `.drawio`, mã nguồn, video. Nhật ký AI nằm trong phụ lục của PDF.
   - Bỏ `bin/`, `obj/`, `.vs/` và các file kế hoạch nội bộ.
-  - Thư mục `Thinh/Etabs/` nặng khoảng 183 MB. Chỉ cần giữ `.EDB`, `.e2k`, `chuyenvi.csv`; bỏ `.Y*`, `.K_*`, `.msh`, `.OUT`.
+  - Đề không yêu cầu nộp hay xóa thư mục `Etabs/` (183 MB). Để zip nhẹ, chỉ đưa vào `.EDB`, `.e2k`, `chuyenvi.csv` (khoảng 2 MB), bỏ `.Y*`, `.K_*`, `.msh`, `.OUT`.
+  - Copy bài ra thư mục mới rồi mới lọc. Không xóa trong repo, vì file kết quả còn cần khi đo A5 và quay video biến dạng.
+  - `Thinh/Etabs` và `Thinh/Thinh/Etabs` giống hệt nhau, zip chỉ cần một bản.
   - Giải nén ra thư mục mới, ngắt mạng, build và chạy lại một lần.
 
 ## 4. Rủi ro mất điểm
@@ -70,6 +76,6 @@ Tự thử trên ETABS rồi ghi theo điều mình thấy:
 
 ## 5. Chuẩn bị vấn đáp (2,0 điểm, không dùng AI)
 
-- [ ] Thuộc bảng "Cơ chế – File – Hàm" trong `03_ViecConThieu_CaNhan.md`.
+- [ ] Thuộc bảng "Cơ chế – File – Hàm" trong file kế hoạch cũ (lệnh xem ở đầu file này).
 - [ ] Tập sửa nhỏ khi tắt AI: bán kính bắt điểm `SnapPixels` trong `Thinh/PlanView.cs`, khoảng Slider `k` trong `Thinh/MainWindow.Panels.cs`, thang màu trong `Thinh.Core/Analysis/ColorMap.cs`.
 - [ ] Giải thích được mọi câu ghi [Dữ kiện] và [Suy luận] trong báo cáo.
